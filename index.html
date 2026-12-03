@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Hệ Thống Ôn Tập Trắc Nghiệm — Toán Rời Rạc &amp; Đại Số Tuyến Tính</title>
+<title>Hệ Thống Ôn Tập Trắc Nghiệm Đại Học</title>
 <style>
   :root {
     --qz-bg: #461a42;
@@ -33,7 +33,7 @@
 
   .portal-shell {
     min-height: 100vh;
-    max-width: 1080px;
+    max-width: 1020px;
     margin: 0 auto;
     padding: 36px 18px 44px;
     display: flex;
@@ -81,11 +81,11 @@
   .cards-grid {
     width: 100%;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
     margin-top: 8px;
   }
-  @media (max-width: 900px) {
+  @media (max-width: 760px) {
     .cards-grid { grid-template-columns: 1fr; max-width: 560px; }
   }
 
@@ -233,7 +233,7 @@
 <body>
 <main class="portal-shell">
   <header class="portal-hero">
-    <div class="portal-badge">🎓 Trắc Nghiệm Ôn Thi • 250 Câu Hỏi • Làm Bài Trực Tiếp</div>
+    <div class="portal-badge">🎓 Trắc Nghiệm Ôn Thi • 400 Câu Hỏi • Làm Bài Trực Tiếp</div>
     <h1 class="portal-title">Hệ Thống Ôn Tập Trắc Nghiệm</h1>
     <p class="portal-subtitle">
       Chọn môn học bên dưới để bắt đầu làm bài, trộn câu hỏi/đáp án, xem lời giải chi tiết, ôn thẻ ghi nhớ 3D hoặc tra cứu nhanh.
@@ -292,6 +292,24 @@
       <div class="card-actions">
         <a class="btn-play" href="./dai-so-tuyen-tinh/">▶ VÀO LÀM BÀI NGAY</a>
         <button class="btn-copy" type="button" data-path="./dai-so-tuyen-tinh/">📋 Sao chép link môn này</button>
+      </div>
+    </article>
+
+    <article class="quiz-card">
+      <div>
+        <div class="card-top-meta">
+          <span class="subject-pill">⚖️ Pháp luật</span>
+          <span class="count-pill">150 câu hỏi</span>
+        </div>
+        <h2 class="card-title">Ôn Tập Pháp Luật Đại Cương (K31)</h2>
+        <p class="card-desc">
+          5 phần trọng tâm: Lý luận Nhà nước, Pháp luật, Các ngành luật cơ bản (Dân sự – Hành chính – Hình sự – Tố tụng), PCTN &amp; Quyền con người.
+        </p>
+        <div class="progress-chip" data-store="phap_luat_dai_cuong_k31_qz_progress_v1" data-total="150">✅ Đã thuộc: 0/150</div>
+      </div>
+      <div class="card-actions">
+        <a class="btn-play" href="./phap-luat-dai-cuong/">▶ VÀO LÀM BÀI NGAY</a>
+        <button class="btn-copy" type="button" data-path="./phap-luat-dai-cuong/">📋 Sao chép link môn này</button>
       </div>
     </article>
   </section>

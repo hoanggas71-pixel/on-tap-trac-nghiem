@@ -8,6 +8,7 @@ Kho tổng hợp các bộ đề ôn tập trắc nghiệm tương tác (chạy 
 - **Toán rời rạc — Phần 1 (100 câu):** https://hoanggas71-pixel.github.io/on-tap-trac-nghiem/toan-roi-rac-1/
 - **Toán rời rạc — Phần 2 (100 câu):** https://hoanggas71-pixel.github.io/on-tap-trac-nghiem/toan-roi-rac-2/
 - **Đại số tuyến tính (50 câu):** https://hoanggas71-pixel.github.io/on-tap-trac-nghiem/dai-so-tuyen-tinh/
+- **Pháp luật đại cương — K31 (150 câu):** https://hoanggas71-pixel.github.io/on-tap-trac-nghiem/phap-luat-dai-cuong/
 
 ## Tính năng nổi bật
 - Giữ nguyên văn 100% câu hỏi và phương án từ tài liệu ôn tập gốc.
