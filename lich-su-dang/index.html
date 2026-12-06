@@ -1,0 +1,2441 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<title>Ôn Thi Lịch Sử Đảng — Trắc Nghiệm 120 Câu Chuẩn</title>
+<style>
+  :root {
+    --qz-bg: #461a42;
+    --qz-bg-dark: #2c0d29;
+    --qz-accent: #8854c0;
+    --qz-accent-hover: #9b67d4;
+    --qz-accent-shadow: #643699;
+    --qz-gold: #ffa402;
+    --card-bg: #ffffff;
+    --card-surface: #f8f7fb;
+    --card-border: #e5e2ee;
+    --text-main: #1f1b2e;
+    --text-muted: #645e78;
+    --opt-bg: #ffffff;
+    --opt-border: #dcd7ea;
+    --opt-hover-bg: #f6f2fc;
+    --opt-hover-border: #8854c0;
+    --green: #16a34a;
+    --green-soft: #ecfdf3;
+    --green-border: #86efac;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --red-border: #fca5a5;
+    --amber-bg: #fffbeb;
+    --amber-border: #f59e0b;
+    --amber-text: #92400e;
+    --shadow-card: 0 18px 48px rgba(15, 4, 20, 0.36);
+    --radius-card: 18px;
+    --radius-opt: 12px;
+  }
+
+  body.dark-card {
+    --card-bg: #1f1b30;
+    --card-surface: #28233d;
+    --card-border: #3c3457;
+    --text-main: #f4f2fa;
+    --text-muted: #b6aed1;
+    --opt-bg: #26213a;
+    --opt-border: #433b63;
+    --opt-hover-bg: #322b4d;
+    --opt-hover-border: #a678de;
+    --green-soft: rgba(22, 163, 74, 0.18);
+    --green-border: #22c55e;
+    --red-soft: rgba(220, 38, 38, 0.2);
+    --red-border: #ef4444;
+    --amber-bg: rgba(245, 158, 11, 0.14);
+    --amber-border: #f59e0b;
+    --amber-text: #fcd34d;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: radial-gradient(circle at top center, #5d2358 0%, var(--qz-bg) 42%, var(--qz-bg-dark) 100%);
+    color: var(--text-main);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  button, input, select {
+    font-family: inherit;
+  }
+
+  .hidden { display: none !important; }
+
+  .app-shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ---------- START SCREEN (QUIZIZZ COVER) ---------- */
+  .screen-start {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 16px 36px;
+    text-align: center;
+    color: #ffffff;
+  }
+
+  .cover-top-actions {
+    position: fixed;
+    top: 14px;
+    right: 16px;
+    display: flex;
+    gap: 8px;
+    z-index: 20;
+  }
+
+  .ghost-pill {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: background 0.15s ease, transform 0.12s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ghost-pill:hover {
+    background: rgba(255, 255, 255, 0.24);
+  }
+  .ghost-pill:active { transform: scale(0.97); }
+
+  .cover-hero {
+    max-width: 680px;
+    width: 100%;
+    margin-top: 22px;
+  }
+
+  .cover-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    color: #f3e8ff;
+    margin-bottom: 14px;
+  }
+
+  .cover-title {
+    margin: 0;
+    font-size: clamp(26px, 4.8vw, 42px);
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    line-height: 1.22;
+    text-transform: uppercase;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+  }
+
+  .cover-subtitle {
+    margin: 10px 0 26px;
+    font-size: clamp(15px, 2.4vw, 20px);
+    font-weight: 600;
+    color: #e9d5ff;
+    letter-spacing: 0.4px;
+  }
+
+  .btn-start-main {
+    background: var(--qz-accent);
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 15px 46px;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 5px 0 var(--qz-accent-shadow), 0 12px 26px rgba(0, 0, 0, 0.35);
+    transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.12s ease;
+  }
+  .btn-start-main:hover {
+    background: var(--qz-accent-hover);
+    transform: translateY(-1px);
+  }
+  .btn-start-main:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 var(--qz-accent-shadow), 0 6px 14px rgba(0, 0, 0, 0.3);
+  }
+
+  .cover-setup {
+    margin: 26px auto 0;
+    max-width: 650px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 16px;
+    padding: 16px 18px;
+    backdrop-filter: blur(10px);
+    text-align: left;
+  }
+
+  .setup-top-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .mastery-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .stat-chip {
+    background: rgba(0, 0, 0, 0.26);
+    padding: 5px 10px;
+    border-radius: 8px;
+    color: #f5f3ff;
+  }
+
+  .scope-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .scope-row label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #e9d5ff;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .scope-select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(24, 9, 28, 0.72);
+    color: #ffffff;
+    font-size: 14.5px;
+    font-weight: 600;
+    outline: none;
+    cursor: pointer;
+  }
+  .scope-select option {
+    background: #2c0d29;
+    color: #ffffff;
+  }
+
+  .toggle-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  @media (max-width: 520px) {
+    .toggle-grid { grid-template-columns: 1fr; }
+  }
+
+  .toggle-pill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: rgba(0, 0, 0, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #ffffff;
+    cursor: pointer;
+    user-select: none;
+  }
+  .toggle-pill input {
+    accent-color: #a855f7;
+    width: 17px;
+    height: 17px;
+    cursor: pointer;
+  }
+
+  .cover-secondary-actions {
+    margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .cover-footnote {
+    margin-top: 22px;
+    max-width: 620px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.76);
+  }
+
+  /* ---------- TOP BAR (QUIZ / BROWSE / FLASHCARD) ---------- */
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 18px;
+    background: rgba(20, 6, 22, 0.48);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    backdrop-filter: blur(10px);
+  }
+  .top-bar-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .bar-badge {
+    background: rgba(255, 255, 255, 0.13);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .progress-rail {
+    width: 100%;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.15);
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #a855f7, #22c55e);
+    transition: width 0.28s ease;
+  }
+
+  /* ---------- QUIZ STAGE ---------- */
+  .stage-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 20px 14px 36px;
+  }
+
+  .quiz-card {
+    position: relative;
+    width: 100%;
+    max-width: 780px;
+    background: var(--card-bg);
+    color: var(--text-main);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    padding: 22px 24px 20px;
+    border: 1px solid var(--card-border);
+    overflow: hidden;
+  }
+  @media (max-width: 600px) {
+    .quiz-card {
+      padding: 16px 14px 16px;
+      border-radius: 14px;
+    }
+  }
+
+  .card-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .card-meta-left {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .q-counter {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--qz-accent);
+  }
+  body.dark-card .q-counter { color: #c4b5fd; }
+
+  .q-orig-badge {
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--card-surface);
+    color: var(--text-muted);
+    border: 1px solid var(--card-border);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .q-topic-pill {
+    font-size: 12px;
+    font-weight: 600;
+    background: rgba(136, 84, 192, 0.12);
+    color: #6d28d9;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  body.dark-card .q-topic-pill {
+    background: rgba(168, 85, 247, 0.22);
+    color: #ddd6fe;
+  }
+
+  .card-meta-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .star-btn {
+    background: var(--card-surface);
+    border: 1px solid var(--card-border);
+    color: var(--text-muted);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .star-btn.starred {
+    background: #fef3c7;
+    border-color: #f59e0b;
+    color: #b45309;
+  }
+  .timer-pill {
+    font-variant-numeric: tabular-nums;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-muted);
+    background: var(--card-surface);
+    border: 1px solid var(--card-border);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+
+  .question-text {
+    font-size: clamp(16.5px, 2.2vw, 19px);
+    font-weight: 700;
+    line-height: 1.5;
+    margin: 0 0 14px;
+    color: var(--text-main);
+  }
+
+  .warning-box {
+    background: var(--amber-bg);
+    border: 1px solid var(--amber-border);
+    color: var(--amber-text);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    line-height: 1.45;
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
+
+  .figure-box {
+    background: var(--card-surface);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 10px;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .figure-box img {
+    max-width: 100%;
+    max-height: 290px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 6px;
+    cursor: zoom-in;
+    background: #ffffff;
+    display: inline-block;
+  }
+  .figure-caption {
+    margin-top: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option-row {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    min-height: 52px;
+    background: var(--opt-bg);
+    color: var(--text-main);
+    border: 2px solid var(--opt-border);
+    border-radius: var(--radius-opt);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.42;
+    cursor: pointer;
+    transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .option-row:hover:not(:disabled) {
+    background: var(--opt-hover-bg);
+    border-color: var(--opt-hover-border);
+    transform: translateY(-1px);
+  }
+  .option-row:disabled {
+    cursor: default;
+  }
+
+  .opt-key {
+    flex: 0 0 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--card-surface);
+    border: 1px solid var(--card-border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 13.5px;
+    color: var(--text-muted);
+  }
+  .opt-text { flex: 1; }
+  .opt-status {
+    font-weight: 800;
+    font-size: 16px;
+    margin-left: 6px;
+  }
+
+  .option-row.is-correct {
+    background: var(--green) !important;
+    border-color: #15803d !important;
+    color: #ffffff !important;
+    font-weight: 700;
+  }
+  .option-row.is-correct .opt-key {
+    background: rgba(255, 255, 255, 0.24);
+    border-color: rgba(255, 255, 255, 0.45);
+    color: #ffffff;
+  }
+
+  .option-row.is-wrong {
+    background: var(--red) !important;
+    border-color: #b91c1c !important;
+    color: #ffffff !important;
+    font-weight: 700;
+  }
+  .option-row.is-wrong .opt-key {
+    background: rgba(255, 255, 255, 0.24);
+    border-color: rgba(255, 255, 255, 0.45);
+    color: #ffffff;
+  }
+
+  .explanation-box {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--card-surface);
+    border-left: 4px solid var(--qz-accent);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-main);
+  }
+  .explanation-box.correct-exp {
+    background: var(--green-soft);
+    border-left-color: var(--green);
+  }
+  .explanation-box.wrong-exp {
+    background: var(--red-soft);
+    border-left-color: var(--red);
+  }
+
+  .card-footer-nav {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--card-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .btn-ui {
+    border: 1px solid var(--card-border);
+    background: var(--card-surface);
+    color: var(--text-main);
+    border-radius: 10px;
+    padding: 9px 15px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.14s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-ui:hover:not(:disabled) {
+    border-color: var(--qz-accent);
+    color: var(--qz-accent);
+  }
+  .btn-ui:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .btn-ui.primary {
+    background: var(--qz-accent);
+    border-color: var(--qz-accent);
+    color: #ffffff;
+  }
+  .btn-ui.primary:hover:not(:disabled) {
+    background: var(--qz-accent-hover);
+    color: #ffffff;
+  }
+  .btn-ui.danger-accent {
+    background: #ef4444;
+    border-color: #dc2626;
+    color: #ffffff;
+  }
+  .btn-ui.danger-accent:hover:not(:disabled) {
+    background: #dc2626;
+    color: #ffffff;
+  }
+
+  /* ---------- CENTRAL VIDEO-FAITHFUL FEEDBACK OVERLAY ---------- */
+  .feedback-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 7, 22, 0.42);
+    backdrop-filter: blur(2px);
+    z-index: 15;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+  .feedback-overlay.visible {
+    opacity: 1;
+  }
+  .feedback-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 20px 34px;
+    border-radius: 18px;
+    background: rgba(20, 12, 28, 0.88);
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    transform: scale(0.92);
+    transition: transform 0.18s ease;
+  }
+  .feedback-overlay.visible .feedback-badge {
+    transform: scale(1);
+  }
+  .feedback-icon {
+    font-size: 56px;
+    font-weight: 900;
+    line-height: 1;
+  }
+  .feedback-label {
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+  }
+  .feedback-overlay.is-correct .feedback-icon,
+  .feedback-overlay.is-correct .feedback-label {
+    color: #4ade80;
+  }
+  .feedback-overlay.is-wrong .feedback-icon,
+  .feedback-overlay.is-wrong .feedback-label {
+    color: #f87171;
+  }
+
+  /* ---------- RESULT SCREEN ---------- */
+  .result-card {
+    width: 100%;
+    max-width: 820px;
+    background: var(--card-bg);
+    color: var(--text-main);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    padding: 26px 24px;
+    border: 1px solid var(--card-border);
+  }
+  .result-hero {
+    text-align: center;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--card-border);
+  }
+  .score-ring {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 138px;
+    padding: 16px 24px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #6d28d9, #9333ea);
+    color: #ffffff;
+    box-shadow: 0 10px 24px rgba(109, 40, 217, 0.35);
+    margin-bottom: 12px;
+  }
+  .score-big {
+    font-size: 36px;
+    font-weight: 900;
+    line-height: 1.1;
+  }
+  .score-pct {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #ede9fe;
+    margin-top: 2px;
+  }
+  .result-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 16px 0;
+  }
+  @media (max-width: 560px) {
+    .result-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .r-stat {
+    background: var(--card-surface);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    text-align: center;
+  }
+  .r-stat-val {
+    font-size: 20px;
+    font-weight: 800;
+  }
+  .r-stat-lbl {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .result-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .review-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0 12px;
+  }
+  .chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .filter-chip {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--card-border);
+    background: var(--card-surface);
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .filter-chip.active {
+    background: var(--qz-accent);
+    border-color: var(--qz-accent);
+    color: #ffffff;
+  }
+
+  .review-item {
+    border: 1px solid var(--card-border);
+    background: var(--card-surface);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .review-item.is-wrong-item {
+    border-left: 4px solid var(--red);
+  }
+  .review-item.is-right-item {
+    border-left: 4px solid var(--green);
+  }
+
+  /* ---------- BROWSE SCREEN ---------- */
+  .browse-container {
+    width: 100%;
+    max-width: 920px;
+    background: var(--card-bg);
+    color: var(--text-main);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    padding: 20px 22px;
+    border: 1px solid var(--card-border);
+  }
+  .browse-controls {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 640px) {
+    .browse-controls { grid-template-columns: 1fr; }
+  }
+  .input-box {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--card-border);
+    background: var(--card-surface);
+    color: var(--text-main);
+    font-size: 14.5px;
+    outline: none;
+  }
+  .input-box:focus { border-color: var(--qz-accent); }
+
+  .browse-item {
+    border: 1px solid var(--card-border);
+    background: var(--card-surface);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .browse-opt {
+    padding: 7px 10px;
+    border-radius: 8px;
+    margin-top: 5px;
+    font-size: 14px;
+    background: var(--opt-bg);
+    border: 1px solid var(--card-border);
+  }
+  .browse-opt.answer-shown {
+    background: var(--green-soft);
+    border-color: var(--green-border);
+    font-weight: 700;
+  }
+
+  /* ---------- FLASHCARD SCREEN ---------- */
+  .flashcard-wrap {
+    width: 100%;
+    max-width: 720px;
+  }
+  .flashcard-scene {
+    perspective: 1200px;
+    margin: 14px 0;
+  }
+  .flashcard-inner {
+    position: relative;
+    width: 100%;
+    min-height: 360px;
+    transition: transform 0.5s cubic-bezier(0.22, 0.8, 0.36, 1);
+    transform-style: preserve-3d;
+    cursor: pointer;
+  }
+  .flashcard-inner.is-flipped {
+    transform: rotateY(180deg);
+  }
+  .flashcard-face {
+    width: 100%;
+    min-height: 360px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: var(--card-bg);
+    color: var(--text-main);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--card-border);
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .flashcard-front {
+    position: relative;
+  }
+  .flashcard-back {
+    position: absolute;
+    inset: 0;
+    transform: rotateY(180deg);
+    overflow-y: auto;
+  }
+
+  /* ---------- MODALS (PALETTE & LIGHTBOX) ---------- */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 4, 16, 0.78);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+  }
+  .palette-panel {
+    width: 100%;
+    max-width: 560px;
+    max-height: 85vh;
+    overflow-y: auto;
+    background: var(--card-bg);
+    color: var(--text-main);
+    border-radius: 16px;
+    padding: 18px 20px;
+    border: 1px solid var(--card-border);
+    box-shadow: var(--shadow-card);
+  }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .palette-cell {
+    height: 40px;
+    border-radius: 9px;
+    border: 1px solid var(--card-border);
+    background: var(--card-surface);
+    color: var(--text-main);
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    position: relative;
+  }
+  .palette-cell.is-current { outline: 3px solid var(--qz-accent); }
+  .palette-cell.is-right { background: var(--green); border-color: var(--green); color: #fff; }
+  .palette-cell.is-wrong { background: var(--red); border-color: var(--red); color: #fff; }
+  .palette-cell.is-starred::after {
+    content: "★";
+    position: absolute;
+    top: -4px;
+    right: 2px;
+    font-size: 10px;
+    color: #f59e0b;
+  }
+
+  .lightbox-content {
+    max-width: 96vw;
+    max-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .lightbox-content img {
+    max-width: 94vw;
+    max-height: 82vh;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  }
+  .lightbox-bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  @media print {
+    body { background: #ffffff !important; color: #000000 !important; }
+    .top-bar, .cover-top-actions, .no-print { display: none !important; }
+    .browse-container { box-shadow: none !important; border: none !important; max-width: 100% !important; padding: 0 !important; }
+    .browse-item { break-inside: avoid; border-color: #cccccc !important; background: #ffffff !important; }
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    touch-action: manipulation;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .top-bar {
+    padding-top: max(12px, env(safe-area-inset-top));
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .ghost-pill, .cover-setup {
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .feedback-overlay, .modal-backdrop {
+    -webkit-backdrop-filter: blur(4px);
+  }
+  button, select {
+    -webkit-appearance: none;
+    appearance: none;
+    touch-action: manipulation;
+  }
+  .flashcard-inner {
+    -webkit-transform-style: preserve-3d;
+  }
+  .flashcard-face {
+    -webkit-transform: translateZ(0);
+  }
+  .flashcard-back {
+    -webkit-transform: rotateY(180deg);
+  }
+  .flashcard-inner.is-flipped {
+    -webkit-transform: rotateY(180deg);
+  }
+  @media (max-width: 520px) {
+    .cover-top-actions {
+      top: max(10px, env(safe-area-inset-top));
+      right: 12px;
+    }
+    .option-row {
+      padding: 11px 12px;
+      font-size: 14.5px;
+    }
+    .top-bar {
+      padding: max(10px, env(safe-area-inset-top)) 12px 10px;
+    }
+    .ghost-pill {
+      padding: 6px 10px;
+      font-size: 12.5px;
+    }
+  }
+
+</style>
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- ========== START SCREEN ========== -->
+  <section id="screen-start" class="screen-start">
+    <div class="cover-top-actions">
+      <button id="btn-theme-start" class="ghost-pill" type="button" title="Đổi màu thẻ Sáng/Tối">🌙 Giao diện tối</button>
+    </div>
+
+    <div class="cover-hero">
+      <div class="cover-badge">📚 Lịch Sử Đảng • Chạy 100% Offline (iOS &amp; Android)</div>
+      <h1 class="cover-title">ÔN THI LỊCH SỬ ĐẢNG</h1>
+      <p class="cover-subtitle">TRẮC NGHIỆM 120 CÂU CHUẨN (70 TRUNG BÌNH • 50 KHÓ)</p>
+
+      <button id="btn-start-quiz" class="btn-start-main" type="button">BẮT ĐẦU</button>
+
+      <div class="cover-setup">
+        <div class="setup-top-row">
+          <div id="mastery-summary" class="mastery-summary"></div>
+        </div>
+
+        <div class="scope-row">
+          <label for="scope-select">Chọn bộ câu hỏi muốn học</label>
+          <select id="scope-select" class="scope-select"></select>
+        </div>
+
+        <div class="toggle-grid">
+          <label class="toggle-pill">
+            <span>🔀 Đảo thứ tự câu hỏi</span>
+            <input id="opt-shuffle-q" type="checkbox">
+          </label>
+          <label class="toggle-pill">
+            <span>🔄 Đảo thứ tự đáp án</span>
+            <input id="opt-shuffle-opt" type="checkbox">
+          </label>
+          <label class="toggle-pill">
+            <span>⚡ Tự chuyển câu sau khi chọn</span>
+            <input id="opt-auto-next" type="checkbox" checked>
+          </label>
+          <label class="toggle-pill">
+            <span>🔊 Âm thanh phản hồi</span>
+            <input id="opt-sound" type="checkbox" checked>
+          </label>
+        </div>
+      </div>
+
+      <div class="cover-secondary-actions">
+        <button id="btn-open-browse" class="ghost-pill" type="button">📖 Ôn nhanh 120 câu (Tra cứu &amp; In)</button>
+        <button id="btn-open-flashcard" class="ghost-pill" type="button">🃏 Thẻ ghi nhớ (Flashcard)</button>
+        <button id="btn-reset-progress" class="ghost-pill" type="button">↺ Đặt lại tiến độ</button>
+      </div>
+
+      <p class="cover-footnote">
+        Bộ câu hỏi gồm <strong>120 câu chuẩn</strong> đã đối chiếu đáp án (70 câu Nhóm Trung Bình và 50 câu Nhóm Khó), kèm giải thích lý luận chi tiết. Mọi tiến độ học, câu làm sai và câu gắn sao được lưu tự động trên máy của bạn.
+      </p>
+    </div>
+  </section>
+
+  <!-- ========== QUIZ SCREEN ========== -->
+  <section id="screen-quiz" class="hidden" style="flex:1; display:flex; flex-direction:column;">
+    <header class="top-bar">
+      <div class="top-bar-group">
+        <button id="btn-quiz-home" class="ghost-pill" type="button">← Trang chủ</button>
+        <span id="quiz-streak-pill" class="bar-badge">🔥 Chuỗi: 0</span>
+        <span id="quiz-tally-pill" class="bar-badge">✓ 0 • ✕ 0</span>
+      </div>
+      <div class="top-bar-group">
+        <button id="btn-toggle-auto" class="ghost-pill" type="button">⚡ Tự chuyển: BẬT</button>
+        <button id="btn-toggle-sound" class="ghost-pill" type="button">🔊 Âm: BẬT</button>
+        <button id="btn-theme-quiz" class="ghost-pill" type="button">🌙</button>
+        <button id="btn-open-palette" class="ghost-pill" type="button">📋 Bảng câu</button>
+        <button id="btn-finish-early" class="ghost-pill" type="button">Nộp bài</button>
+      </div>
+    </header>
+    <div class="progress-rail"><div id="quiz-progress-fill" class="progress-fill"></div></div>
+
+    <main class="stage-wrap">
+      <article id="quiz-card" class="quiz-card">
+        <div id="feedback-overlay" class="feedback-overlay">
+          <div class="feedback-badge">
+            <div id="feedback-icon" class="feedback-icon">✓</div>
+            <div id="feedback-label" class="feedback-label">ĐÚNG RỒI!</div>
+          </div>
+        </div>
+
+        <div class="card-meta-row">
+          <div class="card-meta-left">
+            <span id="quiz-counter" class="q-counter">Câu 1/120</span>
+            <span id="quiz-orig-num" class="q-orig-badge">Gốc #1</span>
+            <span id="quiz-topic-pill" class="q-topic-pill">Chủ đề</span>
+          </div>
+          <div class="card-meta-right">
+            <button id="btn-star-current" class="star-btn" type="button" title="Đánh dấu câu cần ôn (S)">☆ Đánh dấu</button>
+            <span id="quiz-timer" class="timer-pill">00:00</span>
+          </div>
+        </div>
+
+        <h2 id="quiz-question-text" class="question-text"></h2>
+        <div id="quiz-warning" class="warning-box hidden"></div>
+
+        <div id="quiz-figure-wrap" class="figure-box hidden">
+          <img id="quiz-figure-img" src="" alt="Hình minh họa câu hỏi">
+          <div id="quiz-figure-caption" class="figure-caption"></div>
+        </div>
+
+        <div id="quiz-options" class="options-list"></div>
+
+        <div id="quiz-explanation" class="explanation-box hidden"></div>
+
+        <div class="card-footer-nav">
+          <button id="btn-prev-q" class="btn-ui" type="button">← Câu trước</button>
+          <button id="btn-pause-auto" class="btn-ui hidden" type="button">⏸ Dừng tự chuyển</button>
+          <button id="btn-next-q" class="btn-ui primary" type="button">Câu tiếp theo →</button>
+        </div>
+      </article>
+    </main>
+  </section>
+
+  <!-- ========== RESULT SCREEN ========== -->
+  <section id="screen-result" class="hidden" style="flex:1; display:flex; flex-direction:column;">
+    <header class="top-bar">
+      <div class="top-bar-group">
+        <button id="btn-result-top-home" class="ghost-pill" type="button">← Trang chủ</button>
+        <span class="bar-badge">🏁 Kết quả lượt ôn tập</span>
+      </div>
+      <div class="top-bar-group">
+        <button id="btn-theme-result" class="ghost-pill" type="button">🌙</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <div class="result-card">
+        <div class="result-hero">
+          <div class="score-ring">
+            <div id="res-score-10" class="score-big">10 / 10</div>
+            <div id="res-score-pct" class="score-pct">100% chính xác</div>
+          </div>
+          <h2 id="res-title" style="margin:0 0 6px;">Hoàn thành lượt học!</h2>
+          <p id="res-subtitle" style="margin:0; color:var(--text-muted); font-size:14.5px;"></p>
+
+          <div class="result-stats-grid">
+            <div class="r-stat"><div id="res-right" class="r-stat-val" style="color:var(--green);">0</div><div class="r-stat-lbl">Câu đúng</div></div>
+            <div class="r-stat"><div id="res-wrong" class="r-stat-val" style="color:var(--red);">0</div><div class="r-stat-lbl">Câu sai</div></div>
+            <div class="r-stat"><div id="res-unanswered" class="r-stat-val">0</div><div class="r-stat-lbl">Chưa làm</div></div>
+            <div class="r-stat"><div id="res-time" class="r-stat-val">00:00</div><div class="r-stat-lbl">Thời gian</div></div>
+          </div>
+
+          <div class="result-actions">
+            <button id="btn-retry-wrong" class="btn-ui danger-accent hidden" type="button">🔁 LÀM LẠI 0 CÂU SAI</button>
+            <button id="btn-restart-same" class="btn-ui primary" type="button">🔀 Làm lại bộ câu này</button>
+            <button id="btn-result-home" class="btn-ui" type="button">🏠 Về trang chủ</button>
+          </div>
+        </div>
+
+        <div class="review-toolbar">
+          <strong style="font-size:15px;">Xem lại chi tiết bài làm</strong>
+          <div class="chip-group">
+            <button class="filter-chip active" data-rfilter="all" type="button">Tất cả</button>
+            <button class="filter-chip" data-rfilter="wrong" type="button">Chỉ câu sai</button>
+            <button class="filter-chip" data-rfilter="right" type="button">Chỉ câu đúng</button>
+          </div>
+        </div>
+        <div id="result-review-list"></div>
+      </div>
+    </main>
+  </section>
+
+  <!-- ========== BROWSE SCREEN ========== -->
+  <section id="screen-browse" class="hidden" style="flex:1; display:flex; flex-direction:column;">
+    <header class="top-bar no-print">
+      <div class="top-bar-group">
+        <button id="btn-browse-home" class="ghost-pill" type="button">← Trang chủ</button>
+        <span class="bar-badge">📖 Ôn nhanh 120 câu &amp; Tra cứu</span>
+      </div>
+      <div class="top-bar-group">
+        <button id="btn-browse-toggle-ans" class="ghost-pill" type="button">👁️ Đang hiện đáp án</button>
+        <button id="btn-browse-print" class="ghost-pill" type="button">🖨️ In / PDF</button>
+        <button id="btn-theme-browse" class="ghost-pill" type="button">🌙</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <div class="browse-container">
+        <div class="no-print">
+          <div class="browse-controls">
+            <input id="browse-search" class="input-box" type="search" placeholder="Tìm theo từ khóa hoặc số câu (ví dụ: 40, Đại hội VI, Khoán 10...)">
+            <select id="browse-topic" class="input-box"></select>
+          </div>
+          <div class="chip-group" style="margin-bottom:14px;">
+            <button class="filter-chip active" data-bfilter="all" type="button">Tất cả (120)</button>
+            <button class="filter-chip" data-bfilter="tb" type="button">Trung bình (70)</button>
+            <button class="filter-chip" data-bfilter="kho" type="button">Khó (50)</button>
+            <button class="filter-chip" data-bfilter="mistakes" type="button">Câu từng làm sai</button>
+            <button class="filter-chip" data-bfilter="starred" type="button">Đã gắn sao ⭐</button>
+          </div>
+        </div>
+        <div id="browse-count" style="font-size:13.5px; color:var(--text-muted); font-weight:700; margin-bottom:10px;"></div>
+        <div id="browse-list"></div>
+      </div>
+    </main>
+  </section>
+
+  <!-- ========== FLASHCARD SCREEN ========== -->
+  <section id="screen-flashcard" class="hidden" style="flex:1; display:flex; flex-direction:column;">
+    <header class="top-bar">
+      <div class="top-bar-group">
+        <button id="btn-fc-home" class="ghost-pill" type="button">← Trang chủ</button>
+        <span id="fc-counter-pill" class="bar-badge">🃏 Thẻ 1/120</span>
+      </div>
+      <div class="top-bar-group">
+        <button id="btn-fc-shuffle" class="ghost-pill" type="button">🔀 Trộn thẻ</button>
+        <button id="btn-fc-opts-toggle" class="ghost-pill" type="button">Ẩn lựa chọn A–D</button>
+        <button id="btn-theme-fc" class="ghost-pill" type="button">🌙</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <div class="flashcard-wrap">
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+          <select id="fc-topic" class="input-box" style="flex:1; min-width:200px;"></select>
+        </div>
+
+        <div class="flashcard-scene">
+          <div id="flashcard-inner" class="flashcard-inner">
+            <div class="flashcard-face flashcard-front">
+              <div>
+                <div class="card-meta-row">
+                  <div class="card-meta-left">
+                    <span id="fc-q-num" class="q-counter">Câu #1</span>
+                    <span id="fc-q-topic" class="q-topic-pill">Chủ đề</span>
+                  </div>
+                  <button id="btn-fc-star" class="star-btn" type="button">☆ Đánh dấu</button>
+                </div>
+                <h2 id="fc-front-question" class="question-text"></h2>
+                <div id="fc-front-fig" class="figure-box hidden">
+                  <img id="fc-front-img" src="" alt="Hình minh họa">
+                  <div id="fc-front-cap" class="figure-caption"></div>
+                </div>
+                <div id="fc-front-options" style="font-size:14px; color:var(--text-muted); line-height:1.55;"></div>
+              </div>
+              <div style="text-align:center; font-size:13px; font-weight:700; color:var(--text-muted); margin-top:14px;">
+                👆 Nhấp vào thẻ (hoặc nhấn phím Space) để lật xem đáp án
+              </div>
+            </div>
+
+            <div class="flashcard-face flashcard-back">
+              <div>
+                <div style="font-size:13px; font-weight:800; color:var(--green); text-transform:uppercase; margin-bottom:8px;">
+                  ✓ Đáp án đúng
+                </div>
+                <div id="fc-back-answer" style="font-size:18px; font-weight:800; padding:14px 16px; border-radius:12px; background:var(--green-soft); border:1px solid var(--green-border); margin-bottom:14px;"></div>
+                <div id="fc-back-warning" class="warning-box hidden"></div>
+                <div id="fc-back-exp" class="explanation-box"></div>
+              </div>
+              <div style="text-align:center; font-size:13px; font-weight:700; color:var(--text-muted); margin-top:14px;">
+                👆 Nhấp để lật lại mặt trước
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-footer-nav" style="background:rgba(255,255,255,0.1); padding:12px 14px; border-radius:14px; border:1px solid rgba(255,255,255,0.16);">
+          <button id="btn-fc-prev" class="btn-ui" type="button">← Thẻ trước</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="btn-fc-learning" class="btn-ui danger-accent" type="button">✕ Cần ôn lại</button>
+            <button id="btn-fc-known" class="btn-ui primary" style="background:var(--green); border-color:var(--green);" type="button">✓ Đã thuộc</button>
+          </div>
+          <button id="btn-fc-next" class="btn-ui" type="button">Thẻ sau →</button>
+        </div>
+      </div>
+    </main>
+  </section>
+
+</div>
+
+<!-- ========== PALETTE MODAL ========== -->
+<div id="palette-modal" class="modal-backdrop hidden">
+  <div class="palette-panel">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+      <strong style="font-size:16px;">Bảng câu hỏi trong lượt hiện tại</strong>
+      <button id="btn-close-palette" class="btn-ui" type="button">Đóng ✕</button>
+    </div>
+    <div style="font-size:12.5px; color:var(--text-muted); margin-top:6px;">
+      Nhấp vào số để nhảy nhanh tới câu đó (Xanh: đúng • Đỏ: sai • ★: đánh dấu).
+    </div>
+    <div id="palette-grid" class="palette-grid"></div>
+  </div>
+</div>
+
+<!-- ========== IMAGE ZOOM LIGHTBOX ========== -->
+<div id="lightbox-modal" class="modal-backdrop hidden">
+  <div class="lightbox-content">
+    <img id="lightbox-img" src="" alt="Hình phóng to">
+    <div class="lightbox-bar">
+      <span id="lightbox-caption"></span>
+      <button id="btn-close-lightbox" class="ghost-pill" type="button">Đóng (Esc) ✕</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const TOPICS = ["Nhóm Trung Bình", "Nhóm Khó"];
+  const IMAGES = {};
+  const QUESTIONS = [{"num": 1, "topic": 0, "question": "Hãy cho biết phong trào Xô Viết Nghệ - Tĩnh diễn ra trong khoảng thời gian nào dưới đây:", "options": ["1939-1945", "1936-1939", "1946-1954", "1930-1931"], "answer": 3, "figure": null, "explanation": "Phong trào cách mạng 1930-1931 đã phát triển tới đỉnh cao, dẫn tới sự ra đời của các chính quyền kiểu mới: Xô Viết Nghệ - Tĩnh."}, {"num": 2, "topic": 0, "question": "Hãy cho biết Chủ tịch Hồ Chí Minh ra lời “kêu gọi toàn quốc kháng chiến” vào thời gian nào dưới đây:", "options": ["Ngày 2/9/1945.", "Ngày 19/12/1946.", "Ngày 6/3/1946.", "Ngày 14/9/1946."], "answer": 1, "figure": null, "explanation": "Đêm 19/12/1946, Chủ tịch Hồ Chí Minh phát lệnh và Lời kêu gọi toàn quốc kháng chiến, mở đầu cuộc kháng chiến chống Pháp."}, {"num": 3, "topic": 0, "question": "Hãy cho biết chiến dịch Điện Biên Phủ diễn ra vào thời gian nào dưới đây:", "options": ["Năm 1947.", "Năm 1950.", "Năm 1954.", "Năm 1953."], "answer": 2, "figure": null, "explanation": "Chiến dịch ĐBP diễn ra từ ngày 13/3 đến 7/5/1954, kết thúc thắng lợi cuộc KC chống Pháp."}, {"num": 4, "topic": 0, "question": "Đáp án viết dưới đây là một nội dung của đường lối kháng chiến chống Mỹ cứu nước kế thừa kinh nghiệm từ cuộc kháng chiến chống thực dân Pháp. Đáp án nào đầy đủ nhất:", "options": ["Chiến lược chiến tranh nhân dân, toàn dân, toàn diện, lâu dài, dựa vào sức mình là chính được phát triển trong hoàn cảnh mới.", "Chiến lược chiến tranh nhân dân.", "Vừa kháng chiến, vừa kiến quốc.", "Chiến lược chiến tranh nhân dân, toàn dân, toàn diện, lâu dài."], "answer": 0, "figure": null, "explanation": "Chống Mỹ kế thừa nguyên vẹn chiến lược 'toàn dân, toàn diện, lâu dài, dựa vào sức mình là chính' nhưng được nâng tầm và phát triển trong hoàn cảnh mới."}, {"num": 5, "topic": 0, "question": "Hãy cho biết Hiệp định Paris “về chấm dứt chiến tranh, lập lại hòa bình ở Việt Nam” được ký kết vào năm nào dưới đây:", "options": ["Năm 1954.", "Năm 1972.", "Năm 1973.", "Năm 1975."], "answer": 2, "figure": null, "explanation": "Hiệp định Paris được ký ngày 27/1/1973, buộc Mỹ rút quân khỏi Việt Nam."}, {"num": 6, "topic": 0, "question": "Luận điểm nào dưới đây mang ý nghĩa thời đại với thắng lợi của cuộc kháng chiến chống Mỹ cứu nước:", "options": ["Chấm dứt ách thống trị tàn bạo của đế quốc Mỹ và sự chia cắt đất nước. Bắc Nam sum họp lại một nhà.", "Mở đầu sự sụp đổ không thể tránh khỏi của chủ nghĩa thực dân mới trên phạm vi thế giới.", "Mở ra kỷ nguyên mới cho dân tộc Việt Nam: kỷ nguyên cả nước hoà bình, độc lập thống nhất và đi lên chủ nghĩa xã hội.", "Tăng cường uy tín các nước xã hội chủ nghĩa, phong trào độc lập dân tộc."], "answer": 1, "figure": null, "explanation": "Ý nghĩa thời đại (quốc tế) lớn nhất là làm phá sản chiến lược toàn cầu của Mỹ, báo hiệu sự sụp đổ của Chủ nghĩa thực dân mới."}, {"num": 7, "topic": 0, "question": "Tìm đáp án đúng về tính chất của xã hội Việt Nam sau khi thực dân Pháp thiết lập bộ máy thống trị trên toàn bộ đất nước ta:", "options": ["Xã hội phong kiến.", "Xã hội thuộc địa, nửa phong kiến.", "Xã hội nửa thuộc địa, nửa phong kiến.", "Xã hội thuộc địa và phong kiến."], "answer": 1, "figure": null, "explanation": "Sau khi Pháp xâm lược, tính chất XH Việt Nam thay đổi từ phong kiến độc lập thành 'Thuộc địa, nửa phong kiến'."}, {"num": 8, "topic": 0, "question": "Đại hội lần thứ mấy của Đảng cộng sản Việt Nam đã đề ra mục tiêu “sớm đưa nước ta trở thành nước công nghiệp theo hướng hiện đại”:", "options": ["Đại hội VIII (6/1996)", "Đại hội IX (4/2001)", "Đại hội X (4/2006)", "Đại hội XII (1/2016)"], "answer": 3, "figure": null, "explanation": "Theo đáp án chuẩn (Đại hội XII - 1/2016): Do không đạt mục tiêu cơ bản trở thành nước công nghiệp vào năm 2020, Đại hội XII đã điều chỉnh mục tiêu thành 'sớm đưa nước ta cơ bản trở thành nước công nghiệp theo hướng hiện đại'."}, {"num": 9, "topic": 0, "question": "Bước đột phá đầu tiên về chủ trương mở cửa hội nhập của Đảng ta được xác định tại Đại hội nào dưới đây:", "options": ["Đại hội IV (1976).", "Đại hội VI (1986).", "Đại hội VII (1991).", "Đại hội VIII (1996)."], "answer": 2, "figure": null, "explanation": "Theo đáp án chuẩn (Đại hội VII - 1991): Đại hội VII xác định bước đột phá đầu tiên về chủ trương mở cửa, hội nhập với phương châm 'Việt Nam muốn là bạn với tất cả các nước trong cộng đồng thế giới, phấn đấu vì hòa bình, độc lập và phát triển'."}, {"num": 10, "topic": 0, "question": "Yếu tố nào dưới đây là động lực chính thúc đẩy quá trình toàn cầu hóa kinh tế:", "options": ["Nhu cầu mở rộng thị trường.", "Sự phát triển không ngừng của lực lượng sản xuất và quan hệ kinh tế quốc tế vượt ra khỏi biên giới quốc gia, phạm vi từng khu vực, lan tỏa ra toàn cầu.", "Sự phát triển của hợp tác và phân công lao động trên phạm vi quốc tế.", "Nhu cầu hợp tác cùng giải quyết các vấn đề toàn cầu."], "answer": 1, "figure": null, "explanation": "Theo lý luận Mác-Lênin, lực lượng sản xuất phát triển mạnh mẽ là nguyên nhân sâu xa và động lực chính thúc đẩy toàn cầu hóa."}, {"num": 11, "topic": 0, "question": "Nội dung nào dưới đây không đúng với chủ trương công nghiệp hóa của Đảng cộng Sản Việt Nam trước đổi mới:", "options": ["Công nghiệp hóa thiên về phát triển công nghiệp nặng.", "Công nghiệp hóa chủ yếu dựa vào lợi thế về lao động, tài nguyên, đất đai và nguồn viện trợ của các nước xã hội chủ nghĩa.", "Tiến hành công nghiệp hóa thông qua cơ chế kế hoạch hóa tập trung, quan liêu, bao cấp.", "Ưu tiên phát triển nông nghiệp và công nghiệp nhẹ."], "answer": 3, "figure": null, "explanation": "Trước đổi mới (ĐH III, IV, V), ta chủ trương 'ưu tiên phát triển công nghiệp nặng một cách hợp lý', nên đáp án 'ưu tiên nông nghiệp và CN nhẹ' là KHÔNG ĐÚNG (chỉ từ ĐH VI mới chuyển hướng sang 3 chương trình kinh tế trọng tâm)."}, {"num": 12, "topic": 0, "question": "Nội dung nào dưới đây không đúng với tính chất của nền kinh tế thị trường hiện đại:", "options": ["Các chủ thể kinh tế có tính độc lập trong sản xuất kinh doanh.", "Hệ thống thị trường phát triển đồng bộ và hoàn hảo.", "Giá cả cơ bản do nhà nước điều tiết.", "Có hệ thống pháp quy kiện toàn."], "answer": 2, "figure": null, "explanation": "Trong kinh tế thị trường, giá cả cơ bản do QUY LUẬT CUNG - CẦU điều tiết, không phải do Nhà nước quyết định bằng mệnh lệnh."}, {"num": 13, "topic": 0, "question": "Đáp án nào dưới đây thể hiện đúng và đầy đủ nhất về mục tiêu đổi mới mô hình tăng trưởng:", "options": ["Kết hợp có hiệu quả phát triển chiều rộng với chiều sâu, nhưng chú trọng chiều sâu.", "Chú trọng phát triển chiều rộng.", "Chú trọng phát triển chiều sâu.", "Chú trọng mục tiêu trước mắt."], "answer": 0, "figure": null, "explanation": "Văn kiện Đại hội XII và XIII chủ trương chuyển đổi mô hình tăng trưởng: Kết hợp hợp lý giữa chiều rộng và chiều sâu, lấy phát triển chiều sâu làm trọng tâm."}, {"num": 14, "topic": 0, "question": "Trung Quốc xâm lược và chiếm đóng trái phép quần đảo Hoàng Sa của Việt Nam từ năm nào trong các đáp án dưới đây:", "options": ["Năm 1972", "Năm 1974", "Năm 1979", "Năm 1988"], "answer": 1, "figure": null, "explanation": "Hải chiến Hoàng Sa diễn ra năm 1974, Trung Quốc đã dùng vũ lực cưỡng chiếm trái phép toàn bộ quần đảo Hoàng Sa từ tay quân lực VNCH."}, {"num": 15, "topic": 0, "question": "Nội dung nào dưới đây không phải là cơ sở và nhu cầu trực tiếp đòi hỏi Việt Nam phải đổi mới quan hệ đối ngoại theo hướng mở cửa, hội nhập:", "options": ["Toàn cầu hóa là một xu thế tất yếu khách quan.", "Xu thế các quốc gia chạy đua phát triển kinh tế.", "Nguy cơ Việt Nam bị tụt hậu xa hơn về kinh tế.", "Sự chống phá của các thế lực thù địch trong nước."], "answer": 3, "figure": null, "explanation": "Hội nhập là do yêu cầu phát triển LLSX, chống tụt hậu và xu thế toàn cầu, không xuất phát trực tiếp từ 'sự chống phá của thế lực thù địch'."}, {"num": 16, "topic": 0, "question": "Đáp án nào dưới đây không đúng với tư duy kinh tế thị trường của Đảng Cộng sản Việt Nam thời kỳ đổi mới?", "options": ["Coi kinh tế thị trường là sản phẩm do chủ nghĩa tư bản sinh ra.", "Có thể và cần thiết sử dụng kinh tế thị trường để xây dựng CNXH ở nước ta.", "Phát triển kinh tế thị trường định hướng XHCN là mô hình kinh tế tổng quát.", "Gắn nền kinh tế thị trường ở VN với hội nhập quốc tế."], "answer": 0, "figure": null, "explanation": "Từ ĐH IX (2001), Đảng ta đã khẳng định: 'Kinh tế thị trường không phải là sản phẩm riêng có của Chủ nghĩa tư bản, mà là thành tựu phát triển chung của nhân loại'."}, {"num": 17, "topic": 0, "question": "Luận điểm nào dưới đây thể hiện đúng và đầy đủ nhất đường lối kháng chiến chống Mỹ cứu nước:", "options": ["Kiên định tư tưởng chiến lược tiến công, tinh thần độc lập tự chủ.", "Thể hiện quyết tâm đánh và thắng đế quốc Mỹ xâm lược.", "Nắm vững và giương cao ngọn cờ độc lập dân tộc và chủ nghĩa xã hội, tiến hành đồng thời và kết hợp chặt chẽ hai chiến lược cách mạng trong hoàn cảnh cả nước có chiến tranh ở mức độ khác nhau...", "Chiến lược chiến tranh nhân dân, toàn dân, toàn diện..."], "answer": 2, "figure": null, "explanation": "Đường lối chung (ĐH III năm 1960) là kết hợp 2 chiến lược: CM XHCN ở miền Bắc và CM Dân tộc dân chủ nhân dân ở miền Nam - giương cao 2 ngọn cờ ĐLDT và CNXH."}, {"num": 18, "topic": 0, "question": "Đáp án nào dưới đây không đúng với các đặc trưng của toàn cầu hóa kinh tế:", "options": ["Quá trình LLSX và quan hệ kinh tế quốc tế vượt khỏi biên giới...", "Sự phân công lao động mang tính quốc gia.", "Mối quan hệ kinh tế giữa các quốc gia, khu vực đan xen nhau...", "Các nền kinh tế trở nên tuỳ thuộc lẫn nhau hơn."], "answer": 1, "figure": null, "explanation": "Toàn cầu hóa thì phân công lao động phải mang tính QUỐC TẾ, không còn thu hẹp ở phạm vi 'quốc gia'."}, {"num": 19, "topic": 0, "question": "Đội Việt Nam tuyên truyền giải phóng quân thành lập vào năm nào dưới đây:", "options": ["1944", "1943", "1942", "1941"], "answer": 0, "figure": null, "explanation": "Thành lập ngày 22/12/1944 tại khu rừng Trần Hưng Đạo (Cao Bằng), do Đại tướng Võ Nguyên Giáp chỉ huy, là tiền thân của QĐNDVN."}, {"num": 20, "topic": 0, "question": "Cơ chế quản lý kinh tế kế hoạch hóa, tập trung, quan liêu, bao cấp có nhiều nhược điểm. Nhược điểm nào cơ bản nhất:", "options": ["Nhà nước quản lý bằng mệnh lệnh 1 lên 2 xuống.", "Giá cả, lãi suất tính toán hình thức.", "Nhà nước thực hiện chế độ bao cấp đối với mọi đơn vị cấp dưới, kể cả doanh nghiệp NN và HTX.", "Bộ máy quản lý cồng kềnh."], "answer": 0, "figure": null, "explanation": "Theo đáp án chuẩn: Nhược điểm cơ bản nhất của cơ chế kế hoạch hóa tập trung, quan liêu, bao cấp là Nhà nước quản lý nền kinh tế chủ yếu bằng mệnh lệnh hành chính ('1 lên 2 xuống'), làm triệt tiêu tính chủ động của cơ sở."}, {"num": 21, "topic": 0, "question": "Đáp án nào dưới đây không đúng với các bước “đột phá” vào tư duy kinh tế trước Đại hội VI (12/1986):", "options": ["Hội nghị TW 6 khóa IV (8/1979) với quyết tâm “cởi trói”...", "Hội nghị TW 8 khóa V (6/1985) với chủ trương xóa bỏ cơ chế tập trung quan liêu bao cấp.", "Chỉ thị 100 (1981) công nhận một phần “Khoán hộ”.", "Kết luận của Bộ chính trị về 3 quan điểm kinh tế 8/1986."], "answer": 2, "figure": null, "explanation": "Chỉ thị 100 là chỉ đạo thực tiễn. Về mặt tư duy lý luận, 3 bước đột phá chính thức được ghi nhận là: Hội nghị TW 6 (Khóa IV), Hội nghị TW 8 (Khóa V) và Kết luận BCT tháng 8/1986."}, {"num": 22, "topic": 0, "question": "Luận điểm nào dưới đây không thuộc về đường lối đối ngoại trong thời kỳ đổi mới:", "options": ["“Việt Nam muốn là bạn với tất cả các nước...”", "“Việt Nam sẵn sàng là bạn, đối tác tin cậy...”", "“Việt Nam sẵn sàng là bạn, đối tác tin cậy và là thành viên có trách nhiệm...”", "“Việt Nam sẵn sàng là bạn, đối tác tin cậy với các nước trong phe xã hội chủ nghĩa”."], "answer": 3, "figure": null, "explanation": "Từ ĐH VII, ta chủ trương đa phương hóa, làm bạn với TẤT CẢ các nước (không chỉ bó hẹp trong phe XHCN vì hệ thống này đang tan rã)."}, {"num": 23, "topic": 0, "question": "Lý do nào khiến Khoán hộ ở Vĩnh Phúc năm 1966 bị Trung ương cấm:", "options": ["Khoán hộ xóa bỏ tình trạng “cha chung không ai khóc”.", "Khoán hộ gắn lợi ích người nông dân với ruộng đồng.", "Khoán hộ làm tăng sản xuất nông nghiệp.", "Khoán hộ là đưa nông dân quay trở về làm ăn “tư hữu”, phá vỡ quan hệ sản xuất XHCN, cản trở tiến bộ KHKT."], "answer": 3, "figure": null, "explanation": "Vào lúc đó, tư duy duy ý chí cho rằng khoán hộ là đi ngược lại nguyên tắc sở hữu tập thể XHCN, làm nảy sinh tư hữu tư bản chủ nghĩa."}, {"num": 24, "topic": 0, "question": "Hãy cho biết đế quốc Pháp nổ súng tấn công bán đảo Sơn Trà (Đà Nẵng) xâm lược nước ta vào năm nào?", "options": ["Năm 1858.", "Năm 1883.", "Năm 1884.", "Năm 1897."], "answer": 0, "figure": null, "explanation": "Chiều ngày 31/8, rạng sáng 1/9/1858, liên quân Pháp - Tây Ban Nha nổ súng đánh Đà Nẵng, mở đầu quá trình xâm lược VN."}, {"num": 25, "topic": 0, "question": "Nguyên nhân nào dưới đây có vai trò trực tiếp quyết định nhất dẫn tới thắng lợi của cuộc kháng chiến chống Mỹ cứu nước :", "options": ["Phong trào phản chiến ở trong lòng nước Mỹ.", "Nhân dân ta có truyền thống yêu nước chống xâm lược và sự lãnh đạo đúng đắn của Đảng.", "Có sự giúp đỡ của các nước xã hội chủ nghĩa.", "Tình đoàn kết Việt - Miên - Lào."], "answer": 1, "figure": null, "explanation": "Yếu tố nội lực: Truyền thống yêu nước vĩ đại của Dân tộc cùng sự lãnh đạo đúng đắn, mưu lược của Đảng là nguyên nhân chủ quan, quyết định nhất."}, {"num": 26, "topic": 0, "question": "Cách mạng tháng Tám (1945) giành chính quyền từ tay kẻ thù nào dưới đây:", "options": ["Quân đồng minh.", "Thực dân Pháp và phát xít Nhật.", "Phát xít Nhật.", "Chính quyền phong kiến nhà Nguyễn."], "answer": 2, "figure": null, "explanation": "Ngày 9/3/1945, Nhật đảo chính Pháp. Từ đó, kẻ thù chính sách của CMVN là Phát xít Nhật. Ta giành chính quyền trực tiếp từ tay Nhật và tay sai."}, {"num": 27, "topic": 0, "question": "Tìm câu viết sai về nguyên nhân dẫn đến thắng lợi của cuộc kháng chiến chống Mỹ cứu nước:", "options": ["Sự lãnh đạo đúng đắn của Đảng.", "Cuộc chiến đấu của nhân dân ở miền Nam.", "Miền Bắc hoàn thành xuất sắc chi viện.", "Sự ủng hộ hết lòng và giúp đỡ to lớn của các nước ASEAN."], "answer": 3, "figure": null, "explanation": "Trong thời kỳ chống Mỹ, tổ chức ASEAN (thành lập 1967) có một số nước (như Thái Lan, Philippines) có căn cứ lính Mỹ tham chiến tại VN, nên không có chuyện khối ASEAN giúp đỡ to lớn ta."}, {"num": 28, "topic": 0, "question": "Quân dân ta đã đánh bại chiến lược chiến tranh cục bộ của Mỹ trong khoảng thời gian nào dưới đây:", "options": ["1954-1960.", "1961-1965.", "1965-1968.", "1969-1975."], "answer": 2, "figure": null, "explanation": "Chiến tranh Cục bộ (1965-1968) được đánh dấu từ khi Mỹ ồ ạt đổ quân viễn chinh vào miền Nam và bị phá sản sau đòn Tết Mậu Thân 1968."}, {"num": 29, "topic": 0, "question": "Trong các yếu tố dẫn đến sự ra đời của Đảng Cộng sản Việt Nam, yếu tố nào dưới đây không đúng:", "options": ["Chủ nghĩa Mác-Lênin, tư tưởng Hồ Chí Minh", "Phong trào yêu nước của nhân dân Việt Nam...", "Phong trào công nhân Việt Nam...", "Phong trào Xô Viết Nghệ - Tĩnh."], "answer": 3, "figure": null, "explanation": "Đảng ra đời ngày 3/2/1930. Phong trào XVNT nổ ra sau đó (5/1930-1931), do Đảng lãnh đạo, nên nó không phải là yếu tố dẫn đến sự ra đời của Đảng."}, {"num": 30, "topic": 0, "question": "Yếu tố nào dưới đây đóng vai trò nền tảng tư tưởng của Đảng Cộng sản Việt Nam:", "options": ["Chủ nghĩa Mác-Lênin, tư tưởng Hồ Chí Minh", "Tinh thần yêu nước của nhân dân Việt Nam", "Tư tưởng xã hội chủ nghĩa.", "Tư tưởng Phật Giáo"], "answer": 0, "figure": null, "explanation": "Đảng Cộng sản Việt Nam lấy Chủ nghĩa Mác - Lênin và Tư tưởng Hồ Chí Minh làm nền tảng tư tưởng và kim chỉ nam cho hành động."}, {"num": 31, "topic": 0, "question": "Đáp án nào dưới đây không đúng khi đánh giá về ý nghĩa của cách mạng tháng Tám năm 1945:", "options": ["Nhà nước Việt Nam dân chủ cộng hòa ra đời", "Đập tan xiềng xích nô lệ của đế quốc Mỹ", "Chấm dứt chế độ phong kiến ở Việt Nam", "Làm phong phú thêm kho tàng lý luận của chủ nghĩa Mác - Lênin"], "answer": 1, "figure": null, "explanation": "Năm 1945 ta đánh đổ Pháp, Nhật và phong kiến, chưa phải đánh 'đế quốc Mỹ' (Mỹ nhảy vào thay Pháp từ sau 1954)."}, {"num": 32, "topic": 0, "question": "Trong các giải pháp thực hiện tiến bộ và công bằng xã hội viết dưới đây, giải pháp nào không chính xác:", "options": ["Tạo cơ hội để mọi người có việc làm.", "Mở rộng hệ thống an sinh xã hội đến mọi người dân.", "Thực hiện tốt các chính sách hỗ trợ nhà ở cho mọi đối tượng người dân Việt Nam.", "Phát triển thể dục thể thao toàn dân."], "answer": 2, "figure": null, "explanation": "Chính sách hỗ trợ nhà ở chỉ dành cho các đối tượng chính sách, người nghèo, công nhân..., không thể 'bao cấp' cho 'mọi đối tượng'."}, {"num": 33, "topic": 0, "question": "Nguyễn Ái Quốc đã chuẩn bị những điều kiện nào cho sự ra đời của Đảng. Tìm đáp án đúng và đầy đủ nhất:", "options": ["Chuẩn bị về tư tưởng", "Chuẩn bị về tổ chức", "Chuẩn bị về tư tưởng chính trị và tổ chức", "Chuẩn bị về chính trị"], "answer": 2, "figure": null, "explanation": "Nguyễn Ái Quốc đã truyền bá chủ nghĩa Mác - Lênin (tư tưởng chính trị) và lập ra Hội VN Cách mạng Thanh niên (tổ chức)."}, {"num": 34, "topic": 0, "question": "Tìm luận điểm đúng về cơ sở kinh tế của Nhà nước chuyên chính vô sản (giai đoạn 1958 - 1986):", "options": ["Nền kinh tế thị trường định hướng XHCN.", "Nền kinh tế tự cấp tự túc.", "Sở hữu toàn dân, loại trừ sở hữu tư nhân, nền kinh tế kế hoạch hóa tập trung quan liêu bao cấp.", "Nền kinh tế nhiều thành phần."], "answer": 2, "figure": null, "explanation": "Nhà nước CCVS áp dụng cơ chế xóa bỏ tư hữu, quy về quốc doanh và tập thể, quản lý kinh tế bằng mệnh lệnh hành chính."}, {"num": 35, "topic": 0, "question": "Dưới đây là những trích dẫn về Nhà nước chuyên chính vô sản (1958-1985). Tìm trích dẫn sai?", "options": ["Muốn đưa sự nghiệp cách mạng tới toàn thắng thì phải thiết lập... chuyên chính vô sản.", "Cơ sở xã hội của NN chuyên chính vô sản là giai cấp công nhân, nông dân và tiểu tư sản.", "Là nhà nước có sứ mệnh lịch sử xóa bỏ giai cấp tư sản, tiêu diệt tư hữu.", "Cơ sở kinh tế là nền kinh tế kế hoạch hóa tập trung."], "answer": 1, "figure": null, "explanation": "Cơ sở xã hội của Nhà nước chuyên chính vô sản là Liên minh Công - Nông (không có tiểu tư sản làm nòng cốt nền tảng chính thức)."}, {"num": 36, "topic": 0, "question": "Đại hội lần thứ mấy của Đảng đã xác định chủ trương về hội nhập quốc tế?", "options": ["Đại hội VI (1986).", "Đại hội VII (1991).", "Đại hội IX (2001).", "Đại hội XI (2011)."], "answer": 3, "figure": null, "explanation": "Nếu hỏi 'hội nhập quốc tế' (tổng quát, toàn diện), văn kiện chính thức nhấn mạnh mạnh mẽ ở Đại hội XI (2011). Tuy nhiên, theo đáp án chuẩn của bộ môn, ĐH IX (2001) đánh dấu chủ trương chủ động 'hội nhập kinh tế quốc tế'."}, {"num": 37, "topic": 0, "question": "Đáp án nào dưới đây thể hiện đầy đủ nhất về lĩnh vực hội nhập quốc tế:", "options": ["Hội nhập Chính trị, quốc phòng, an ninh.", "Hội nhập kinh tế.", "Hội nhập văn hóa, xã hội, y tế, giáo dục...", "Hội nhập toàn diện trên tất cả các lĩnh vực."], "answer": 3, "figure": null, "explanation": "Hội nhập quốc tế ngày nay được triển khai đồng bộ, toàn diện trên mọi lĩnh vực: kinh tế, chính trị, quốc phòng, an ninh, văn hóa, giáo dục..."}, {"num": 38, "topic": 0, "question": "Thành phần kinh tế nào sau đây được xác định giữ vai trò chủ đạo trong nền kinh tế?", "options": ["Kinh tế tư nhân.", "Kinh tế tập thể.", "Kinh tế nhà nước.", "Kinh tế có vốn đầu tư nước ngoài."], "answer": 2, "figure": null, "explanation": "Trong kinh tế thị trường định hướng XHCN, 'Kinh tế Nhà nước' luôn nắm vai trò chủ đạo, dẫn dắt nền kinh tế."}, {"num": 39, "topic": 0, "question": "Nội dung nào dưới đây không thuộc về tác động tích cực của hội nhập kinh tế quốc tế đối với các doanh nghiệp Việt Nam:", "options": ["Mở rộng thị trường xuất khẩu.", "Tiếp thu khoa học – công nghệ mới...", "Có cơ hội tham gia chuỗi giá trị toàn cầu.", "Nguy cơ thua ngay trên sân nhà"], "answer": 3, "figure": null, "explanation": "'Nguy cơ thua ngay trên sân nhà' là thách thức, rủi ro (tác động tiêu cực), không phải tác động tích cực."}, {"num": 40, "topic": 0, "question": "Đại hội lần nào thực hiện bước đột phá mở đầu quá trình đổi mới tư duy đối ngoại?", "options": ["Đại hội VI (1986).", "Đại hội VII (1991).", "Đại hội IX (2001).", "Đại hội XII (2016)."], "answer": 1, "figure": null, "explanation": "Theo đáp án chuẩn (Đại hội VII - 1991): Đại hội VII thực hiện bước đột phá mở đầu quá trình đổi mới tư duy đối ngoại theo hướng đa phương hóa, đa dạng hóa quan hệ quốc tế."}, {"num": 41, "topic": 0, "question": "Tìm nguyên nhân sâu xa và bao quát dẫn đến khủng hoảng kinh tế xã hội (1976 – 1996)?", "options": ["Do áp dụng cơ chế kế hoạch hóa, tập trung bao cấp.", "Do sai lầm về chủ trương chính sách, chỉ đạo chiến lược và tổ chức thực hiện.", "Do bố trí cơ cấu kinh tế thiên về công nghiệp nặng.", "Do sai lầm trong cải tạo các thành phần kinh tế."], "answer": 1, "figure": null, "explanation": "Đại hội VI chỉ rõ nguyên nhân bao quát nhất là do sai lầm khuyết điểm của Đảng về chủ trương, chính sách, chỉ đạo chiến lược và tổ chức thực hiện."}, {"num": 42, "topic": 0, "question": "Chọn đáp án đúng về sự ra đời của Đảng Cộng sản Việt Nam:", "options": ["Sự kết hợp giữa chủ nghĩa Mác - Lênin với phong trào công nhân và phong trào yêu nước của Việt Nam.", "Sự kết hợp giữa phong trào công nhân Việt Nam với chủ nghĩa Mác Lênin và phong trào công nhân quốc tế.", "Sự kết hợp giữa phong trào yêu nước, phong trào nông dân và chủ nghĩa Mác - lênin.", "Sự kết hợp giữa PT công nhân, trí thức yêu nước và học thuyết Tam dân."], "answer": 0, "figure": null, "explanation": "Theo Hồ Chí Minh, Đảng CSVN ra đời là sự kết hợp 3 yếu tố: CN Mác-Lênin, Phong trào công nhân, và Phong trào yêu nước (yếu tố đặc thù VN)."}, {"num": 43, "topic": 0, "question": "Thực tế “xé rào” nào dưới đây đã tạo cơ sở trực tiếp cho sự ra đời chủ trương “khoán 100” và “Khoán 10” trong nông nghiệp:", "options": ["Khoán hộ ở Vĩnh Phúc (1966).", "Thành phố Hồ Chí Minh chạy gạo phá cơ chế giá thu mua lương thực.", "An Giang đem hàng công nghiệp bán theo giá chợ...", "Dệt Thành công lách kẽ hở của chính sách..."], "answer": 0, "figure": null, "explanation": "Mô hình 'Khoán hộ' của Bí thư Kim Ngọc (Vĩnh Phúc năm 1966) dù bị cấm nhưng là thực tiễn sống động chứng minh sự ưu việt, làm tiền đề cho Khoán 100 và Khoán 10 sau này."}, {"num": 44, "topic": 0, "question": "Nội dung nào không nằm trong 3 chương trình kinh tế lớn được đề ra tại Đại hội Đảng lần thứ VI (1986):", "options": ["Chương trình lương thực thực phẩm.", "Chương trình công nghệ thông tin.", "Chương trình hàng tiêu dùng.", "Chương trình hàng xuất khẩu."], "answer": 1, "figure": null, "explanation": "3 chương trình kinh tế lớn Đại hội VI là: (1) Lương thực-Thực phẩm, (2) Hàng tiêu dùng, (3) Hàng xuất khẩu. Lúc đó chưa có CNTT."}, {"num": 45, "topic": 0, "question": "Nội dung nào dưới đây đánh giá đầy đủ nhất về bản chất của toàn cầu hoá kinh tế:", "options": ["Là một xu thế khách quan, chứa đựng nhiều mâu thuẫn.", "Là xu thế khách quan, vừa tích cực vừa tiêu cực.", "Là xu thế khách quan, lôi cuốn nhiều nước tham gia, bị một số nước PT và tập đoàn XQG chi phối, chứa đựng mâu thuẫn, có tích cực và tiêu cực.", "Là xu thế khách quan, đang bị một số nước PT chi phối."], "answer": 2, "figure": null, "explanation": "Đáp án C nêu đầy đủ cả tính khách quan, tính hai mặt (cơ hội - thách thức) và tính bất bình đẳng (bị chi phối bởi tư bản) của Toàn cầu hóa."}, {"num": 46, "topic": 0, "question": "Nội dung nào dưới đây nói về thách thức đối với các quốc gia chậm phát triển khi hội nhập kinh tế quốc tế:", "options": ["Mở rộng được thị trường xuất khẩu.", "Tiếp nhận được những công nghệ và kỹ thuật.", "Được đối xử công bằng hơn trên thị trường quốc tế.", "Sự yếu thế trong cạnh tranh trên cả 3 phương diện: quốc gia, doanh nghiệp, sản phẩm."], "answer": 3, "figure": null, "explanation": "Quốc gia chậm phát triển khi mở cửa sẽ gặp thách thức khốc liệt nhất là sức cạnh tranh yếu kém so với hàng hóa nước ngoài."}, {"num": 47, "topic": 0, "question": "Những câu sau đây đánh giá về thực trạng đổi mới thể chế chính trị ở nước ta. Tìm đánh giá sai:", "options": ["Đổi mới chính trị chưa đồng bộ với đổi mới kinh tế.", "Đổi mới thể chế chính trị đã phù hợp hoàn toàn với yêu cầu phát triển kinh tế thị trường, hội nhập quốc tế.", "Năng lực và hiệu quả hoạt động của hệ thống chính trị chưa ngang tầm nhiệm vụ.", "Cải cách hành chính chậm đổi mới."], "answer": 1, "figure": null, "explanation": "Nhận định 'đã phù hợp hoàn toàn' là sai, Đảng ta luôn thừa nhận đổi mới chính trị còn chậm, chưa đồng bộ với đổi mới kinh tế."}, {"num": 48, "topic": 0, "question": "Nội dung nào dưới đây thuộc về “Mô hình tăng trưởng kinh tế theo chiều rộng”:", "options": ["Tăng trưởng kinh tế chủ yếu dựa vào năng suất của các yếu tố tổng hợp.", "Tăng trưởng dựa đồng thời vốn đầu tư, xuất khẩu và thị trường trong nước.", "Tăng trưởng kinh tế chủ yếu sử dụng lợi thế tài nguyên thiên nhiên và nhân công rẻ.", "Tăng trưởng dựa vào nội lực đồng thời thu hút có hiệu quả các nguồn lực bên ngoài."], "answer": 2, "figure": null, "explanation": "Tăng trưởng chiều rộng là tăng trưởng dựa vào 'số lượng': mở rộng vốn, khai thác cạn kiệt tài nguyên, sử dụng nhân công rẻ, lao động phổ thông."}, {"num": 49, "topic": 0, "question": "Các nội dung dưới đây thuộc về đường lối đấu tranh giành chính quyền 1930 – 1945. Nội dung nào quan trọng nhất?", "options": ["Giương cao ngọn cờ độc lập dân tộc, kết hợp đúng đắn hai nhiệm vụ chống đế quốc và chống phong kiến, đặt lên hàng đầu nhiệm vụ chống đế quốc.", "Toàn dân nổi dậy trên nền tảng khối liên minh công nông.", "Lợi dụng mâu thuẫn trong hàng ngũ kẻ thù.", "Chọn đúng thời cơ."], "answer": 0, "figure": null, "explanation": "Từ Hội nghị TW8 (1941), Đảng đặt nhiệm vụ giải phóng dân tộc lên hàng đầu, đây là chuyển hướng chiến lược quan trọng nhất dẫn đến thành công CMT8."}, {"num": 50, "topic": 0, "question": "Tìm luận điểm không đúng với nhận thức và chính sách đối ngoại của Đảng cộng sản Việt Nam thời kỳ trước đổi mới?", "options": ["Nhận thức chủ quan, phiến diện: cho rằng chế độ tư bản \"đang trong cơn hấp hối”", "Nhìn thế giới như một vũ đài đấu tranh quyết liệt một mất một còn.", "Đánh giá chủ quan cho rằng chủ nghĩa xã hội là vô địch.", "Việt Nam muốn làm bạn với tất cả các nước trong cộng đồng thế giới..."], "answer": 3, "figure": null, "explanation": "Chủ trương 'Việt Nam muốn là bạn với tất cả các nước...' là Tư duy MỚI từ Đại hội VII (1991), KHÔNG PHẢI tư duy trước Đổi mới."}, {"num": 51, "topic": 0, "question": "Nội dung nào dưới đây không thuộc về đặc trưng của mô hình tăng trưởng kinh tế theo chiều rộng:", "options": ["Tăng trưởng chủ yếu dựa vào năng lực sáng tạo và ứng dụng khoa học công nghệ.", "Tăng trưởng kinh tế chủ yếu nhờ vào việc tăng vốn, lao động.", "Tăng trưởng chủ yếu nhờ vào xuất khẩu các sản phẩm thô.", "Tăng trưởng chủ yếu dựa vào khai thác tài nguyên thiên nhiên."], "answer": 0, "figure": null, "explanation": "Tăng trưởng dựa vào sáng tạo KHCN, tăng năng suất LĐ là đặc trưng của mô hình tăng trưởng theo CHIỀU SÂU."}, {"num": 52, "topic": 0, "question": "Nội dung nào dưới đây không thuộc về chủ trương Khoán 10 của Bộ chính trị năm 1988:", "options": ["Hộ nông dân là đơn vị sản xuất tự chủ.", "Hợp tác xã nông nghiệp được tổ chức một cách ồ ạt, cưỡng ép nông dân vào hợp tác xã.", "Thu hoạch vượt khoán sẽ được hưởng và tự do mua bán.", "Nhà nước chỉ làm chức năng quản lý về kinh tế."], "answer": 1, "figure": null, "explanation": "Cưỡng ép nông dân vào HTX ồ ạt là sai lầm của phong trào hợp tác hóa trước kia, Khoán 10 (1988) giao quyền tự chủ lại cho hộ nông dân."}, {"num": 53, "topic": 0, "question": "Tìm nhận thức không đúng so với tư duy đối ngoại của thời kỳ đổi mới (sau 1986):", "options": ["Nhìn thế giới như một vũ đài đấu tranh quyết liệt, một mất một còn giữa CNXH và Chủ nghĩa đế quốc.", "Việt Nam muốn làm bạn với tất cả các nước...", "Việt Nam sẵn sàng là bạn, là đối tác tin cây...", "Việt Nam sẵn sàng là bạn, là đối tác tin cậy và là thành viên có trách nhiệm..."], "answer": 0, "figure": null, "explanation": "Nhìn thế giới như một vũ đài đấu tranh một mất một còn là tư duy đối ngoại CŨ thời chiến tranh Lạnh, đã được Đảng bãi bỏ khi Đổi mới."}, {"num": 54, "topic": 0, "question": "Đại hội VI (1986) đã rút ra nhiều bài học kinh nghiệm. Bài học nào dưới đây bị viết sai:", "options": ["Trong hoạt động của mình Đảng phải quán triệt tư tưởng lấy dân làm gốc.", "Mọi chính sách phải xuất phát từ ý chí chủ quan của các nhà lãnh đạo.", "Phải biết kết hợp sức mạnh dân tộc với sức mạnh của thời đại...", "Phải xây dựng đảng ngang tầm nhiệm vụ..."], "answer": 1, "figure": null, "explanation": "Bài học đúng là phải 'xuất phát từ thực tế khách quan, tôn trọng và hành động theo quy luật khách quan', không được duy ý chí chủ quan."}, {"num": 55, "topic": 0, "question": "Nội dung nào dưới đây bị viết sai về nguyên nhân gây ra khủng hoảng kinh tế - xã hội trong giai đoạn 1976 – 1996 ở nước ta:", "options": ["Trong bố trí cơ cấu đầu tư không tính đến điều kiện và khả năng thực tế.", "Không thừa nhận nền kinh tế nhiều thành phần.", "Địch phá hoại bằng hải lục, không quân.", "Nhà nước quản lý nền kinh tế bằng kế hoạch, mệnh lệnh và chỉ tiêu."], "answer": 2, "figure": null, "explanation": "Giai đoạn 1976-1996 đất nước đã hòa bình, không còn chiến tranh phá hoại bằng hải quân, không quân của Mỹ nữa."}, {"num": 56, "topic": 0, "question": "Chỉ ra nguyên nhân khách quan khiến tăng trưởng nông nghiệp Việt Nam giảm dần trong những năm gần đây:", "options": ["Thiếu sự liên kết giữa các chủ thể tham gia chuỗi nông sản hàng hóa.", "Nền kinh tế nông nghiệp dựa trên kinh tế hộ manh mún.", "Tác động kép từ biến đổi khí hậu toàn cầu.", "Nông sản Việt nam đứng ở phân khúc thấp..."], "answer": 2, "figure": null, "explanation": "Biến đổi khí hậu, nước biển dâng, hạn mặn là yếu tố tự nhiên 'khách quan' tác động mạnh đến nông nghiệp VN."}, {"num": 57, "topic": 0, "question": "Đáp án nào dưới đây không đúng với quan niệm của Đảng về nền kinh tế thị trường định hướng XHCN ở nước ta:", "options": ["Nền kinh tế được đảm bảo tính định hướng xã hội chủ nghĩa...", "Nền kinh tế thị trường hội nhập với các nước xã hội chủ nghĩa.", "Nền kinh tế vận hành đầy đủ, đồng bộ theo quy luật KTTT.", "Nhằm mục tiêu: dân giàu, nước mạnh..."], "answer": 1, "figure": null, "explanation": "Việt Nam chủ trương hội nhập kinh tế toàn cầu với TẤT CẢ các nước, không chỉ bó hẹp trong khối 'các nước XHCN'."}, {"num": 58, "topic": 0, "question": "Nội dung nào dưới đây trong Cương lĩnh chính trị đầu tiên của Đảng thể hiện tư tưởng đại đoàn kết dân tộc của Hồ Chí Minh:", "options": ["Vạch ra đường lối của cách mạng Việt Nam là làm tư sản dân quyền CM...", "Nhiệm vụ cách mạng nổi lên hàng đầu là chống đế quốc.", "Đảng có chủ trương tập hợp giai cấp công nhân, nông dân và phân hóa, lôi kéo các giai cấp, tầng lớp khác về phía cách mạng.", "Cương lĩnh khẳng định lãnh đạo là giai cấp vô sản."], "answer": 2, "figure": null, "explanation": "Tập hợp, lôi kéo tư sản dân tộc, trí thức, tiểu tư sản, trung nông... là biểu hiện rõ nét của tư tưởng Đại đoàn kết dân tộc của Nguyễn Ái Quốc."}, {"num": 59, "topic": 0, "question": "Nhận thức nào dưới đây của Luận Cương chính trị 10/1930 là cơ sở dẫn tới các nhận thức hạn chế khác:", "options": ["Không vạch rõ mâu thuẫn chủ yếu của xã hội thuộc địa là mâu thuẫn giữa toàn thể dân tộc với đế quốc.", "Không nhấn mạnh nhiệm vụ giải phóng dân tộc mà nặng về ruộng đất.", "Chưa đánh giá đúng vai trò của tiểu tư sản, tư sản dân tộc...", "Không đề ra được chiến lược liên minh rộng rãi."], "answer": 0, "figure": null, "explanation": "Do Trần Phú không xác định được mâu thuẫn chủ yếu là mâu thuẫn Dân tộc, dẫn tới sai lầm về sắp xếp nhiệm vụ và tập hợp lực lượng."}, {"num": 60, "topic": 0, "question": "Hạn chế nào của Luận Cương chính trị 10/1930 trái với tư tưởng đại đoàn kết dân tộc được nêu trong Cương lĩnh chính trị đầu tiên:", "options": ["Không vạch rõ mâu thuẫn chủ yếu của xã hội Việt Nam thuộc địa.", "Không nhấn mạnh nhiệm vụ giải phóng dân tộc...", "Chưa đánh giá đúng vai trò cách mạng của giai cấp tiểu tư sản...", "Không đề ra được chiến lược liên minh dân tộc và giai cấp rộng rãi trong cuộc đấu tranh chống đế quốc xâm lược và tay sai."], "answer": 3, "figure": null, "explanation": "Luận cương 10/1930 chỉ bám vào công - nông mà gạt bỏ tiểu tư sản, tư sản dân tộc, làm hẹp mặt trận đoàn kết so với Cương lĩnh đầu tiên."}, {"num": 61, "topic": 0, "question": "Tìm nội dung không đúng về những thành tựu đạt được sau 30 năm đổi mới, xây dựng, phát triển văn hóa, con người Việt Nam:", "options": ["Nhiều giá trị văn hóa truyền thống được kế thừa, bảo tồn.", "Không gắn được nhiệm vụ xây dựng văn hóa, con người với nhiệm vụ xây dựng và phát triển đất nước...", "Xã hội hóa hoạt động văn hóa ngày càng được mở rộng.", "Hệ thống thể chế, thiết chế văn hóa, giao lưu quốc tế khởi sắc."], "answer": 1, "figure": null, "explanation": "'Không gắn được nhiệm vụ...' là phần YẾU KÉM/HẠN CHẾ, không phải là 'Thành tựu'."}, {"num": 62, "topic": 0, "question": "Nội dung nào dưới đây đúng với mục tiêu xây dựng, phát triển văn hóa, con người Việt Nam hiện nay:", "options": ["Xây dựng nền văn hoá và con người Việt Nam phát triển toàn diện, hướng đến Chân - Thiện - Mỹ, thấm nhuần tinh thần dân tộc, nhân văn, dân chủ và khoa học.", "Xã hội hóa hoạt động văn hóa ngày càng mở rộng.", "Nhiều di sản văn hóa được bảo tồn, tôn tạo.", "Hệ thống thiết chế văn hóa từng bước được tăng cường."], "answer": 0, "figure": null, "explanation": "Văn kiện ĐH XI, XII quy định mục tiêu trọng tâm là xây dựng con người VN toàn diện, hướng đến Chân-Thiện-Mỹ, thấm nhuần tinh thần dân tộc, khoa học."}, {"num": 63, "topic": 0, "question": "Nội dung nào dưới đây nói về thành tựu đạt được trong 30 năm đổi mới xây dựng, phát triển văn hóa, con người:", "options": ["Môi trường văn hóa tồn tại những biểu hiện thiếu lành mạnh...", "Gắn nhiệm vụ xây dựng văn hóa, con người với nhiệm vụ phát triển đất nước.", "Đạo đức, lối sống có mặt xuống cấp đáng lo ngại.", "Việc bảo tồn, phát huy giá trị di sản văn hóa đạt hiệu quả chưa cao."], "answer": 1, "figure": null, "explanation": "Các đáp án A, C, D đều là Hạn chế, Yếu kém. Chỉ có đáp án B là Thành tựu tích cực."}, {"num": 64, "topic": 0, "question": "Nội dung nào dưới đây bàn về hạn chế trong xây dựng, phát triển văn hóa, con người Việt Nam hiện nay:", "options": ["Môi trường văn hóa tồn tại những biểu hiện thiếu lành mạnh, ngoại lai, trái thuần phong mỹ tục; tệ nạn xã hội gia tăng.", "Gắn nhiệm vụ xây dựng văn hóa với xây dựng đất nước.", "Nhiều giá trị văn hóa truyền thống được kế thừa.", "Hệ thống thể chế quản lý nhà nước từng bước được tăng cường."], "answer": 0, "figure": null, "explanation": "Tệ nạn gia tăng, lối sống thực dụng, ngoại lai là những yếu kém, suy thoái trong môi trường văn hóa hiện nay."}, {"num": 65, "topic": 0, "question": "Nội dung nào dưới đây không thuộc về nhiệm vụ xây dựng, phát triển văn hóa, con người Việt Nam hiện nay:", "options": ["Xây dựng con người VN phát triển toàn diện phải trở thành một mục tiêu của chiến lược.", "Hệ thống thể chế, thiết chế văn hóa và công tác quản lý nhà nước về văn hóa từng bước được tăng cường.", "Xây dựng môi trường văn hoá lành mạnh, phù hợp bối cảnh KTTT định hướng XHCN.", "Xây dựng văn hoá trong chính trị và kinh tế..."], "answer": 1, "figure": null, "explanation": "'Hệ thống thiết chế... từng bước được tăng cường' là câu đánh giá THỰC TRẠNG (thành tựu), không phải là câu văn quy định NHIỆM VỤ."}, {"num": 66, "topic": 0, "question": "Tìm điểm mới trong phương hướng đổi mới mô hình tăng trưởng và cơ cấu lại nền kinh tế của Đại hội XIII trong thời đại cách mạng 4.0:", "options": ["Kết hợp hợp lý giữa tăng trưởng theo chiều rộng với chiều sâu...", "Kết hợp hài hòa mục tiêu trước mắt và mục tiêu lâu dài.", "Phát huy vai trò quyết định của nội lực...", "Cải thiện môi trường đầu tư, kinh doanh, thúc đẩy khởi nghiệp sáng tạo... ứng dụng mạnh mẽ các thành tựu của khoa học và công nghệ, nhất là cuộc CM công nghiệp lần thứ tư."], "answer": 3, "figure": null, "explanation": "Đại hội XIII nhấn mạnh đặc biệt vào việc tận dụng thành tựu của Cuộc cách mạng công nghiệp lần thứ 4 (4.0) và Đổi mới sáng tạo."}, {"num": 67, "topic": 0, "question": "Tìm đáp án không đúng trong đổi mới cơ cấu kinh tế của Đại hội XIII nhấn mạnh một số loại dịch vụ cần được ưu tiên phát triển:", "options": ["Tập trung ưu tiên phát triển dịch vụ du lịch, thương mại, viễn thông, CNTT.", "Tập trung ưu tiên phát triển dịch vụ du lịch, thương mại, viễn thông, CNTT và nông nghiệp", "Phát triển dịch vụ vận tải, lô-gi-stíc, dịch vụ kỹ thuật...", "Phát triển dịch vụ công nghiệp."], "answer": 1, "figure": null, "explanation": "Nông nghiệp là khu vực sản xuất (Khu vực I), không thuộc nhóm 'Dịch vụ' (Khu vực III)."}, {"num": 68, "topic": 0, "question": "Tìm đáp án thể hiện đúng nhu cầu cấp bách phải đổi mới mô hình tăng trưởng và tái cơ cấu nền kinh tế của Việt Nam:", "options": ["Do tác động của cách mạng khoa học công nghệ", "Do tác động của toàn cầu hóa kinh tế", "Do tác động của biến đổi khí hậu toàn cầu", "Do nguy cơ tụt hậu về kinh tế và sớm ra khỏi “bẫy thu nhập trung bình”"], "answer": 3, "figure": null, "explanation": "Việt Nam chuyển đổi mô hình nhằm tránh sập 'bẫy thu nhập trung bình', duy trì tốc độ phát triển cao để không tụt hậu so với khu vực."}, {"num": 69, "topic": 0, "question": "Tìm đáp án sai so với mục tiêu của Đại hội XII về đổi mới mô hình tăng trưởng kinh tế nước ta:", "options": ["Phát triển kinh tế gắn liền với đảm bảo quốc phòng, an ninh", "Phát triển kinh tế gắn liền với phát triển văn hóa, tiến bộ công bằng XH", "Phát triển kinh tế gắn liền với bảo vệ môi trường", "Chú trọng phát triển chiều rộng"], "answer": 3, "figure": null, "explanation": "Mục tiêu đổi mới là chuyển trọng tâm sang phát triển theo CHIỀU SÂU (tăng năng suất, chất lượng), không còn chú trọng chiều rộng."}, {"num": 70, "topic": 0, "question": "Tìm đáp án sai khi đánh giá về nguy cơ “sập bẫy thu nhập trung bình” ở nước ta hiện nay:", "options": ["Sử dụng hiệu quả mô hình tăng trưởng theo chiều sâu", "Sử dụng lao động trình độ thấp", "Sử dụng vốn kém hiệu quả khoa học công nghệ thấp", "Quản lý vĩ mô kém hiệu quả"], "answer": 0, "figure": null, "explanation": "Sử dụng hiệu quả chiều sâu là GIẢI PHÁP để thoát bẫy thu nhập trung bình, không phải là NGUY CƠ."}, {"num": 71, "topic": 1, "question": "Nhận thức nào dưới đây của Đảng về kinh tế thị trường định hướng xã hội chủ nghĩa trước đổi mới:", "options": ["Coi kinh tế thị trường là cái riêng có của chủ nghĩa tư bản, không phải là thành tựu của văn minh chung nhân loại.", "Phát triển nền kinh tế thị trường ĐH XHCN là mô hình phát triển tổng quát...", "Đã thừa nhận có thể và cần thiết sử dụng kinh tế thị trường để xây dựng CNXH.", "Gắn nền kinh tế thị trường của nước ta với quá trình toàn cầu hóa..."], "answer": 0, "figure": null, "explanation": "Trước năm 1986, tư duy kinh tế của ta đánh đồng Kinh tế thị trường là của Chủ nghĩa tư bản, từ đó cấm đoán thị trường tự do."}, {"num": 72, "topic": 1, "question": "Đáp án nào dưới đây không đúng khi xác định nguyên nhân dẫn đến những hạn chế trong đường lối đối ngoại thời kỳ trước đổi mới:", "options": ["Do chịu nhiều ảnh hưởng các quan điểm quốc tế của Liên Xô.", "Do tư tưởng chủ quan, say sưa với thắng lợi sau giải phóng miền Nam.", "Do phân tích đúng và kịp thời tình hình thế giới", "Do không nhận thức được xu thế chuyển từ đối đầu sang hòa hoãn..."], "answer": 2, "figure": null, "explanation": "Hạn chế đối ngoại trước 1986 chính là do chúng ta CHƯA phân tích đúng và kịp thời sự chuyển biến của thế giới (từ đối đầu sang hợp tác KT)."}, {"num": 73, "topic": 1, "question": "Đáp án nào giải thích đúng với quan niệm về độc lập, tự chủ trong đường lối đối ngoại của Đảng ta:", "options": ["Đối ngoại độc lập là không phụ thuộc vào đường lối đối ngoại của các nước khác, tự chủ là không để đường lối đối ngoại của nước khác chi phối...", "Đối ngoại độc lập, tự chủ là không đối đầu, không gây chiến tranh", "Đối ngoại độc lập, tự chủ là triển khai hoạt động đối ngoại trên nhiều mặt...", "Đối ngoại độc lập, tự chủ là tăng cường ngoại giao nhân dân."], "answer": 0, "figure": null, "explanation": "Độc lập tự chủ có nghĩa là Việt Nam tự quyết định đường lối của mình vì lợi ích quốc gia - dân tộc, không đi theo quỹ đạo hay bị ép buộc bởi nước lớn."}, {"num": 74, "topic": 1, "question": "Đáp án nào giải thích đúng với quan niệm về đa dạng hóa, đa phương hóa trong đường lối đối ngoại của Đảng ta:", "options": ["Đa phương hoá... là đưa ra những quyết định không rơi vào thế bị động.", "Đa phương hoá, đa dạng hoá... là triển khai hoạt động đối ngoại trên nhiều mặt, nhiều phương diện, thiết lập quan hệ với nhiều nhóm nước, nhiều quốc gia, khu vực.", "Đa phương hoá... là không đối đầu, không gây chiến tranh.", "Đa phương hoá... là không phụ thuộc vào đường lối đối ngoại của các nước khác."], "answer": 1, "figure": null, "explanation": "Đa phương - đa dạng nghĩa là mở rộng quan hệ với mọi đối tác, tổ chức trên toàn thế giới, không phân biệt chế độ chính trị."}, {"num": 75, "topic": 1, "question": "Đáp án nào giải thích đúng với quan niệm về đường lối đối ngoại vì hoà bình, hợp tác và phát triển mà Đại hội XII nêu ra:", "options": ["Là không đối đầu, không gây chiến tranh mà là tăng cường hợp tác, cùng nhau xây dựng, cùng nhau phát triển.", "Là không phụ thuộc vào đường lối đối ngoại của các nước khác...", "Là đưa ra những quyết định về đường lối không rơi vào thế bị động.", "Là triển khai hoạt động đối ngoại trên nhiều mặt, nhiều quốc gia."], "answer": 0, "figure": null, "explanation": "Mục tiêu cốt lõi của ngoại giao Việt Nam là gác lại quá khứ, không đối đầu, tạo môi trường hòa bình để phát triển kinh tế."}, {"num": 76, "topic": 1, "question": "Đáp án nào dưới đây viết đầy đủ nhất về chủ trương hội nhập toàn diện của Đảng ta:", "options": ["“Việt Nam sẵn sàng là bạn, đối tác tin cậy và là thành viên có trách nhiệm trong cộng đồng quốc tế, chủ động và tích cực hội nhập quốc tế”.", "“Việt Nam muốn là bạn với tất cả các nước...”", "“Việt Nam sẵn sàng là bạn, là đối tác tin cậy... chủ động hội nhập kinh tế quốc tế”.", "“Đối với các nước dân chủ, Việt Nam sẵn sàng thực thi chính sách mở cửa...”"], "answer": 0, "figure": null, "explanation": "Đây là tuyên bố chính thức của Đảng từ Đại hội XI (2011), đánh dấu bước chuyển từ 'hội nhập kinh tế' sang 'hội nhập quốc tế toàn diện' và nâng vị thế thành 'thành viên có trách nhiệm'."}, {"num": 77, "topic": 1, "question": "Luận điểm nào dưới đây giải thích đúng vai trò của nhà nước trong nền kinh tế thị trường định hướng xã hội chủ nghĩa:", "options": ["Nhà nước đóng vai trò xây dựng và hoàn thiện thể chế để định hướng, quản lý nền kinh tế, tạo môi trường cạnh tranh bình đẳng.", "Nhà nước đóng vai trò chủ yếu trong kinh doanh, tạo ra của cải cho xã hội", "Nhà nước đóng vai trò giải quyết phân bổ các nguồn lực kinh tế.", "Nhà nước đóng vài trò cấp phát, xin - cho."], "answer": 0, "figure": null, "explanation": "Nhà nước chuyển từ can thiệp trực tiếp bằng mệnh lệnh sang vai trò 'Kiến tạo', xây dựng luật pháp, môi trường minh bạch để thị trường vận hành."}, {"num": 78, "topic": 1, "question": "Tìm nguyên nhân chủ quan cơ bản nhất dẫn đến khủng hoảng kinh tế - xã hội trong thời kỳ trước đổi mới?", "options": ["Cơ sở vật chất kỹ thuật còn quá yếu.", "Thiên tai liên miên.", "Viện trợ của nước ngoài bị giảm.", "Sử dụng cơ chế kinh tế kế hoạch hóa tập trung, quan liêu, bao cấp."], "answer": 3, "figure": null, "explanation": "Cơ chế quan liêu bao cấp duy trì quá lâu đã kìm hãm hoàn toàn động lực sản xuất của người lao động, là nguyên nhân sâu xa từ bản thân ta."}, {"num": 79, "topic": 1, "question": "Nội dung nào là đổi mới quan trọng nhất trong các chủ trương chính sách của Đại hội Đảng lần thứ VI (1986):", "options": ["Kiên quyết xóa bỏ cơ chế kế hoạch hóa tập trung quan liêu bao cấp.", "Ba chương trình kinh tế lớn: Lương thực - thực phẩm; hàng tiêu dùng; hàng xuất khẩu.", "Chính sách đối ngoại dựa chủ yếu vào Liên Xô...", "Lần đầu tiên, chính sách xã hội được đặt đúng tầm."], "answer": 0, "figure": null, "explanation": "Xóa bỏ bao cấp là bước ngoặt quyết định mọi chính sách khác, giải phóng lực lượng sản xuất để chuyển sang kinh tế hàng hóa."}, {"num": 80, "topic": 1, "question": "Nội dung nào dưới đây xác định những đặc trưng của kinh tế thị trường định hướng xã hội chủ nghĩa ở nước ta:", "options": ["Là nền kinh tế hiện vật.", "Là nền kinh tế quản lý theo kiểu tập trung, quan liêu bao cấp.", "Là nền kinh tế thị trường tư bản chủ nghĩa.", "Kinh tế thị trường là nền kinh tế vận hành đầy đủ, đồng bộ theo các quy luật của KTTT, đồng thời bảo đảm định hướng XHCN phù hợp với từng giai đoạn..."], "answer": 3, "figure": null, "explanation": "KTTT định hướng XHCN tuân thủ mọi quy luật khách quan của thị trường (cung cầu, cạnh tranh) nhưng có sự điều tiết của Nhà nước XHCN để đảm bảo an sinh."}, {"num": 81, "topic": 1, "question": "Luận điểm nào dưới đây nói lên cơ sở kinh tế của Nhà nước chuyên chính vô sản:", "options": ["Là nền kinh tế thị trường định hướng xã hội chủ nghĩa.", "Là nền kinh tế kế hoạch hóa tập trung quan liêu bao cấp với chế độ sở hữu toàn dân, loại trừ kinh tế tư nhân.", "Là nền kinh tế tự nhiên, tự cung, tự cấp.", "Là nền kinh tế nhiều chế độ sở hữu, nhiều thành phần."], "answer": 1, "figure": null, "explanation": "Đặc trưng kinh tế lớn nhất của thời kỳ trước 1986 là nhà nước hóa toàn bộ nền kinh tế, cấm buôn bán cá thể tư nhân."}, {"num": 82, "topic": 1, "question": "Hạn chế, yếu kém nào sau đây chứng tỏ cơ chế kinh tế cũ vẫn chưa bị xóa bỏ hoàn toàn ở Việt Nam hiện nay:", "options": ["Doanh nghiệp Nhà nước hoạt động kém hiệu quả...", "Hiệu lực, hiệu quả quản lý nhà nước chưa cao...", "Vẫn còn tình trạng bao cấp, xin - cho trong nhiều kĩnh vực quản lý.", "Trình độ phát triển của các loại thị trường còn thấp..."], "answer": 2, "figure": null, "explanation": "Cơ chế 'xin - cho' là tàn dư đặc trưng của thời kỳ quan liêu bao cấp vẫn còn rơi rớt lại trong hệ thống thủ tục hành chính ngày nay."}, {"num": 83, "topic": 1, "question": "Tìm đáp án có nội dung sai?", "options": ["Giai đoạn 1955-1957 thực hiện kinh tế thị trường với nền kinh tế nhiều thành phần...", "Giai đoạn 1958 – 1975, thực hiện mô hình kinh tế kế hoạch hóa tập trung quan liêu bao cấp ở miền Nam.", "Giai đoạn 1975 – 1985, thực hiện kế hoạch hóa tập trung trên quy mô cả nước.", "Giai đoạn 1986 – nay, thực hiện KTTT định hướng XHCN."], "answer": 1, "figure": null, "explanation": "Sai ở chỗ: Giai đoạn 1958-1975, Miền Nam đang thuộc chế độ tư bản (VNCH) kinh tế tự do, miền Bắc mới thực hiện bao cấp."}, {"num": 84, "topic": 1, "question": "Nội dung nào dưới đây trong Cương lĩnh chính trị đầu tiên của Đảng xác định đường lối tổng quát của cách mạng Việt Nam:", "options": ["Đường lối của cách mạng Việt Nam là làm tư sản dân quyền CM và thổ địa CM để đi tới xã hội cộng sản.", "Nhiệm vụ cách mạng bao gồm cả 2 nội dung... nổi lên hàng đầu là nhiệm vụ chống đế quốc.", "Đảng có nhiệm vụ tập hợp giai cấp công nhân...", "Cương lĩnh khẳng định lãnh đạo cách mạng là giai cấp vô sản..."], "answer": 0, "figure": null, "explanation": "Chính cương vắn tắt (1930) xác định phương hướng chiến lược: 'Làm tư sản dân quyền cách mạng và thổ địa cách mạng để đi tới xã hội cộng sản'."}, {"num": 85, "topic": 1, "question": "Luận điểm nào sau đây bị viết sai về đặc trưng nhà nước của Nhà nước pháp quyền xã hội chủ nghĩa ở Việt Nam:", "options": ["Là nhà nước của dân, do dân và vì dân...", "Quyền lực nhà nước là thống nhất, không có sự phân công rành mạch và phối hợp chặt chẽ giữa các cơ quan nhà nước...", "Nhà nước được tổ chức và hoạt động trong khuôn khổ Hiến pháp và pháp luật.", "Nhà nước tôn trọng và bảo vệ quyền con người, quyền công dân."], "answer": 1, "figure": null, "explanation": "Hiến pháp VN quy định Quyền lực NN là thống nhất CÓ sự phân công, phối hợp, kiểm soát lẫn nhau. Câu này viết 'không có sự phân công' là sai lý luận."}, {"num": 86, "topic": 1, "question": "Đại hội lần thứ mấy của Đảng đã đề ra các định hướng lớn để từng bước ra khỏi khủng hoảng kinh tế - xã hội nghiêm trọng?", "options": ["Đại hội Đảng toàn quốc lần thứ V (1981)", "Đại hội Đảng toàn quốc lần thứ VI (1986)", "Đại hội Đảng toàn quốc lần thứ VII (1991)", "Đại hội Đảng toàn quốc lần thứ IX (2001)"], "answer": 1, "figure": null, "explanation": "Đại hội VI (1986) là Đại hội Đổi mới, chính thức thừa nhận sai lầm và đề ra đường lối cứu vãn, đưa đất nước dần thoát khỏi khủng hoảng."}, {"num": 87, "topic": 1, "question": "Nội dung nào dưới đây không đúng với thực trạng thể chế kinh tế thị trường ở nước ta hiện nay:", "options": ["Hệ thống pháp luật chưa hoàn chỉnh và đồng bộ...", "Thể chế kinh tế thị trường ĐH XHCN còn hạn chế...", "Quyền tự do kinh doanh chưa được tôn trọng đầy đủ, môi trường không thật sự thông thoáng.", "Môi trường đầu tư kinh doanh đã bảo đảm tốt cạnh tranh lành mạnh, bình đẳng giữa các thành phần kinh tế."], "answer": 3, "figure": null, "explanation": "Thực tế các báo cáo luôn nhận định môi trường kinh doanh vẫn còn nhiều rào cản, chưa thực sự bình đẳng hoàn toàn (doanh nghiệp NN vẫn được ưu đãi ngầm)."}, {"num": 88, "topic": 1, "question": "Tìm nguyên nhân của mọi nguyên nhân dẫn đến khủng hoảng kinh tế - xã hội thời kỳ trước đổi mới?", "options": ["Sai lầm trong bố trí cơ cấu đầu tư.", "Sai lầm trong công nghiệp hóa.", "Sai lầm trong hoạt động tư tưởng, tổ chức và công tác cán bộ của Đảng.", "Sai lầm trong phân phối lưu thông."], "answer": 2, "figure": null, "explanation": "Đại hội VI kết luận: Mọi sai lầm về kinh tế suy cho cùng đều bắt nguồn từ sai lầm trong công tác tư tưởng và tổ chức cán bộ (bố trí sai người, tư duy bảo thủ)."}, {"num": 89, "topic": 1, "question": "Luận điểm nào dưới đây là định hướng quyết tâm chính trị để từng bước ra khỏi khủng hoảng kinh tế - xã hội được nêu trong văn kiện Đại hội VI (1986):", "options": ["Đổi mới là vấn đề có ý nghĩa sống còn, phải đổi mới toàn diện, trước hết là đổi mới tư duy.", "Đổi mới nhận thức và chính sách cải tạo xã hội chủ nghĩa.", "Đổi mới cơ chế quản lí kinh tế.", "Đổi mới thể chế đối ngoại."], "answer": 0, "figure": null, "explanation": "Lời văn lịch sử tại Đại hội VI: 'Đối với nước ta, đổi mới là vấn đề có ý nghĩa sống còn', thể hiện quyết tâm chính trị tột độ của toàn Đảng."}, {"num": 90, "topic": 1, "question": "Nội dung nào dưới đây không có trong các định hướng lớn để từng bước ra khỏi khủng hoảng được nêu tại Đại hội VI (1986):", "options": ["Định hướng quyết tâm chính trị.", "Định hướng đổi mới tư duy chính trị.", "Định hướng chính sách kinh tế - xã hội.", "Định hướng đổi mới hệ thống chính trị."], "answer": 3, "figure": null, "explanation": "Đại hội VI tập trung chủ yếu vào Đổi mới kinh tế. 'Đổi mới hệ thống chính trị' thực sự được đặt ra từ Hội nghị TW6 khóa VI và rõ nét tại Đại hội VII."}, {"num": 91, "topic": 1, "question": "Nội dung nào dưới đây không nằm trong các định hướng về chính sách kinh tế - xã hội được đề ra tại Đại hội Đảng lần thứ VI (1986):", "options": ["Bố trí lại cơ cấu kinh tế, điều chỉnh cơ cấu đầu tư", "Tăng cường quốc phòng, an ninh", "Mở rộng và nâng cao hiệu quả kinh tế đối ngoại", "Phát huy mạnh mẽ động lực khoa học - kỹ thuật"], "answer": 1, "figure": null, "explanation": "ĐH VI xác định 4 định hướng kinh tế trọng tâm. Việc tăng cường QPAN là nhiệm vụ thường xuyên, không nằm trong các giải pháp điều chỉnh cơ cấu kinh tế trực tiếp."}, {"num": 92, "topic": 1, "question": "Đáp án nào dưới đây viết sai về định hướng đổi mới tư duy chính trị được Đại hội VI (1986 ) tổng kết:", "options": ["Nhìn thẳng vào sự thật, đánh giá đúng sự thật, nói rõ sự thật", "Xuất phát từ thực tế, tôn trọng và hành động theo quy luật khách quan", "Lấy dân làm gốc", "Tăng cường chuyên chính vô sản."], "answer": 3, "figure": null, "explanation": "'Chuyên chính vô sản' là cụm từ mang nặng tư duy đấu tranh giai cấp thời kỳ cũ. Đổi mới tư duy là nhìn vào sự thật, tôn trọng quy luật khách quan."}, {"num": 93, "topic": 1, "question": "Nền kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam hiện nay có nhiều hình thức sở hữu. Tìm đáp án đúng và đầy đủ nhất:", "options": ["Sở hữu toàn dân, sở hữu tập thể.", "Sở hữu tư nhân, sở hữu tập thể.", "Sở hữu toàn dân, sở hữu tập thể, sở hữu tư nhân.", "Sở hữu toàn dân, sở hữu tư nhân."], "answer": 2, "figure": null, "explanation": "Hệ thống pháp luật hiện hành công nhận 3 hình thức sở hữu cốt lõi: toàn dân (nhà nước đại diện), tập thể và tư nhân."}, {"num": 94, "topic": 1, "question": "Nền kinh tế thị trường ĐH XHCN ở Việt Nam hiện nay có nhiều thành phần kinh tế. Tìm đáp án đúng và đầy đủ nhất?", "options": ["Kinh tế nhà nước, kinh tế tập thể, kinh tế tư nhân, kinh tế cá thể.", "Kinh tế nhà nước, kinh tế tư nhân, kinh tế có vốn đầu tư nước ngoài.", "Kinh tế tư nhân, kinh tế tập thể, kinh tế có vốn đầu tư NN.", "Kinh tế nhà nước, kinh tế tập thể, kinh tế tư nhân, kinh tế có vốn ĐT nước ngoài."], "answer": 3, "figure": null, "explanation": "Văn kiện ĐH XII, XIII cô đọng lại 4 thành phần kinh tế cơ bản: Nhà nước, Tập thể, Tư nhân, và Có vốn đầu tư nước ngoài (FDI)."}, {"num": 95, "topic": 1, "question": "Hãy cho biết nội dung nào dưới đây không đúng với tính chất chung của kinh tế thị trường:", "options": ["Chủ thể thị trường phải độc lập.", "Thủ tiêu cạnh trạnh.", "Hệ thống thị trường hoàn hảo.", "Giá cả cơ bản do cung cầu điều tiết."], "answer": 1, "figure": null, "explanation": "Đã là kinh tế thị trường thì phải có Cạnh Tranh tự do. 'Thủ tiêu cạnh tranh' là đặc điểm của mô hình bao cấp hoặc độc quyền tuyệt đối."}, {"num": 96, "topic": 1, "question": "Hãy cho biết Việt Nam bắt đầu quá trình chuyển sang thể chế kinh tế thị trường định hướng xã hội chủ nghĩa từ năm nào?", "options": ["Năm 1958.", "Năm 1975.", "Năm 1986.", "Năm 1988."], "answer": 2, "figure": null, "explanation": "Năm 1986 (Đại hội VI) là mốc son lịch sử bắt đầu công cuộc Đổi mới, xóa bỏ bao cấp chuyển sang kinh tế hàng hóa nhiều thành phần (kinh tế thị trường)."}, {"num": 97, "topic": 1, "question": "Tính chất nào dưới đây của kinh tế thị trường khẳng định doanh nghiệp có quyền tự chủ trong hoạt động sản xuất kinh doanh:", "options": ["Chủ thể thị trường phải độc lập.", "Giá cả cơ bản do cung cầu điều tiết.", "Hệ thống pháp quy kiện toàn.", "Tính mở của hoạt động kinh tế."], "answer": 0, "figure": null, "explanation": "Chủ thể độc lập nghĩa là các doanh nghiệp được tự quyết (làm gì, bán cho ai, giá bao nhiêu) trên cơ sở tự chịu trách nhiệm về lời lỗ."}, {"num": 98, "topic": 1, "question": "Nội dung nào dưới đây không đúng với quy luật của kinh tế thị trường:", "options": ["Có tự do cạnh tranh.", "Giá cả cơ bản do nhà nước quyết định.", "Tính mở của hoạt động kinh tế.", "Giá cả cơ bản do cung cầu điều tiết."], "answer": 1, "figure": null, "explanation": "Việc Nhà nước ấn định, quyết định giá cả từ trên xuống là tàn dư của Kinh tế Kế hoạch hóa tập trung."}, {"num": 99, "topic": 1, "question": "Nền kinh tế thị trường ở Việt Nam có tên gọi là gì?", "options": ["Nền kinh tế thị trường tự do.", "Nền kinh tế thị trường xã hội.", "Nền kinh tế thị trường xã hội chủ nghĩa", "Nền kinh tế thị trường định hướng xã hội chủ nghĩa."], "answer": 3, "figure": null, "explanation": "Tên gọi chính thức được nêu trong Cương lĩnh 2011 và Hiến pháp 2013 là: Kinh tế thị trường định hướng XHCN."}, {"num": 100, "topic": 1, "question": "Nội dung nào sau đây bị lạc đề khi viết về hậu quả của mô hình tăng trưởng theo chiều rộng:", "options": ["Quốc gia tăng trưởng theo chiều rộng sẽ phụ thuộc nhiều vào vốn đầu tư.", "Quốc gia tăng trưởng theo chiều rộng sẽ cạn kiệt tài nguyên và ô nhiễm môi trường.", "Quốc gia tăng trưởng theo chiều rộng sẽ tận dụng được lợi thế nhân công giá rẻ và dồi dào.", "Quốc gia tăng trưởng theo chiều rộng sẽ gây bất ổn về kinh tế và xã hội."], "answer": 2, "figure": null, "explanation": "'Tận dụng nhân công giá rẻ' là ưu điểm/đặc điểm ban đầu, không phải là Hậu Quả Tiêu Cực (lạc đề khi hỏi về hậu quả)."}, {"num": 101, "topic": 1, "question": "Nội dung nào dưới đây không đúng với nhận thức về nền kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam:", "options": ["Là nền kinh tế vận hành đầy đủ, đồng bộ theo quy luật của KTTT.", "Đồng thời bảo đảm định hướng XHCN phù hợp với từng giai đoạn...", "Là nền kinh tế do nhà nước quản lý bằng mệnh lệnh hành chính.", "Đó là nền kinh tế thị trường hiện đại và hội nhập quốc tế."], "answer": 2, "figure": null, "explanation": "Nhà nước quản lý nền kinh tế bằng luật pháp, chính sách vĩ mô, chứ KHÔNG can thiệp bằng mệnh lệnh hành chính như thời bao cấp."}, {"num": 102, "topic": 1, "question": "Các đáp án sau đây viết về các thành tố trong hệ thống chính trị ở VN. Đáp án nào có điểm viết sai?", "options": ["Đảng Cộng sản Việt Nam", "Nhà nước pháp quyền xã hội chủ nghĩa", "Mặt trận Tổ quốc Việt Nam", "Các tổ chức CT-XH: Đoàn Thanh niên, Hội Phụ nữ, Hội Nông dân, Tổng LĐLĐ, Hội người mù VN."], "answer": 3, "figure": null, "explanation": "'Hội người mù Việt Nam' là một tổ chức xã hội (nghề nghiệp/đặc thù), không phải là tổ chức Chính trị - Xã hội nòng cốt của Hệ thống chính trị."}, {"num": 103, "topic": 1, "question": "Nhận thức nào sau đây không đúng với đặc trưng của toàn cầu hóa kinh tế:", "options": ["Các nước nghèo ngày càng có vai trò lớn trong toàn cầu hóa kinh tế.", "Quá trình quốc tế hóa sản xuất và sự phân công lao động diễn ra ngày càng sâu rộng.", "Việc tham gia vào mạng sản xuất... đã trở thành yêu cầu đối với các nền kinh tế.", "Các nền kinh tế ngày càng tùy thuộc lẫn nhau..."], "answer": 0, "figure": null, "explanation": "Thực tế, các nước phát triển, tư bản giàu có và các tập đoàn xuyên quốc gia mới là những thế lực thao túng và có vai trò chi phối toàn cầu hóa."}, {"num": 104, "topic": 1, "question": "Tìm đáp án lạc đề so với mục tiêu phát triển văn hóa, con người Việt Nam được Đại hội XII nêu ra?", "options": ["Xây dựng nền văn hóa và con người Việt Nam phát triển toàn diện...", "Gắn kết chặt chẽ chính sách kinh tế với chính sách xã hội", "Xây dựng nền văn hóa và con người Việt Nam thấm nhuần tinh thần dân tộc...", "Xây dựng nền văn hóa thực sự trở thành nền tảng tinh thần vững chắc..."], "answer": 1, "figure": null, "explanation": "Chính sách KT gắn với CS Xã hội thuộc về chuyên đề 'Quản lý phát triển xã hội', không thuộc chuyên đề 'Phát triển Văn hóa'."}, {"num": 105, "topic": 1, "question": "Tìm đáp án khái quát nhất làm căn cứ để xác định nước ta không đạt mục tiêu CNH, HĐH vào năm 2020?", "options": ["Nhiều chỉ tiêu, tiêu chí đến năm 2020 đưa nước ta trở thành nước công nghiệp theo hướng hiện đại không đạt được.", "GDP bình quân đầu người mới chỉ đạt 3200 – 3500 USD (tiêu chí là 5000)", "Tỷ trọng công nghiệp chế tạo đạt 15% (tiêu chí trên 20%)", "Tỷ trọng nông nghiệp trong GDP dự kiến đạt 15% (tiêu chí dưới 10%)"], "answer": 0, "figure": null, "explanation": "Khái quát nhất là Đại hội XII (2016) thẳng thắn thừa nhận 'Nhiều chỉ tiêu, tiêu chí để trở thành nước công nghiệp không đạt được' nên xin lùi mục tiêu."}, {"num": 106, "topic": 1, "question": "Luận điểm nào sau đây không đúng với quan điểm của Đảng về công nghiệp hóa, hiện đại hóa:", "options": ["Công nghiệp hóa gắn liền hiện đại hóa, phát triển kinh tế tri thức.", "Công nghiệp hóa, hiện đại hóa gắn liền kinh tế thị trường và hội nhập quốc tế.", "Công nghiệp hóa, hiện đại hóa không gắn với phát triển công nghiệp phụ trợ.", "Công nghiệp hóa, hiện đại hóa ưu tiên các sản phẩm có khả năng tham gia mạng SX toàn cầu."], "answer": 2, "figure": null, "explanation": "Thực tế, muốn không bị tụt hậu hay làm gia công, ta BẮT BUỘC phải phát triển công nghiệp hỗ trợ (phụ trợ)."}, {"num": 107, "topic": 1, "question": "Luận điểm nào sau đây sai với quan điểm của Đại hội XII về nội dung đổi mới mô hình tăng trưởng:", "options": ["Đổi mới mô hình tăng trưởng chuyển từ dựa vào xuất khẩu và vốn đầu tư sang dựa cả vốn ĐT, xuất khẩu và thị trường trong nước.", "Phát huy vai trò quyết định của nội lực, đồng thời thu hút... nguồn lực bên ngoài.", "Phát huy đầy đủ, đúng đắn, vai trò chủ đạo của DNNN và kinh tế tập thể, song coi nhẹ vai trò cuả kinh tế tư nhân.", "Thực hiện phương thức quản lý nhà nước kiến tạo phát triển..."], "answer": 2, "figure": null, "explanation": "Văn kiện ĐH XII, XIII đều coi Kinh tế Tư nhân là một 'động lực quan trọng' của nền kinh tế, hoàn toàn KHÔNG coi nhẹ."}, {"num": 108, "topic": 1, "question": "Nội dung nào sau đây sai với quan điểm của Đảng về quản lý phát triển xã hội:", "options": ["Nhận thức sâu sắc vị trí, tầm quan trọng của phát triển xã hội bền vững...", "Thực hiện chính sách kinh tế không gắn chặt chẽ với chính sách xã hội.", "Giải quyết tốt lao động, việc làm, tiếp tục hoàn thiện chính sách an sinh xã hội...", "Thực hiện tốt chiến lược dân số, gia đình..."], "answer": 1, "figure": null, "explanation": "Nguyên tắc nhất quán của Đảng: Mỗi bước tăng trưởng kinh tế phải đi liền với thực hiện tiến bộ và công bằng xã hội (phải gắn kết chặt chẽ)."}, {"num": 109, "topic": 1, "question": "Luận điểm nào sau đây viết đúng về cơ sở kinh tế của Nhà nước pháp quyền XHCN Việt Nam:", "options": ["Là nền kinh tế thị trường tự do", "Là nền kinh tế thị trường Xã hội chủ nghĩa", "Là nền kinh tế thị trường định hướng Xã hội chủ nghĩa", "Là nền kinh tế kế hoạch hóa trực tiếp."], "answer": 2, "figure": null, "explanation": "Nhà nước pháp quyền XHCN kiến tạo và hoạt động dựa trên hạ tầng kinh tế là nền KTTT định hướng XHCN."}, {"num": 110, "topic": 1, "question": "Nhiệm vụ tổng quát của quản lý, phát triển xã hội được Đại hội XII (2016) nêu ra là gì?", "options": ["Phát triển kinh tế, đưa Việt Nam thoát khỏi tình trạng tụt hậu.", "Vì con người, phục vụ con người cá nhân và cộng đồng, đem lại hạnh phúc thực sự cho con người.", "Bảo đảm phát triển xã hội bền vững.", "Bảo vệ môi trường sinh thái."], "answer": 2, "figure": null, "explanation": "Theo đáp án chuẩn: Nhiệm vụ tổng quát của quản lý, phát triển xã hội được Đại hội XII (2016) nêu ra là 'Bảo đảm phát triển xã hội bền vững'."}, {"num": 111, "topic": 1, "question": "Tìm điểm mới trong thành tố của chủ đề Đại hội XIII (1/2021) về xây dựng hệ thống chính trị?", "options": ["Tăng cường xây dựng, chỉnh đốn Đảng và hệ thống chính trị trong sạch, vững mạnh.", "Phát huy ý chí, khát vọng, sức mạnh đại đoàn kết toàn dân tộc...", "Đẩy mạnh đổi mới sáng tạo, phát triển nhanh và bền vững đất nước.", "Bảo vệ vững chắc Tổ quốc, giữ vững môi trường hòa bình..."], "answer": 0, "figure": null, "explanation": "Trước đây (ĐH XII) chỉ ghi 'Xây dựng Đảng trong sạch...'. Đại hội XIII đã mở rộng thành 'Xây dựng Đảng VÀ Hệ thống chính trị' trong sạch, vững mạnh."}, {"num": 112, "topic": 1, "question": "Tìm điểm mới trong thành tố của chủ đề Đại hội XIII (1/2021) về các động lực xây dựng đất nước?", "options": ["Đẩy mạnh đổi mới sáng tạo, phát triển nhanh và bền vững đất nước.", "Bảo vệ vững chắc Tổ quốc...", "Tăng cường xây dựng, chỉnh đốn Đảng...", "Phát huy ý chí, khát vọng, sức mạnh đại đoàn kết toàn dân tộc kết hợp với sức mạnh thời đại."], "answer": 3, "figure": null, "explanation": "Cụm từ 'khát vọng' (khát vọng phát triển đất nước phồn vinh) là điểm nhấn động lực quan trọng nhất lần đầu tiên đưa vào chủ đề ĐH XIII."}, {"num": 113, "topic": 1, "question": "Tìm điểm mới trong thành tố của chủ đề Đại hội XIII (1/2021) phản ánh phương thức phát triển đất nước?", "options": ["Bảo vệ vững chắc Tổ quốc...", "Đẩy mạnh đổi mới sáng tạo, phát triển nhanh và bền vững đất nước.", "Tăng cường xây dựng, chỉnh đốn Đảng...", "Phát huy ý chí, khát vọng..."], "answer": 1, "figure": null, "explanation": "'Đổi mới sáng tạo' (Innovation) là phương thức mới đột phá để Việt Nam đuổi kịp CMCN 4.0."}, {"num": 114, "topic": 1, "question": "Tìm điểm mới trong thành tố của chủ đề Đại hội XIII (1/2021) khẳng định mục tiêu phát triển đất nước?", "options": ["Bảo vệ vững chắc Tổ quốc, giữ vững môi trường hòa bình, ổn định, phấn đấu đến giữa thế kỷ XXI nước ta trở thành nước phát triển, theo định hướng XHCN", "Đẩy mạnh đổi mới sáng tạo...", "Tăng cường xây dựng, chỉnh đốn Đảng...", "Phát huy ý chí, khát vọng..."], "answer": 0, "figure": null, "explanation": "Lần đầu tiên Đại hội XIII đặt ra mục tiêu định vị cụ thể tầm nhìn 2045 (kỷ niệm 100 năm lập nước): Trở thành nước phát triển, thu nhập cao."}, {"num": 115, "topic": 1, "question": "Tìm đáp án nào dưới đây không đúng với phương hướng sớm đưa nước ta trở thành nước công nghiệp theo hướng hiện đại của Đại hội XII:", "options": ["Tham gia sâu rộng vào mạng sản xuất và chuỗi giá trị toàn cầu", "Chú trọng công nghiệp hóa, hiện đại hóa nông nghiệp, nông thôn...", "Ứng dụng có hiệu quả những thành tựu của cuộc cách mạng 4.0", "Ưu tiên phát triển nông nghiệp truyền thống."], "answer": 3, "figure": null, "explanation": "Để CNH-HĐH thì phải phát triển Nông nghiệp Công nghệ cao/nông nghiệp thông minh, chứ không phải 'Nông nghiệp truyền thống' (sản xuất thủ công, manh mún)."}, {"num": 116, "topic": 1, "question": "Tìm đáp án sai khi đánh giá về nguyên nhân nước ta không đạt mục tiêu công nghiệp hóa, hiện đại hóa (2020):", "options": ["Các ngành nền tảng và công nghiệp hỗ trợ quy hoạch thiếu chiến lược", "Chưa xác định rõ những ngành, lĩnh vực trọng tâm", "Hệ thống kết cấu hạ tầng kinh tế - xã hội yếu kém, lạc hậu, thiếu tính liên kết", "Đã tận dụng được nội lực và ngoại lực cho phát triển."], "answer": 3, "figure": null, "explanation": "Nếu ta đã 'tận dụng được nội lực và ngoại lực tốt' thì đã hoàn thành mục tiêu. Đây là một trong những hạn chế chưa làm được."}, {"num": 117, "topic": 1, "question": "Tìm đánh giá đúng về nền công nghiệp nước ta hiện nay:", "options": ["Là nền công nghiệp hiện đại", "Là nền công nghiệp mang tính gia công", "Là nền công nghiệp phụ trợ.", "Là nền công nghiệp nặng."], "answer": 1, "figure": null, "explanation": "Công nghiệp Việt Nam hiện nay chủ yếu nằm ở các khâu lắp ráp, gia công (dệt may, da giày, điện tử FDI), giá trị gia tăng nội địa còn thấp."}, {"num": 118, "topic": 1, "question": "Tìm đáp án không đúng với phương hướng, nhiệm vụ của Đảng về quản lý phát triển xã hội, thực hiện tiến bộ và công bằng xã hội?", "options": ["Chú trọng xây dựng, thực hiện các chính sách phù hợp với các giai tầng trong xã hội.", "Gắn kết chặt chẽ chính sách kinh tế với chính sách xã hội...", "Bảo đảm để nhân dân được hưởng thụ ngày một tốt hơn...", "Thực hiện có hiệu quả nhiều chính sách đối với người cao tuổi, khuyết tật..."], "answer": 3, "figure": null, "explanation": "Theo đáp án chuẩn: 'Thực hiện có hiệu quả nhiều chính sách đối với người cao tuổi, khuyết tật...' là đánh giá về THÀNH TỰU đã đạt được, không thuộc nhóm phương hướng, nhiệm vụ (A, B, C đều là phương hướng, nhiệm vụ)."}, {"num": 119, "topic": 1, "question": "Nội dung nào dưới đây thuộc về phương hướng, nhiệm vụ của Đảng về quản lý phát triển xã hội, thực hiện tiến bộ và công bằng xã hội?", "options": ["Gắn kết chặt chẽ chính sách kinh tế với chính sách xã hội, phát triển kinh tế với nâng cao chất lượng cuộc sống của nhân dân.", "Phát triển các lĩnh vực thiếu đồng bộ, thiếu bền vững...", "Giảm nghèo chưa bền vững, chênh lệch giàu - nghèo...", "Một bộ phận nhân dân chưa được thụ hưởng đầy đủ..."], "answer": 0, "figure": null, "explanation": "B, C, D là những đánh giá về MẶT HẠN CHẾ/YẾU KÉM trong thực trạng. Chỉ có A là câu nói về Nhiệm vụ, Phương hướng phải làm."}, {"num": 120, "topic": 1, "question": "Tìm nội dung không đúng với những thành tựu đạt được trong quản lý phát triển xã hội ở VN sau hơn 30 năm đổi mới?", "options": ["Đảng và Nhà nước luôn quan tâm xây dựng, tổ chức thực hiện các chính sách an sinh xã hội...", "Nhận thức của toàn xã hội về tăng trưởng KT đi đôi với tiến bộ CBXH được nâng lên.", "Chú trọng xây dựng, thực hiện các chính sách phù hợp với các giai tầng trong xã hội.", "Hệ thống luật pháp và chính sách được bổ sung nhằm điều tiết các quan hệ XH."], "answer": 2, "figure": null, "explanation": "Câu này lặp lại ý trên, việc thiết kế chính sách theo 'giai tầng' không phải cách dùng từ chuẩn mực khi nói về thành tựu quản lý XH, thay vào đó là 'An sinh toàn dân'."}];
+
+  const STORAGE_KEY = "lich_su_dang_qz_progress_v2";
+  const LABELS = ["A", "B", "C", "D", "E"];
+
+  // Persistent progress
+  let store = {
+    mastered: {},   // { [qNum]: true }
+    mistakes: {},   // { [qNum]: true }
+    starred: {},    // { [qNum]: true }
+    darkCard: false,
+    autoNext: true,
+    soundOn: true
+  };
+
+  function loadStore() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          store = {
+            mastered: parsed.mastered || {},
+            mistakes: parsed.mistakes || {},
+            starred: parsed.starred || {},
+            darkCard: !!parsed.darkCard,
+            autoNext: parsed.autoNext !== undefined ? !!parsed.autoNext : true,
+            soundOn: parsed.soundOn !== undefined ? !!parsed.soundOn : true
+          };
+        }
+      }
+    } catch (_) {}
+  }
+
+  function saveStore() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+    } catch (_) {}
+  }
+
+  // Audio synthesizer (offline Web Audio API)
+  let audioCtx = null;
+  function playTone(isCorrect) {
+    if (!store.soundOn) return;
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      if (isCorrect) {
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(587.33, now);
+        osc.frequency.exponentialRampToValueAtTime(880, now + 0.11);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+        osc.start(now);
+        osc.stop(now + 0.25);
+      } else {
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(240, now);
+        osc.frequency.exponentialRampToValueAtTime(160, now + 0.18);
+        gain.gain.setValueAtTime(0.09, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        osc.start(now);
+        osc.stop(now + 0.29);
+      }
+    } catch (_) {}
+  }
+
+  // Utilities
+  function escHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function shuffleArray(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function formatTime(sec) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+  }
+
+  function applyThemeUI() {
+    document.body.classList.toggle("dark-card", !!store.darkCard);
+    const labelFull = store.darkCard ? "☀️ Giao diện sáng" : "🌙 Giao diện tối";
+    const iconOnly = store.darkCard ? "☀️" : "🌙";
+    document.getElementById("btn-theme-start").textContent = labelFull;
+    document.getElementById("btn-theme-quiz").textContent = iconOnly;
+    document.getElementById("btn-theme-result").textContent = iconOnly;
+    document.getElementById("btn-theme-browse").textContent = iconOnly;
+    document.getElementById("btn-theme-fc").textContent = iconOnly;
+  }
+
+  function toggleTheme() {
+    store.darkCard = !store.darkCard;
+    saveStore();
+    applyThemeUI();
+  }
+
+  // Navigation between screens
+  const screens = {
+    start: document.getElementById("screen-start"),
+    quiz: document.getElementById("screen-quiz"),
+    result: document.getElementById("screen-result"),
+    browse: document.getElementById("screen-browse"),
+    flashcard: document.getElementById("screen-flashcard")
+  };
+
+  let activeScreen = "start";
+  function showScreen(name) {
+    Object.entries(screens).forEach(([k, el]) => {
+      el.classList.toggle("hidden", k !== name);
+    });
+    activeScreen = name;
+    window.scrollTo(0, 0);
+  }
+
+  // Lightbox
+  const lightboxModal = document.getElementById("lightbox-modal");
+  const lightboxImg = document.getElementById("lightbox-img");
+  const lightboxCaption = document.getElementById("lightbox-caption");
+
+  function openLightbox(figName) {
+    if (!figName || !IMAGES[figName]) return;
+    lightboxImg.src = IMAGES[figName];
+    lightboxCaption.textContent = figName;
+    lightboxModal.classList.remove("hidden");
+  }
+  function closeLightbox() {
+    lightboxModal.classList.add("hidden");
+  }
+  document.getElementById("btn-close-lightbox").addEventListener("click", closeLightbox);
+  lightboxModal.addEventListener("click", (e) => {
+    if (e.target === lightboxModal) closeLightbox();
+  });
+
+  // Populate Start Screen stats & scopes
+  function refreshStartScreen() {
+    const masteredCount = Object.keys(store.mastered).length;
+    const mistakeCount = Object.keys(store.mistakes).length;
+    const starredCount = Object.keys(store.starred).length;
+
+    document.getElementById("mastery-summary").innerHTML =
+      `<span class="stat-chip">✅ Đã thuộc: ${masteredCount}/120</span>` +
+      `<span class="stat-chip">🔁 Cần ôn (làm sai): ${mistakeCount}</span>` +
+      `<span class="stat-chip">⭐ Đánh dấu: ${starredCount}</span>`;
+
+    const sel = document.getElementById("scope-select");
+    const prevVal = sel.value || "all";
+    const topicCounts = TOPICS.map((_, idx) => QUESTIONS.filter((q) => q.topic === idx).length);
+
+    const optionsHtml = [
+      `<option value="all">Toàn bộ 120 câu (70 Trung bình + 50 Khó)</option>`,
+      `<option value="30">Thi nhanh 30 câu (ngẫu nhiên)</option>`,
+      `<option value="50">Thi thử 50 câu (ngẫu nhiên)</option>`,
+      `<option value="mistakes">Chỉ câu từng làm sai (${mistakeCount} câu)</option>`,
+      `<option value="starred">Chỉ câu đã gắn sao ⭐ (${starredCount} câu)</option>`
+    ];
+    TOPICS.forEach((name, idx) => {
+      optionsHtml.push(`<option value="topic:${idx}">Chủ đề ${idx + 1}: ${name} (${topicCounts[idx]} câu)</option>`);
+    });
+    sel.innerHTML = optionsHtml.join("");
+    if (Array.from(sel.options).some((o) => o.value === prevVal)) {
+      sel.value = prevVal;
+    }
+
+    document.getElementById("opt-auto-next").checked = !!store.autoNext;
+    document.getElementById("opt-sound").checked = !!store.soundOn;
+  }
+
+  // ---------- QUIZ ENGINE ----------
+  let quizSession = {
+    items: [],      // [{ q, optionsOrder, displayOptions, displayAnswer, selectedDisplayIdx }]
+    index: 0,
+    streak: 0,
+    elapsedSec: 0,
+    timerId: null,
+    autoNextTimerId: null,
+    overlayTimerId: null,
+    shuffleQ: false,
+    shuffleOpt: false,
+    lastScope: "all"
+  };
+
+  function clearQuizTimers() {
+    if (quizSession.timerId) {
+      clearInterval(quizSession.timerId);
+      quizSession.timerId = null;
+    }
+    if (quizSession.autoNextTimerId) {
+      clearTimeout(quizSession.autoNextTimerId);
+      quizSession.autoNextTimerId = null;
+    }
+    if (quizSession.overlayTimerId) {
+      clearTimeout(quizSession.overlayTimerId);
+      quizSession.overlayTimerId = null;
+    }
+    document.getElementById("feedback-overlay").classList.remove("visible", "is-correct", "is-wrong");
+    document.getElementById("btn-pause-auto").classList.add("hidden");
+  }
+
+  function buildSessionItems(questionPool, shuffleQ, shuffleOpt) {
+    let pool = shuffleQ ? shuffleArray(questionPool) : questionPool.slice();
+    return pool.map((q) => {
+      const indices = q.options.map((_, i) => i);
+      const order = shuffleOpt ? shuffleArray(indices) : indices;
+      const displayOptions = order.map((origIdx) => q.options[origIdx]);
+      const displayAnswer = order.indexOf(q.answer);
+      return {
+        q,
+        displayOptions,
+        displayAnswer,
+        selectedDisplayIdx: null
+      };
+    });
+  }
+
+  function startQuizWithPool(pool, shuffleQ, shuffleOpt, scopeTag) {
+    clearQuizTimers();
+    quizSession = {
+      items: buildSessionItems(pool, shuffleQ, shuffleOpt),
+      index: 0,
+      streak: 0,
+      elapsedSec: 0,
+      timerId: null,
+      autoNextTimerId: null,
+      overlayTimerId: null,
+      shuffleQ,
+      shuffleOpt,
+      lastScope: scopeTag
+    };
+    document.getElementById("quiz-timer").textContent = "00:00";
+    quizSession.timerId = setInterval(() => {
+      quizSession.elapsedSec += 1;
+      document.getElementById("quiz-timer").textContent = formatTime(quizSession.elapsedSec);
+    }, 1000);
+    updateQuizTopBarToggles();
+    showScreen("quiz");
+    renderCurrentQuizQuestion();
+  }
+
+  function updateQuizTopBarToggles() {
+    document.getElementById("btn-toggle-auto").textContent = store.autoNext ? "⚡ Tự chuyển: BẬT" : "⚡ Tự chuyển: TẮT";
+    document.getElementById("btn-toggle-sound").textContent = store.soundOn ? "🔊 Âm: BẬT" : "🔇 Âm: TẮT";
+  }
+
+  function renderCurrentQuizQuestion() {
+    if (quizSession.autoNextTimerId) {
+      clearTimeout(quizSession.autoNextTimerId);
+      quizSession.autoNextTimerId = null;
+    }
+    if (quizSession.overlayTimerId) {
+      clearTimeout(quizSession.overlayTimerId);
+      quizSession.overlayTimerId = null;
+    }
+    document.getElementById("feedback-overlay").classList.remove("visible", "is-correct", "is-wrong");
+    document.getElementById("btn-pause-auto").classList.add("hidden");
+
+    const total = quizSession.items.length;
+    const item = quizSession.items[quizSession.index];
+    const q = item.q;
+
+    // Tally & progress
+    let rightCount = 0;
+    let wrongCount = 0;
+    let answeredCount = 0;
+    quizSession.items.forEach((it) => {
+      if (it.selectedDisplayIdx !== null) {
+        answeredCount += 1;
+        if (it.selectedDisplayIdx === it.displayAnswer) rightCount += 1;
+        else wrongCount += 1;
+      }
+    });
+    document.getElementById("quiz-streak-pill").textContent = `🔥 Chuỗi: ${quizSession.streak}`;
+    document.getElementById("quiz-tally-pill").textContent = `✓ ${rightCount} • ✕ ${wrongCount}`;
+    document.getElementById("quiz-progress-fill").style.width = `${Math.round((answeredCount / total) * 100)}%`;
+
+    // Meta row
+    document.getElementById("quiz-counter").textContent = `Câu ${quizSession.index + 1}/${total}`;
+    document.getElementById("quiz-orig-num").textContent = `Gốc #${q.num}`;
+    document.getElementById("quiz-topic-pill").textContent = TOPICS[q.topic];
+
+    const starBtn = document.getElementById("btn-star-current");
+    const isStarred = !!store.starred[q.num];
+    starBtn.classList.toggle("starred", isStarred);
+    starBtn.textContent = isStarred ? "★ Đã đánh dấu" : "☆ Đánh dấu";
+
+    // Text & Warning
+    document.getElementById("quiz-question-text").textContent = q.question;
+    const warnEl = document.getElementById("quiz-warning");
+    if (q.warning) {
+      warnEl.textContent = q.warning;
+      warnEl.classList.remove("hidden");
+    } else {
+      warnEl.classList.add("hidden");
+    }
+
+    // Figure
+    const figWrap = document.getElementById("quiz-figure-wrap");
+    const figImg = document.getElementById("quiz-figure-img");
+    const figCap = document.getElementById("quiz-figure-caption");
+    if (q.figure && IMAGES[q.figure]) {
+      figImg.src = IMAGES[q.figure];
+      figImg.alt = q.figure;
+      figCap.textContent = `${q.figure} — Nhấp vào ảnh để phóng to`;
+      figWrap.classList.remove("hidden");
+    } else {
+      figWrap.classList.add("hidden");
+      figImg.removeAttribute("src");
+    }
+
+    // Options
+    const optsContainer = document.getElementById("quiz-options");
+    optsContainer.innerHTML = "";
+    const answered = item.selectedDisplayIdx !== null;
+
+    item.displayOptions.forEach((optText, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "option-row";
+      btn.disabled = answered;
+
+      const keySpan = document.createElement("span");
+      keySpan.className = "opt-key";
+      keySpan.textContent = LABELS[idx] || String(idx + 1);
+
+      const textSpan = document.createElement("span");
+      textSpan.className = "opt-text";
+      textSpan.textContent = optText;
+
+      const statusSpan = document.createElement("span");
+      statusSpan.className = "opt-status";
+
+      if (answered) {
+        if (idx === item.displayAnswer) {
+          btn.classList.add("is-correct");
+          statusSpan.textContent = "✓";
+        } else if (idx === item.selectedDisplayIdx) {
+          btn.classList.add("is-wrong");
+          statusSpan.textContent = "✕";
+        }
+      }
+
+      btn.appendChild(keySpan);
+      btn.appendChild(textSpan);
+      btn.appendChild(statusSpan);
+      btn.addEventListener("click", () => handleSelectOption(idx));
+      optsContainer.appendChild(btn);
+    });
+
+    // Explanation
+    const expEl = document.getElementById("quiz-explanation");
+    if (answered) {
+      const wasRight = item.selectedDisplayIdx === item.displayAnswer;
+      expEl.className = "explanation-box " + (wasRight ? "correct-exp" : "wrong-exp");
+      expEl.innerHTML = `<strong>${wasRight ? "✓ Chính xác!" : "✕ Chưa đúng."}</strong> Đáp án đúng là <strong>${LABELS[item.displayAnswer]}</strong>. ${escHtml(q.explanation)}`;
+      expEl.classList.remove("hidden");
+    } else {
+      expEl.classList.add("hidden");
+    }
+
+    // Footer buttons
+    document.getElementById("btn-prev-q").disabled = quizSession.index === 0;
+    const nextBtn = document.getElementById("btn-next-q");
+    nextBtn.textContent = quizSession.index === total - 1 ? "Xem kết quả →" : "Câu tiếp theo →";
+  }
+
+  function handleSelectOption(chosenDisplayIdx) {
+    const item = quizSession.items[quizSession.index];
+    if (item.selectedDisplayIdx !== null) return;
+
+    item.selectedDisplayIdx = chosenDisplayIdx;
+    const isCorrect = chosenDisplayIdx === item.displayAnswer;
+
+    if (isCorrect) {
+      quizSession.streak += 1;
+      store.mastered[item.q.num] = true;
+      delete store.mistakes[item.q.num];
+    } else {
+      quizSession.streak = 0;
+      store.mistakes[item.q.num] = true;
+    }
+    saveStore();
+    playTone(isCorrect);
+
+    // Re-render options + explanation cleanly
+    renderCurrentQuizQuestion();
+
+    // Show video-faithful central feedback overlay
+    const overlay = document.getElementById("feedback-overlay");
+    const icon = document.getElementById("feedback-icon");
+    const lbl = document.getElementById("feedback-label");
+    overlay.classList.remove("is-correct", "is-wrong");
+    if (isCorrect) {
+      overlay.classList.add("is-correct", "visible");
+      icon.textContent = "✓";
+      lbl.textContent = "ĐÚNG RỒI!";
+    } else {
+      overlay.classList.add("is-wrong", "visible");
+      icon.textContent = "✕";
+      lbl.textContent = "SAI RỒI!";
+    }
+
+    quizSession.overlayTimerId = setTimeout(() => {
+      overlay.classList.remove("visible");
+    }, isCorrect ? 720 : 980);
+
+    if (store.autoNext) {
+      const pauseBtn = document.getElementById("btn-pause-auto");
+      pauseBtn.classList.remove("hidden");
+      const delay = isCorrect ? 1050 : 2150;
+      quizSession.autoNextTimerId = setTimeout(() => {
+        goNextQuizQuestion();
+      }, delay);
+    }
+  }
+
+  function goNextQuizQuestion() {
+    if (quizSession.index < quizSession.items.length - 1) {
+      quizSession.index += 1;
+      renderCurrentQuizQuestion();
+    } else {
+      finishQuizSession();
+    }
+  }
+
+  function goPrevQuizQuestion() {
+    if (quizSession.index > 0) {
+      quizSession.index -= 1;
+      renderCurrentQuizQuestion();
+    }
+  }
+
+  function finishQuizSession() {
+    clearQuizTimers();
+    showScreen("result");
+    renderResultScreen("all");
+  }
+
+  // ---------- RESULT SCREEN ----------
+  let currentResultFilter = "all";
+  function renderResultScreen(filterMode) {
+    currentResultFilter = filterMode || "all";
+    const items = quizSession.items;
+    const total = items.length;
+    let right = 0;
+    let wrong = 0;
+    let unanswered = 0;
+
+    items.forEach((it) => {
+      if (it.selectedDisplayIdx === null) unanswered += 1;
+      else if (it.selectedDisplayIdx === it.displayAnswer) right += 1;
+      else wrong += 1;
+    });
+
+    const pct = total > 0 ? Math.round((right / total) * 100) : 0;
+    const score10 = total > 0 ? ((right / total) * 10).toFixed(1).replace(/\.0$/, "") : "0";
+
+    document.getElementById("res-score-10").textContent = `${score10} / 10`;
+    document.getElementById("res-score-pct").textContent = `${pct}% chính xác`;
+    document.getElementById("res-right").textContent = String(right);
+    document.getElementById("res-wrong").textContent = String(wrong);
+    document.getElementById("res-unanswered").textContent = String(unanswered);
+    document.getElementById("res-time").textContent = formatTime(quizSession.elapsedSec);
+
+    const titleEl = document.getElementById("res-title");
+    const subEl = document.getElementById("res-subtitle");
+    if (pct >= 90) {
+      titleEl.textContent = "Xuất sắc! Bạn đã nắm rất chắc bài";
+    } else if (pct >= 70) {
+      titleEl.textContent = "Khá tốt! Chỉ cần ôn thêm vài câu nhầm";
+    } else {
+      titleEl.textContent = "Tiếp tục luyện tập nào!";
+    }
+    subEl.textContent = `Bạn trả lời đúng ${right}/${total} câu trong thời gian ${formatTime(quizSession.elapsedSec)}.`;
+
+    const wrongItems = items.filter((it) => it.selectedDisplayIdx !== it.displayAnswer);
+    const retryBtn = document.getElementById("btn-retry-wrong");
+    if (wrongItems.length > 0) {
+      retryBtn.textContent = `🔁 LÀM LẠI ${wrongItems.length} CÂU ${wrong > 0 ? "SAI / CHƯA LÀM" : "CHƯA LÀM"}`;
+      retryBtn.classList.remove("hidden");
+    } else {
+      retryBtn.classList.add("hidden");
+    }
+
+    document.querySelectorAll("[data-rfilter]").forEach((btn) => {
+      btn.classList.toggle("active", btn.getAttribute("data-rfilter") === currentResultFilter);
+    });
+
+    const listEl = document.getElementById("result-review-list");
+    listEl.innerHTML = "";
+    const filtered = items.filter((it) => {
+      const isRight = it.selectedDisplayIdx === it.displayAnswer;
+      if (currentResultFilter === "wrong") return !isRight;
+      if (currentResultFilter === "right") return isRight;
+      return true;
+    });
+
+    if (filtered.length === 0) {
+      listEl.innerHTML = `<p style="color:var(--text-muted); text-align:center; padding:18px;">Không có câu nào trong mục lọc này.</p>`;
+      return;
+    }
+
+    filtered.forEach((it) => {
+      const q = it.q;
+      const isRight = it.selectedDisplayIdx === it.displayAnswer;
+      const box = document.createElement("div");
+      box.className = "review-item " + (isRight ? "is-right-item" : "is-wrong-item");
+
+      const header = document.createElement("div");
+      header.style.cssText = "display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; font-size:13px; font-weight:700;";
+      header.innerHTML = `<span>Câu gốc #${q.num} • ${TOPICS[q.topic]}</span>` +
+        `<span style="color:${isRight ? "var(--green)" : "var(--red)"}">${isRight ? "✓ Đúng" : (it.selectedDisplayIdx === null ? "— Chưa chọn" : "✕ Sai")}</span>`;
+      box.appendChild(header);
+
+      const qDiv = document.createElement("div");
+      qDiv.style.cssText = "font-weight:700; margin-bottom:8px; line-height:1.45;";
+      qDiv.textContent = q.question;
+      box.appendChild(qDiv);
+
+      if (q.figure && IMAGES[q.figure]) {
+        const figBtn = document.createElement("button");
+        figBtn.type = "button";
+        figBtn.className = "btn-ui";
+        figBtn.style.marginBottom = "8px";
+        figBtn.textContent = `🖼️ Xem ${q.figure}`;
+        figBtn.addEventListener("click", () => openLightbox(q.figure));
+        box.appendChild(figBtn);
+      }
+
+      if (it.selectedDisplayIdx !== null && !isRight) {
+        const wrongLine = document.createElement("div");
+        wrongLine.style.cssText = "font-size:13.5px; color:var(--red); font-weight:600; margin-bottom:4px;";
+        wrongLine.textContent = `✕ Bạn chọn: ${LABELS[it.selectedDisplayIdx]}. ${it.displayOptions[it.selectedDisplayIdx]}`;
+        box.appendChild(wrongLine);
+      }
+
+      const rightLine = document.createElement("div");
+      rightLine.style.cssText = "font-size:13.5px; color:var(--green); font-weight:700; margin-bottom:6px;";
+      rightLine.textContent = `✓ Đáp án đúng: ${LABELS[it.displayAnswer]}. ${it.displayOptions[it.displayAnswer]}`;
+      box.appendChild(rightLine);
+
+      const expLine = document.createElement("div");
+      expLine.style.cssText = "font-size:13px; color:var(--text-muted); line-height:1.45;";
+      expLine.textContent = q.explanation;
+      box.appendChild(expLine);
+
+      if (q.warning) {
+        const wLine = document.createElement("div");
+        wLine.className = "warning-box";
+        wLine.style.marginTop = "8px";
+        wLine.textContent = q.warning;
+        box.appendChild(wLine);
+      }
+
+      listEl.appendChild(box);
+    });
+  }
+
+  // ---------- PALETTE MODAL ----------
+  function openPalette() {
+    const grid = document.getElementById("palette-grid");
+    grid.innerHTML = "";
+    quizSession.items.forEach((it, idx) => {
+      const cell = document.createElement("button");
+      cell.type = "button";
+      cell.className = "palette-cell";
+      cell.textContent = String(idx + 1);
+      if (idx === quizSession.index) cell.classList.add("is-current");
+      if (it.selectedDisplayIdx !== null) {
+        cell.classList.add(it.selectedDisplayIdx === it.displayAnswer ? "is-right" : "is-wrong");
+      }
+      if (store.starred[it.q.num]) cell.classList.add("is-starred");
+      cell.addEventListener("click", () => {
+        quizSession.index = idx;
+        closePalette();
+        renderCurrentQuizQuestion();
+      });
+      grid.appendChild(cell);
+    });
+    document.getElementById("palette-modal").classList.remove("hidden");
+  }
+  function closePalette() {
+    document.getElementById("palette-modal").classList.add("hidden");
+  }
+
+  // ---------- BROWSE SCREEN ----------
+  let browseShowAns = true;
+  let browseFilter = "all";
+
+  function initBrowseControls() {
+    const sel = document.getElementById("browse-topic");
+    sel.innerHTML = `<option value="all">Tất cả 2 nhóm (120 câu)</option>` +
+      TOPICS.map((t, i) => `<option value="${i}">Chủ đề ${i + 1}: ${t}</option>`).join("");
+  }
+
+  function renderBrowseList() {
+    const query = document.getElementById("browse-search").value.trim().toLowerCase();
+    const topicVal = document.getElementById("browse-topic").value;
+
+    const list = QUESTIONS.filter((q) => {
+      if (topicVal !== "all" && q.topic !== Number(topicVal)) return false;
+      if (browseFilter === "tb" && q.topic !== 0) return false;
+      if (browseFilter === "kho" && q.topic !== 1) return false;
+      if (browseFilter === "mistakes" && !store.mistakes[q.num]) return false;
+      if (browseFilter === "starred" && !store.starred[q.num]) return false;
+      if (query) {
+        const cleanQuery = query.replace(/^câu\s*#?/, "").trim();
+        const hay = `${q.num} ${q.question} ${q.options.join(" ")} ${q.explanation}`.toLowerCase();
+        if (String(q.num) === cleanQuery) return true;
+        return hay.includes(query);
+      }
+      return true;
+    });
+
+    document.getElementById("browse-count").textContent = `Đang hiển thị ${list.length} / 120 câu hỏi`;
+    const container = document.getElementById("browse-list");
+    container.innerHTML = "";
+
+    if (list.length === 0) {
+      container.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:24px;">Không tìm thấy câu hỏi phù hợp.</p>`;
+      return;
+    }
+
+    list.forEach((q) => {
+      const card = document.createElement("div");
+      card.className = "browse-item";
+
+      const head = document.createElement("div");
+      head.style.cssText = "display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;";
+      const leftMeta = document.createElement("div");
+      leftMeta.innerHTML = `<span class="q-counter">Câu ${q.num}</span> <span class="q-topic-pill">${TOPICS[q.topic]}</span>`;
+
+      const star = document.createElement("button");
+      star.type = "button";
+      star.className = "star-btn" + (store.starred[q.num] ? " starred" : "");
+      star.textContent = store.starred[q.num] ? "★ Đã đánh dấu" : "☆ Đánh dấu";
+      star.addEventListener("click", () => {
+        if (store.starred[q.num]) delete store.starred[q.num];
+        else store.starred[q.num] = true;
+        saveStore();
+        renderBrowseList();
+      });
+
+      head.appendChild(leftMeta);
+      head.appendChild(star);
+      card.appendChild(head);
+
+      const qTitle = document.createElement("div");
+      qTitle.style.cssText = "font-weight:700; font-size:15.5px; line-height:1.45; margin-bottom:8px;";
+      qTitle.textContent = q.question;
+      card.appendChild(qTitle);
+
+      if (q.warning) {
+        const w = document.createElement("div");
+        w.className = "warning-box";
+        w.textContent = q.warning;
+        card.appendChild(w);
+      }
+
+      if (q.figure && IMAGES[q.figure]) {
+        const fWrap = document.createElement("div");
+        fWrap.className = "figure-box";
+        const img = document.createElement("img");
+        img.src = IMAGES[q.figure];
+        img.alt = q.figure;
+        img.addEventListener("click", () => openLightbox(q.figure));
+        const cap = document.createElement("div");
+        cap.className = "figure-caption";
+        cap.textContent = `${q.figure} — Nhấp để phóng to`;
+        fWrap.appendChild(img);
+        fWrap.appendChild(cap);
+        card.appendChild(fWrap);
+      }
+
+      q.options.forEach((opt, idx) => {
+        const oDiv = document.createElement("div");
+        const isAns = idx === q.answer;
+        oDiv.className = "browse-opt" + (browseShowAns && isAns ? " answer-shown" : "");
+        oDiv.textContent = `${LABELS[idx]}. ${opt}${browseShowAns && isAns ? "  ✓" : ""}`;
+        card.appendChild(oDiv);
+      });
+
+      if (browseShowAns) {
+        const exp = document.createElement("div");
+        exp.className = "explanation-box";
+        exp.style.marginTop = "8px";
+        exp.textContent = `Giải thích: ${q.explanation}`;
+        card.appendChild(exp);
+      }
+
+      container.appendChild(card);
+    });
+  }
+
+  // ---------- FLASHCARD SCREEN ----------
+  let fcState = {
+    deck: QUESTIONS.slice(),
+    idx: 0,
+    flipped: false,
+    showFrontOpts: true
+  };
+
+  function initFlashcardControls() {
+    const sel = document.getElementById("fc-topic");
+    sel.innerHTML =
+      `<option value="all">Tất cả 120 thẻ</option>` +
+      `<option value="mistakes">Chỉ câu từng làm sai</option>` +
+      `<option value="starred">Chỉ câu gắn sao ⭐</option>` +
+      TOPICS.map((t, i) => `<option value="topic:${i}">Chủ đề ${i + 1}: ${t}</option>`).join("");
+  }
+
+  function applyFlashcardFilter(doShuffle) {
+    const val = document.getElementById("fc-topic").value;
+    let pool = QUESTIONS.filter((q) => {
+      if (val === "mistakes") return !!store.mistakes[q.num];
+      if (val === "starred") return !!store.starred[q.num];
+      if (val.startsWith("topic:")) return q.topic === Number(val.split(":")[1]);
+      return true;
+    });
+    if (pool.length === 0) pool = QUESTIONS.slice();
+    if (doShuffle) pool = shuffleArray(pool);
+    fcState.deck = pool;
+    fcState.idx = 0;
+    fcState.flipped = false;
+    renderFlashcard();
+  }
+
+  function renderFlashcard() {
+    const total = fcState.deck.length;
+    const q = fcState.deck[fcState.idx];
+    const inner = document.getElementById("flashcard-inner");
+    inner.classList.toggle("is-flipped", fcState.flipped);
+
+    document.getElementById("fc-counter-pill").textContent = `🃏 Thẻ ${fcState.idx + 1}/${total}`;
+    document.getElementById("fc-q-num").textContent = `Câu gốc #${q.num}`;
+    document.getElementById("fc-q-topic").textContent = TOPICS[q.topic];
+
+    const starBtn = document.getElementById("btn-fc-star");
+    const isStarred = !!store.starred[q.num];
+    starBtn.classList.toggle("starred", isStarred);
+    starBtn.textContent = isStarred ? "★ Đã đánh dấu" : "☆ Đánh dấu";
+
+    document.getElementById("fc-front-question").textContent = q.question;
+
+    const figWrap = document.getElementById("fc-front-fig");
+    const figImg = document.getElementById("fc-front-img");
+    if (q.figure && IMAGES[q.figure]) {
+      figImg.src = IMAGES[q.figure];
+      figImg.alt = q.figure;
+      document.getElementById("fc-front-cap").textContent = `${q.figure} — Nhấp ảnh để phóng to`;
+      figWrap.classList.remove("hidden");
+    } else {
+      figWrap.classList.add("hidden");
+    }
+
+    const optsPreview = document.getElementById("fc-front-options");
+    if (fcState.showFrontOpts) {
+      optsPreview.innerHTML = q.options.map((o, i) => `<div><strong>${LABELS[i]}.</strong> ${escHtml(o)}</div>`).join("");
+      optsPreview.classList.remove("hidden");
+    } else {
+      optsPreview.classList.add("hidden");
+    }
+
+    document.getElementById("fc-back-answer").textContent = `${LABELS[q.answer]}. ${q.options[q.answer]}`;
+    const warnEl = document.getElementById("fc-back-warning");
+    if (q.warning) {
+      warnEl.textContent = q.warning;
+      warnEl.classList.remove("hidden");
+    } else {
+      warnEl.classList.add("hidden");
+    }
+    document.getElementById("fc-back-exp").textContent = q.explanation;
+
+    document.getElementById("btn-fc-prev").disabled = fcState.idx === 0;
+    document.getElementById("btn-fc-next").disabled = fcState.idx === total - 1;
+  }
+
+  // ---------- EVENT WIRING ----------
+  document.getElementById("btn-theme-start").addEventListener("click", toggleTheme);
+  document.getElementById("btn-theme-quiz").addEventListener("click", toggleTheme);
+  document.getElementById("btn-theme-result").addEventListener("click", toggleTheme);
+  document.getElementById("btn-theme-browse").addEventListener("click", toggleTheme);
+  document.getElementById("btn-theme-fc").addEventListener("click", toggleTheme);
+
+  document.getElementById("opt-auto-next").addEventListener("change", (e) => {
+    store.autoNext = !!e.target.checked;
+    saveStore();
+  });
+  document.getElementById("opt-sound").addEventListener("change", (e) => {
+    store.soundOn = !!e.target.checked;
+    saveStore();
+  });
+
+  document.getElementById("btn-start-quiz").addEventListener("click", () => {
+    const scope = document.getElementById("scope-select").value;
+    const shuffleQ = document.getElementById("opt-shuffle-q").checked;
+    const shuffleOpt = document.getElementById("opt-shuffle-opt").checked;
+
+    let pool = QUESTIONS.slice();
+    let forceShuffleQ = shuffleQ;
+    if (scope === "30") {
+      pool = shuffleArray(QUESTIONS).slice(0, 30);
+      forceShuffleQ = false;
+    } else if (scope === "50") {
+      pool = shuffleArray(QUESTIONS).slice(0, 50);
+      forceShuffleQ = false;
+    } else if (scope === "mistakes") {
+      pool = QUESTIONS.filter((q) => !!store.mistakes[q.num]);
+      if (pool.length === 0) {
+        alert("Bạn chưa có câu nào làm sai! Hãy chọn Toàn bộ 120 câu hoặc một chủ đề để bắt đầu.");
+        return;
+      }
+    } else if (scope === "starred") {
+      pool = QUESTIONS.filter((q) => !!store.starred[q.num]);
+      if (pool.length === 0) {
+        alert("Bạn chưa gắn sao ⭐ câu nào! Nhấn ☆ Đánh dấu khi làm bài để lưu các câu quan trọng.");
+        return;
+      }
+    } else if (scope.startsWith("topic:")) {
+      const idx = Number(scope.split(":")[1]);
+      pool = QUESTIONS.filter((q) => q.topic === idx);
+    }
+
+    startQuizWithPool(pool, forceShuffleQ, shuffleOpt, scope);
+  });
+
+  document.getElementById("btn-quiz-home").addEventListener("click", () => {
+    clearQuizTimers();
+    refreshStartScreen();
+    showScreen("start");
+  });
+  document.getElementById("btn-result-home").addEventListener("click", () => {
+    refreshStartScreen();
+    showScreen("start");
+  });
+  document.getElementById("btn-result-top-home").addEventListener("click", () => {
+    refreshStartScreen();
+    showScreen("start");
+  });
+  document.getElementById("btn-browse-home").addEventListener("click", () => {
+    refreshStartScreen();
+    showScreen("start");
+  });
+  document.getElementById("btn-fc-home").addEventListener("click", () => {
+    refreshStartScreen();
+    showScreen("start");
+  });
+
+  document.getElementById("btn-toggle-auto").addEventListener("click", () => {
+    store.autoNext = !store.autoNext;
+    saveStore();
+    updateQuizTopBarToggles();
+    if (!store.autoNext && quizSession.autoNextTimerId) {
+      clearTimeout(quizSession.autoNextTimerId);
+      quizSession.autoNextTimerId = null;
+      document.getElementById("btn-pause-auto").classList.add("hidden");
+    }
+  });
+  document.getElementById("btn-toggle-sound").addEventListener("click", () => {
+    store.soundOn = !store.soundOn;
+    saveStore();
+    updateQuizTopBarToggles();
+  });
+
+  document.getElementById("btn-star-current").addEventListener("click", () => {
+    const qNum = quizSession.items[quizSession.index].q.num;
+    if (store.starred[qNum]) delete store.starred[qNum];
+    else store.starred[qNum] = true;
+    saveStore();
+    renderCurrentQuizQuestion();
+  });
+
+  document.getElementById("quiz-figure-img").addEventListener("click", () => {
+    const fig = quizSession.items[quizSession.index].q.figure;
+    openLightbox(fig);
+  });
+
+  document.getElementById("btn-prev-q").addEventListener("click", goPrevQuizQuestion);
+  document.getElementById("btn-next-q").addEventListener("click", goNextQuizQuestion);
+  document.getElementById("btn-pause-auto").addEventListener("click", () => {
+    if (quizSession.autoNextTimerId) {
+      clearTimeout(quizSession.autoNextTimerId);
+      quizSession.autoNextTimerId = null;
+    }
+    document.getElementById("btn-pause-auto").classList.add("hidden");
+  });
+
+  document.getElementById("btn-open-palette").addEventListener("click", openPalette);
+  document.getElementById("btn-close-palette").addEventListener("click", closePalette);
+  document.getElementById("palette-modal").addEventListener("click", (e) => {
+    if (e.target === document.getElementById("palette-modal")) closePalette();
+  });
+
+  document.getElementById("btn-finish-early").addEventListener("click", finishQuizSession);
+
+  // Result buttons
+  document.getElementById("btn-retry-wrong").addEventListener("click", () => {
+    const wrongPool = quizSession.items
+      .filter((it) => it.selectedDisplayIdx !== it.displayAnswer)
+      .map((it) => it.q);
+    if (wrongPool.length > 0) {
+      startQuizWithPool(wrongPool, quizSession.shuffleQ, quizSession.shuffleOpt, "retry-wrong");
+    }
+  });
+  document.getElementById("btn-restart-same").addEventListener("click", () => {
+    const pool = quizSession.items.map((it) => it.q);
+    startQuizWithPool(pool, quizSession.shuffleQ, quizSession.shuffleOpt, quizSession.lastScope);
+  });
+  document.querySelectorAll("[data-rfilter]").forEach((btn) => {
+    btn.addEventListener("click", () => renderResultScreen(btn.getAttribute("data-rfilter")));
+  });
+
+  // Browse buttons
+  document.getElementById("btn-open-browse").addEventListener("click", () => {
+    initBrowseControls();
+    renderBrowseList();
+    showScreen("browse");
+  });
+  document.getElementById("browse-search").addEventListener("input", renderBrowseList);
+  document.getElementById("browse-topic").addEventListener("change", renderBrowseList);
+  document.querySelectorAll("[data-bfilter]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      browseFilter = btn.getAttribute("data-bfilter");
+      document.querySelectorAll("[data-bfilter]").forEach((b) => b.classList.toggle("active", b === btn));
+      renderBrowseList();
+    });
+  });
+  document.getElementById("btn-browse-toggle-ans").addEventListener("click", (e) => {
+    browseShowAns = !browseShowAns;
+    e.target.textContent = browseShowAns ? "👁️ Đang hiện đáp án" : "🙈 Đang ẩn đáp án";
+    renderBrowseList();
+  });
+  document.getElementById("btn-browse-print").addEventListener("click", () => window.print());
+
+  // Flashcard buttons
+  document.getElementById("btn-open-flashcard").addEventListener("click", () => {
+    initFlashcardControls();
+    applyFlashcardFilter(false);
+    showScreen("flashcard");
+  });
+  document.getElementById("fc-topic").addEventListener("change", () => applyFlashcardFilter(false));
+  document.getElementById("btn-fc-shuffle").addEventListener("click", () => applyFlashcardFilter(true));
+  document.getElementById("btn-fc-opts-toggle").addEventListener("click", (e) => {
+    fcState.showFrontOpts = !fcState.showFrontOpts;
+    e.target.textContent = fcState.showFrontOpts ? "Ẩn lựa chọn A–D" : "Hiện lựa chọn A–D";
+    renderFlashcard();
+  });
+  document.getElementById("flashcard-inner").addEventListener("click", (e) => {
+    if (e.target.closest("button") || e.target.tagName === "IMG") return;
+    fcState.flipped = !fcState.flipped;
+    renderFlashcard();
+  });
+  document.getElementById("fc-front-img").addEventListener("click", (e) => {
+    e.stopPropagation();
+    openLightbox(fcState.deck[fcState.idx].figure);
+  });
+  document.getElementById("btn-fc-star").addEventListener("click", (e) => {
+    e.stopPropagation();
+    const qNum = fcState.deck[fcState.idx].num;
+    if (store.starred[qNum]) delete store.starred[qNum];
+    else store.starred[qNum] = true;
+    saveStore();
+    renderFlashcard();
+  });
+  document.getElementById("btn-fc-prev").addEventListener("click", () => {
+    if (fcState.idx > 0) {
+      fcState.idx -= 1;
+      fcState.flipped = false;
+      renderFlashcard();
+    }
+  });
+  document.getElementById("btn-fc-next").addEventListener("click", () => {
+    if (fcState.idx < fcState.deck.length - 1) {
+      fcState.idx += 1;
+      fcState.flipped = false;
+      renderFlashcard();
+    }
+  });
+  document.getElementById("btn-fc-learning").addEventListener("click", () => {
+    const qNum = fcState.deck[fcState.idx].num;
+    store.mistakes[qNum] = true;
+    delete store.mastered[qNum];
+    saveStore();
+    if (fcState.idx < fcState.deck.length - 1) {
+      fcState.idx += 1;
+      fcState.flipped = false;
+      renderFlashcard();
+    }
+  });
+  document.getElementById("btn-fc-known").addEventListener("click", () => {
+    const qNum = fcState.deck[fcState.idx].num;
+    store.mastered[qNum] = true;
+    delete store.mistakes[qNum];
+    saveStore();
+    if (fcState.idx < fcState.deck.length - 1) {
+      fcState.idx += 1;
+      fcState.flipped = false;
+      renderFlashcard();
+    }
+  });
+
+  // Reset progress
+  document.getElementById("btn-reset-progress").addEventListener("click", () => {
+    if (confirm("Xóa toàn bộ tiến độ đã thuộc, câu làm sai và câu đánh dấu để học lại từ đầu?")) {
+      store.mastered = {};
+      store.mistakes = {};
+      store.starred = {};
+      saveStore();
+      refreshStartScreen();
+    }
+  });
+
+  // Global keyboard shortcuts
+  document.addEventListener("keydown", (e) => {
+    if (!lightboxModal.classList.contains("hidden")) {
+      if (e.key === "Escape") closeLightbox();
+      return;
+    }
+    if (!document.getElementById("palette-modal").classList.contains("hidden")) {
+      if (e.key === "Escape") closePalette();
+      return;
+    }
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "SELECT")) return;
+
+    if (activeScreen === "quiz") {
+      const k = e.key.toUpperCase();
+      if (["1", "2", "3", "4", "5"].includes(k)) {
+        const idx = Number(k) - 1;
+        const item = quizSession.items[quizSession.index];
+        if (item && idx < item.displayOptions.length) handleSelectOption(idx);
+      } else if (["A", "B", "C", "D", "E"].includes(k)) {
+        const idx = LABELS.indexOf(k);
+        const item = quizSession.items[quizSession.index];
+        if (item && idx < item.displayOptions.length) handleSelectOption(idx);
+      } else if (e.key === "ArrowRight" || e.key === "Enter") {
+        goNextQuizQuestion();
+      } else if (e.key === "ArrowLeft") {
+        goPrevQuizQuestion();
+      } else if (k === "S") {
+        document.getElementById("btn-star-current").click();
+      }
+    } else if (activeScreen === "flashcard") {
+      if (e.key === " ") {
+        e.preventDefault();
+        fcState.flipped = !fcState.flipped;
+        renderFlashcard();
+      } else if (e.key === "ArrowRight") {
+        document.getElementById("btn-fc-next").click();
+      } else if (e.key === "ArrowLeft") {
+        document.getElementById("btn-fc-prev").click();
+      }
+    }
+  });
+
+  // Init
+  loadStore();
+  applyThemeUI();
+  refreshStartScreen();
+  showScreen("start");
+})();
+</script>
+</body>
+</html>
