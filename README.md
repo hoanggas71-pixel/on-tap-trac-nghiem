@@ -11,6 +11,7 @@ Kho tổng hợp các bộ đề ôn tập trắc nghiệm tương tác (chạy 
 - **Pháp luật đại cương — K31 (150 câu):** https://hoanggas71-pixel.github.io/on-tap-trac-nghiem/phap-luat-dai-cuong/
 - **Lịch sử Đảng Cộng sản Việt Nam (120 câu):** https://hoanggas71-pixel.github.io/on-tap-trac-nghiem/lich-su-dang/
 - **Đồ họa & Adobe Photoshop (106 câu):** https://hoanggas71-pixel.github.io/on-tap-trac-nghiem/photoshop/
+- **Tin học 1 — Windows & Microsoft Word (108 câu):** https://hoanggas71-pixel.github.io/on-tap-trac-nghiem/tin-hoc-1/
 
 ## Tính năng nổi bật
 - Giữ nguyên văn 100% câu hỏi và phương án từ tài liệu ôn tập gốc.
