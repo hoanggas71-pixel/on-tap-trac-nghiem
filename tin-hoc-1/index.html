@@ -229,6 +229,42 @@
     text-transform: uppercase;
     letter-spacing: 0.4px;
   }
+
+  .part-picker-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    margin-top: 6px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 560px) {
+    .part-picker-grid { grid-template-columns: 1fr; }
+  }
+  .part-card-btn {
+    text-align: left;
+    background: var(--card-surface);
+    border: 2px solid var(--card-border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    cursor: pointer;
+    color: var(--text-main);
+    transition: border-color 0.14s ease, background 0.14s ease, transform 0.1s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-family: inherit;
+  }
+  .part-card-btn:hover {
+    border-color: var(--qz-accent);
+    transform: translateY(-1px);
+  }
+  .part-card-btn.active {
+    border-color: var(--qz-accent);
+    background: rgba(136, 84, 192, 0.13);
+  }
+  .part-card-title { font-size: 13.5px; font-weight: 800; line-height: 1.3; }
+  .part-card-sub { font-size: 11.5px; color: var(--text-muted); font-weight: 600; }
+
   .scope-select {
     width: 100%;
     padding: 10px 12px;
@@ -1016,7 +1052,12 @@
         </div>
 
         <div class="scope-row">
-          <label for="scope-select">Chọn bộ câu hỏi muốn học</label>
+          <label>Chọn nhanh phần bài muốn học</label>
+          <div class="part-picker-grid" id="part-picker-grid"></div>
+        </div>
+
+        <div class="scope-row">
+          <label for="scope-select">Hoặc chọn phạm vi chi tiết</label>
           <select id="scope-select" class="scope-select"></select>
         </div>
 
@@ -1485,7 +1526,55 @@
 
     document.getElementById("opt-auto-next").checked = !!store.autoNext;
     document.getElementById("opt-sound").checked = !!store.soundOn;
+    renderPartPicker();
   }
+
+  function syncPartPickerUI() {
+    const sel = document.getElementById("scope-select");
+    if (!sel) return;
+    const val = sel.value;
+    document.querySelectorAll("#part-picker-grid [data-pick-scope]").forEach((btn) => {
+      btn.classList.toggle("active", btn.getAttribute("data-pick-scope") === val);
+    });
+  }
+
+  function renderPartPicker() {
+    const grid = document.getElementById("part-picker-grid");
+    const sel = document.getElementById("scope-select");
+    if (!grid || !sel) return;
+
+    const cards = TOPICS.map((name, idx) => {
+      const qs = QUESTIONS.filter((q) => q.topic === idx);
+      const count = qs.length;
+      const mastered = qs.filter((q) => !!(store.mastered && store.mastered[q.num])).length;
+      return `<button type="button" class="part-card-btn" data-pick-scope="topic:${idx}">` +
+        `<span class="part-card-title">📘 ${escHtml(name)} (${count} câu)</span>` +
+        `<span class="part-card-sub">✅ Đã thuộc ${mastered}/${count} câu</span>` +
+        `</button>`;
+    });
+
+    const totalMastered = Object.keys(store.mastered || {}).length;
+    cards.push(
+      `<button type="button" class="part-card-btn" data-pick-scope="all">` +
+      `<span class="part-card-title">🎯 Tất cả (${QUESTIONS.length} câu)</span>` +
+      `<span class="part-card-sub">Tổng ôn toàn bộ • Đã thuộc ${totalMastered}/${QUESTIONS.length}</span>` +
+      `</button>`
+    );
+
+    grid.innerHTML = cards.join("");
+    if (!grid.dataset.bound) {
+      grid.dataset.bound = "1";
+      grid.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-pick-scope]");
+        if (!btn) return;
+        sel.value = btn.getAttribute("data-pick-scope");
+        syncPartPickerUI();
+      });
+      sel.addEventListener("change", syncPartPickerUI);
+    }
+    syncPartPickerUI();
+  }
+
 
   // ---------- QUIZ ENGINE ----------
   let quizSession = {

@@ -6,22 +6,20 @@ Kho tổng hợp các bộ đề ôn tập trắc nghiệm tương tác (chạy 
 
 - **Trang chủ chọn môn:** https://hoanggas71-pixel.github.io/on-tap-trac-nghiem/
 
-### Bộ đề ôn tập mới & cuối kỳ (2026)
-- **Ôn Toán Rời Rạc 2026 — 3 Bài Tổng Hợp (350 câu):** https://hoanggas71-pixel.github.io/on-tap-trac-nghiem/on-trr-2026/
-- **Ôn Cuối Kỳ 1 — Photoshop (ĐHMT, 132 câu):** https://hoanggas71-pixel.github.io/on-tap-trac-nghiem/photoshop-cuoi-ky/
+### 📝 Tập Bài Tập Kiểm Tra Kỳ 1
+- **Môn Toán — Kiểm Tra Kỳ 1 (3 Phần Tổng Hợp, 250 câu):** https://hoanggas71-pixel.github.io/on-tap-trac-nghiem/toan-kiem-tra-ky-1/
+  *(Gộp Phần 1 Toán Rời Rạc 1, Phần 2 Đồ Thị, Phần 3 Đại Số Tuyến Tính — các link lẻ cũ `/toan-roi-rac-1/`, `/toan-roi-rac-2/`, `/dai-so-tuyen-tinh/` vẫn hoạt động bình thường)*
+- **Môn Photoshop — Kiểm Tra Kỳ 1 (106 câu):** https://hoanggas71-pixel.github.io/on-tap-trac-nghiem/photoshop/
 
-### Bài tập Kiểm tra Kỳ 1
-- **Bài Tập Kiểm Tra Kỳ 1 — Toán rời rạc (Phần 1, 100 câu):** https://hoanggas71-pixel.github.io/on-tap-trac-nghiem/toan-roi-rac-1/
-- **Bài Tập Kiểm Tra Kỳ 1 — Toán rời rạc (Phần 2, 100 câu):** https://hoanggas71-pixel.github.io/on-tap-trac-nghiem/toan-roi-rac-2/
-- **Bài Tập Kiểm Tra Kỳ 1 — Đại số tuyến tính (50 câu):** https://hoanggas71-pixel.github.io/on-tap-trac-nghiem/dai-so-tuyen-tinh/
-- **Ôn Kiểm Tra Kỳ 1 — Photoshop (106 câu):** https://hoanggas71-pixel.github.io/on-tap-trac-nghiem/photoshop/
-
-### Các môn ôn tập khác
+### 🎯 Tập Bài Tập Cuối Kỳ 1
+- **Môn Toán — Ôn Cuối Kỳ 1 (On-TRR-2026, 350 câu):** https://hoanggas71-pixel.github.io/on-tap-trac-nghiem/on-trr-2026/
+- **Môn Photoshop — Ôn Cuối Kỳ 1 (ĐHMT, 132 câu):** https://hoanggas71-pixel.github.io/on-tap-trac-nghiem/photoshop-cuoi-ky/
 - **Pháp luật đại cương — K31 (150 câu):** https://hoanggas71-pixel.github.io/on-tap-trac-nghiem/phap-luat-dai-cuong/
 - **Lịch sử Đảng Cộng sản Việt Nam (120 câu):** https://hoanggas71-pixel.github.io/on-tap-trac-nghiem/lich-su-dang/
 - **Tin học 1 — Windows & Microsoft Word (108 câu):** https://hoanggas71-pixel.github.io/on-tap-trac-nghiem/tin-hoc-1/
 
 ## Tính năng nổi bật
+- Mỗi môn đều có thẻ **Chọn nhanh phần bài muốn học** ngay tại màn hình mở đầu, đồng bộ trực tiếp với bộ lọc chi tiết.
 - Giữ nguyên văn 100% câu hỏi và phương án từ tài liệu ôn tập gốc.
 - Hỗ trợ trộn câu hỏi, trộn đáp án, tự động chuyển câu, đồng hồ đếm giờ và chấm điểm thang 10.
 - Có lời giải chi tiết từng câu, chế độ Làm lại câu sai, Ôn nhanh (Tra cứu & In PDF) và Thẻ ghi nhớ 3D (Flashcard).
