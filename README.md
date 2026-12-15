@@ -10,7 +10,8 @@ Kho tổng hợp các bộ đề ôn tập trắc nghiệm tương tác (chạy 
 - **Đại số tuyến tính (50 câu):** https://hoanggas71-pixel.github.io/on-tap-trac-nghiem/dai-so-tuyen-tinh/
 - **Pháp luật đại cương — K31 (150 câu):** https://hoanggas71-pixel.github.io/on-tap-trac-nghiem/phap-luat-dai-cuong/
 - **Lịch sử Đảng Cộng sản Việt Nam (120 câu):** https://hoanggas71-pixel.github.io/on-tap-trac-nghiem/lich-su-dang/
-- **Đồ họa & Adobe Photoshop (106 câu):** https://hoanggas71-pixel.github.io/on-tap-trac-nghiem/photoshop/
+- **Ôn Kiểm Tra Kỳ 1 — Photoshop (106 câu):** https://hoanggas71-pixel.github.io/on-tap-trac-nghiem/photoshop/
+- **Ôn Cuối Kỳ 1 — Photoshop (ĐHMT, 132 câu):** https://hoanggas71-pixel.github.io/on-tap-trac-nghiem/photoshop-cuoi-ky/
 - **Tin học 1 — Windows & Microsoft Word (108 câu):** https://hoanggas71-pixel.github.io/on-tap-trac-nghiem/tin-hoc-1/
 
 ## Tính năng nổi bật
