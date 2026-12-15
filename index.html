@@ -31,6 +31,8 @@
     overflow-x: hidden;
   }
 
+  .hidden { display: none !important; }
+
   .portal-shell {
     min-height: 100vh;
     max-width: 1020px;
@@ -43,8 +45,8 @@
 
   .portal-hero {
     text-align: center;
-    max-width: 740px;
-    margin-bottom: 24px;
+    max-width: 760px;
+    margin-bottom: 22px;
   }
 
   .portal-badge {
@@ -80,7 +82,136 @@
 
   .portal-section {
     width: 100%;
-    margin-top: 22px;
+    margin-top: 18px;
+  }
+
+  /* Level 1: 2 big category cards */
+  .category-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  @media (max-width: 760px) {
+    .category-grid { grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; }
+  }
+
+  .category-card {
+    background: var(--card-bg);
+    color: var(--text-main);
+    border-radius: 20px;
+    padding: 24px 22px 22px;
+    border: 2px solid var(--card-border);
+    box-shadow: 0 20px 50px rgba(15, 4, 20, 0.38);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    cursor: pointer;
+    transition: transform 0.14s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+  .category-card:hover {
+    transform: translateY(-2px);
+    border-color: #c4b5fd;
+  }
+  .category-card.is-midterm-card {
+    border-top: 6px solid #d97706;
+  }
+  .category-card.is-final-card {
+    border-top: 6px solid #7c3aed;
+  }
+
+  .category-title {
+    margin: 0 0 8px;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.28;
+    color: var(--text-main);
+  }
+
+  .category-meta {
+    margin: 0 0 12px;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
+
+  .category-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 14px;
+  }
+  .cat-tag {
+    display: inline-flex;
+    align-items: center;
+    background: var(--card-surface);
+    border: 1px solid var(--card-border);
+    color: var(--text-main);
+    border-radius: 8px;
+    padding: 4px 9px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  /* Level 2: group toolbar + subject grid */
+  .group-nav-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .btn-back-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+    padding: 8px 13px;
+    font-size: 13.5px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .btn-back-home:hover {
+    background: rgba(255, 255, 255, 0.25);
+  }
+
+  .group-tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .group-tab-btn {
+    background: rgba(255, 255, 255, 0.1);
+    color: #f3e8ff;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .group-tab-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+  .group-tab-btn.active {
+    background: #ffffff;
+    color: var(--text-main);
+    border-color: #ffffff;
   }
 
   .section-heading {
@@ -89,15 +220,15 @@
     justify-content: space-between;
     gap: 10px;
     flex-wrap: wrap;
-    margin: 0 0 12px;
-    padding: 9px 14px;
+    margin: 0 0 14px;
+    padding: 10px 14px;
     border-radius: 12px;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
   }
   .section-heading-title {
     margin: 0;
-    font-size: 16.5px;
+    font-size: 17px;
     font-weight: 800;
     color: #ffffff;
     letter-spacing: 0.3px;
@@ -116,7 +247,7 @@
   }
   @media (max-width: 760px) {
     .cards-grid { grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; }
-    .section-heading { max-width: 560px; margin-left: auto; margin-right: auto; }
+    .section-heading, .group-nav-bar { max-width: 560px; margin-left: auto; margin-right: auto; }
   }
 
   .quiz-card {
@@ -155,6 +286,11 @@
   .subject-pill.is-midterm {
     background: rgba(217, 119, 6, 0.14);
     color: #b45309;
+  }
+  .subject-pill.is-final {
+    background: rgba(124, 58, 237, 0.16);
+    color: #5b21b6;
+    border: 1px solid rgba(124, 58, 237, 0.25);
   }
 
   .count-pill {
@@ -210,11 +346,14 @@
     text-decoration: none;
     background: var(--qz-accent);
     color: #ffffff;
+    border: none;
     border-radius: 12px;
     padding: 13px 16px;
     font-size: 15px;
     font-weight: 800;
+    font-family: inherit;
     letter-spacing: 0.4px;
+    cursor: pointer;
     box-shadow: 0 4px 0 var(--qz-accent-shadow);
     transition: transform 0.12s ease, background 0.15s ease;
   }
@@ -224,6 +363,13 @@
   }
   .btn-play:active {
     transform: translateY(2px);
+  }
+  .btn-play.is-midterm-btn {
+    background: #d97706;
+    box-shadow: 0 4px 0 #b45309;
+  }
+  .btn-play.is-midterm-btn:hover {
+    background: #ea8a18;
   }
 
   .btn-copy {
@@ -270,15 +416,77 @@
     <div class="portal-badge">🎓 Trắc Nghiệm Ôn Thi • 1.216 Câu Hỏi • Làm Bài Trực Tiếp</div>
     <h1 class="portal-title">Hệ Thống Ôn Tập Trắc Nghiệm</h1>
     <p class="portal-subtitle">
-      Chọn môn học bên dưới để bắt đầu làm bài, trộn câu hỏi/đáp án, xem lời giải chi tiết, ôn thẻ ghi nhớ 3D hoặc tra cứu nhanh.
+      Chọn mục <strong>Kiểm Tra Kỳ 1</strong> hoặc <strong>Cuối Kỳ 1</strong> bên dưới để mở danh sách môn học, chọn từng phần muốn ôn, trộn đề và xem lời giải chi tiết.
     </p>
   </header>
 
-  <section class="portal-section">
+  <!-- VIEW 1: Chọn 1 trong 2 mục lớn -->
+  <section id="view-home" class="portal-section">
+    <div class="category-grid">
+      <article class="category-card is-midterm-card" data-open-group="kiem-tra-ky-1">
+        <div>
+          <div class="card-top-meta">
+            <span class="subject-pill is-midterm">📝 MỤC 1 • KIỂM TRA KỲ 1</span>
+            <span class="count-pill">4 môn • 626 câu</span>
+          </div>
+          <h2 class="category-title">Tập Bài Tập Kiểm Tra Kỳ 1</h2>
+          <p class="category-meta">
+            Tổng hợp các bài kiểm tra trong kỳ. Nhấn vào mục này để mở bảng chọn 4 môn học và chọn từng phần ôn tập.
+          </p>
+          <div class="category-tags">
+            <span class="cat-tag">📐 Toán (250)</span>
+            <span class="cat-tag">🎨 Photoshop (106)</span>
+            <span class="cat-tag">⚖️ Pháp Luật ĐC (150)</span>
+            <span class="cat-tag">🇻🇳 Lịch Sử Đảng (120)</span>
+          </div>
+          <div class="progress-chip" data-group-stores="toan_kiem_tra_ky_1_qz_progress_v1,photoshop_qz_progress_v1,phap_luat_dai_cuong_k31_qz_progress_v1,lich_su_dang_qz_progress_v2" data-total="626">✅ Đã thuộc: 0/626</div>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn-play is-midterm-btn" data-open-group="kiem-tra-ky-1">▶ MỞ TẬP KIỂM TRA KỲ 1 (4 MÔN)</button>
+          <button class="btn-copy" type="button" data-path="./#kiem-tra-ky-1">📋 Sao chép link mục Kiểm Tra Kỳ 1</button>
+        </div>
+      </article>
+
+      <article class="category-card is-final-card" data-open-group="cuoi-ky-1">
+        <div>
+          <div class="card-top-meta">
+            <span class="subject-pill is-final">🎯 MỤC 2 • ÔN THI CUỐI KỲ 1</span>
+            <span class="count-pill">3 môn • 590 câu</span>
+          </div>
+          <h2 class="category-title">Tập Bài Tập Cuối Kỳ 1</h2>
+          <p class="category-meta">
+            Bộ đề ôn thi cuối kỳ 1 chính thức. Nhấn vào mục này để mở bảng chọn 3 môn Cuối Kỳ 1 và học theo từng phần.
+          </p>
+          <div class="category-tags">
+            <span class="cat-tag">📚 Toán On-TRR-2026 (350)</span>
+            <span class="cat-tag">🎨 Photoshop ĐHMT (132)</span>
+            <span class="cat-tag">💻 Tin Học 1 (108)</span>
+          </div>
+          <div class="progress-chip" data-group-stores="on_trr_2026_3bai_qz_progress_v1,photoshop_cuoi_ky_1_qz_progress_v1,tin_hoc_1_qz_progress_v1" data-total="590">✅ Đã thuộc: 0/590</div>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn-play" data-open-group="cuoi-ky-1">▶ MỞ TẬP CUỐI KỲ 1 (3 MÔN)</button>
+          <button class="btn-copy" type="button" data-path="./#cuoi-ky-1">📋 Sao chép link mục Cuối Kỳ 1</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- VIEW 2A: Mục Kiểm Tra Kỳ 1 (4 môn • 626 câu) -->
+  <section id="view-kiem-tra-ky-1" class="portal-section hidden">
+    <div class="group-nav-bar">
+      <button type="button" class="btn-back-home" data-go-home="1">← Quay lại chọn mục</button>
+      <div class="group-tabs">
+        <button type="button" class="group-tab-btn active" data-open-group="kiem-tra-ky-1">📝 Kiểm Tra Kỳ 1 (4 môn)</button>
+        <button type="button" class="group-tab-btn" data-open-group="cuoi-ky-1">🎯 Cuối Kỳ 1 (3 môn)</button>
+      </div>
+    </div>
+
     <div class="section-heading">
       <h2 class="section-heading-title">📝 Tập Bài Tập Kiểm Tra Kỳ 1</h2>
-      <span class="section-heading-note">Nhóm bài tập kiểm tra trong kỳ • Nhấn vào môn để chọn phần bài học</span>
+      <span class="section-heading-note">4 môn • 626 câu hỏi • Nhấn vào từng môn để chọn phần bài muốn học</span>
     </div>
+
     <div class="cards-grid">
       <article class="quiz-card">
         <div>
@@ -293,7 +501,7 @@
           <div class="progress-chip" data-store="toan_kiem_tra_ky_1_qz_progress_v1" data-total="250">✅ Đã thuộc: 0/250</div>
         </div>
         <div class="card-actions">
-          <a class="btn-play" href="./toan-kiem-tra-ky-1/">▶ VÀO CHỌN PHẦN &amp; LÀM NGAY</a>
+          <a class="btn-play is-midterm-btn" href="./toan-kiem-tra-ky-1/">▶ VÀO CHỌN PHẦN &amp; LÀM NGAY</a>
           <button class="btn-copy" type="button" data-path="./toan-kiem-tra-ky-1/">📋 Sao chép link môn này</button>
         </div>
       </article>
@@ -311,23 +519,69 @@
           <div class="progress-chip" data-store="photoshop_qz_progress_v1" data-total="106">✅ Đã thuộc: 0/106</div>
         </div>
         <div class="card-actions">
-          <a class="btn-play" href="./photoshop/">▶ VÀO CHỌN PHẦN &amp; LÀM NGAY</a>
+          <a class="btn-play is-midterm-btn" href="./photoshop/">▶ VÀO CHỌN PHẦN &amp; LÀM NGAY</a>
           <button class="btn-copy" type="button" data-path="./photoshop/">📋 Sao chép link môn này</button>
+        </div>
+      </article>
+
+      <article class="quiz-card">
+        <div>
+          <div class="card-top-meta">
+            <span class="subject-pill is-midterm">📝 Kiểm Tra Kỳ 1 • Pháp luật</span>
+            <span class="count-pill">150 câu hỏi</span>
+          </div>
+          <h3 class="card-title">Pháp Luật Đại Cương (K31)</h3>
+          <p class="card-desc">
+            5 phần trọng tâm (chọn học từng phần): Lý luận Nhà nước, Pháp luật, Các ngành luật cơ bản, Phòng chống tham nhũng &amp; Quyền con người.
+          </p>
+          <div class="progress-chip" data-store="phap_luat_dai_cuong_k31_qz_progress_v1" data-total="150">✅ Đã thuộc: 0/150</div>
+        </div>
+        <div class="card-actions">
+          <a class="btn-play is-midterm-btn" href="./phap-luat-dai-cuong/">▶ VÀO CHỌN PHẦN &amp; LÀM NGAY</a>
+          <button class="btn-copy" type="button" data-path="./phap-luat-dai-cuong/">📋 Sao chép link môn này</button>
+        </div>
+      </article>
+
+      <article class="quiz-card">
+        <div>
+          <div class="card-top-meta">
+            <span class="subject-pill is-midterm">📝 Kiểm Tra Kỳ 1 • Lịch sử Đảng</span>
+            <span class="count-pill">120 câu hỏi</span>
+          </div>
+          <h3 class="card-title">Lịch Sử Đảng Cộng Sản Việt Nam</h3>
+          <p class="card-desc">
+            120 câu chuẩn (chọn học Nhóm Trung Bình 70 câu hoặc Nhóm Khó 50 câu): Cách mạng 1930–1945, kháng chiến &amp; Đổi mới.
+          </p>
+          <div class="progress-chip" data-store="lich_su_dang_qz_progress_v2" data-total="120">✅ Đã thuộc: 0/120</div>
+        </div>
+        <div class="card-actions">
+          <a class="btn-play is-midterm-btn" href="./lich-su-dang/">▶ VÀO CHỌN PHẦN &amp; LÀM NGAY</a>
+          <button class="btn-copy" type="button" data-path="./lich-su-dang/">📋 Sao chép link môn này</button>
         </div>
       </article>
     </div>
   </section>
 
-  <section class="portal-section">
-    <div class="section-heading">
-      <h2 class="section-heading-title">🎯 Tập Bài Tập Cuối Kỳ 1</h2>
-      <span class="section-heading-note">Tổng hợp đề ôn thi cuối kỳ 1 • Nhấn vào từng môn để chọn phần bài học</span>
+  <!-- VIEW 2B: Mục Cuối Kỳ 1 (3 môn • 590 câu) -->
+  <section id="view-cuoi-ky-1" class="portal-section hidden">
+    <div class="group-nav-bar">
+      <button type="button" class="btn-back-home" data-go-home="1">← Quay lại chọn mục</button>
+      <div class="group-tabs">
+        <button type="button" class="group-tab-btn" data-open-group="kiem-tra-ky-1">📝 Kiểm Tra Kỳ 1 (4 môn)</button>
+        <button type="button" class="group-tab-btn active" data-open-group="cuoi-ky-1">🎯 Cuối Kỳ 1 (3 môn)</button>
+      </div>
     </div>
+
+    <div class="section-heading">
+      <h2 class="section-heading-title">🎯 Tập Bài Tập Cuối Kỳ 1 (Ôn Thi Cuối Kỳ)</h2>
+      <span class="section-heading-note">3 môn • 590 câu hỏi • Đề ôn thi cuối kỳ 1 mới nhất</span>
+    </div>
+
     <div class="cards-grid">
       <article class="quiz-card">
         <div>
           <div class="card-top-meta">
-            <span class="subject-pill">🎯 Cuối Kỳ 1 • Toán</span>
+            <span class="subject-pill is-final">🎯 CUỐI KỲ 1 • Toán</span>
             <span class="count-pill">350 câu hỏi</span>
           </div>
           <h3 class="card-title">Môn Toán — Ôn Cuối Kỳ 1 (On-TRR-2026)</h3>
@@ -345,7 +599,7 @@
       <article class="quiz-card">
         <div>
           <div class="card-top-meta">
-            <span class="subject-pill">🎯 Cuối Kỳ 1 • Photoshop</span>
+            <span class="subject-pill is-final">🎯 CUỐI KỲ 1 • Photoshop</span>
             <span class="count-pill">132 câu hỏi</span>
           </div>
           <h3 class="card-title">Môn Photoshop — Ôn Cuối Kỳ 1 (ĐHMT)</h3>
@@ -363,48 +617,12 @@
       <article class="quiz-card">
         <div>
           <div class="card-top-meta">
-            <span class="subject-pill">🎯 Cuối Kỳ 1 • Pháp luật</span>
-            <span class="count-pill">150 câu hỏi</span>
-          </div>
-          <h3 class="card-title">Pháp Luật Đại Cương (K31)</h3>
-          <p class="card-desc">
-            5 phần trọng tâm (chọn học từng phần): Lý luận Nhà nước, Pháp luật, Các ngành luật cơ bản, PCTN &amp; Quyền con người.
-          </p>
-          <div class="progress-chip" data-store="phap_luat_dai_cuong_k31_qz_progress_v1" data-total="150">✅ Đã thuộc: 0/150</div>
-        </div>
-        <div class="card-actions">
-          <a class="btn-play" href="./phap-luat-dai-cuong/">▶ VÀO CHỌN PHẦN &amp; LÀM NGAY</a>
-          <button class="btn-copy" type="button" data-path="./phap-luat-dai-cuong/">📋 Sao chép link môn này</button>
-        </div>
-      </article>
-
-      <article class="quiz-card">
-        <div>
-          <div class="card-top-meta">
-            <span class="subject-pill">🎯 Cuối Kỳ 1 • Lịch sử Đảng</span>
-            <span class="count-pill">120 câu hỏi</span>
-          </div>
-          <h3 class="card-title">Lịch Sử Đảng Cộng Sản Việt Nam</h3>
-          <p class="card-desc">
-            120 câu chuẩn (chọn học Nhóm Trung Bình 70 câu hoặc Nhóm Khó 50 câu): Cách mạng 1930–1945, kháng chiến &amp; Đổi mới.
-          </p>
-          <div class="progress-chip" data-store="lich_su_dang_qz_progress_v2" data-total="120">✅ Đã thuộc: 0/120</div>
-        </div>
-        <div class="card-actions">
-          <a class="btn-play" href="./lich-su-dang/">▶ VÀO CHỌN PHẦN &amp; LÀM NGAY</a>
-          <button class="btn-copy" type="button" data-path="./lich-su-dang/">📋 Sao chép link môn này</button>
-        </div>
-      </article>
-
-      <article class="quiz-card">
-        <div>
-          <div class="card-top-meta">
-            <span class="subject-pill">🎯 Cuối Kỳ 1 • Tin học 1</span>
+            <span class="subject-pill is-final">🎯 CUỐI KỲ 1 • Tin học 1</span>
             <span class="count-pill">108 câu hỏi</span>
           </div>
-          <h3 class="card-title">Tin Học 1 (Windows &amp; Word)</h3>
+          <h3 class="card-title">Tin Học 1 — Ôn Cuối Kỳ 1 (Windows &amp; Word)</h3>
           <p class="card-desc">
-            108 câu kèm 15 hình minh họa (chọn học theo 8 chủ đề): Hệ đếm, Phần cứng – Windows, Bảng mã Font &amp; Microsoft Word.
+            108 câu chuẩn đề thi cuối kỳ kèm 15 hình minh họa (chọn học theo 8 chủ đề): Hệ đếm, Phần cứng – Windows, Bảng mã Font &amp; Microsoft Word.
           </p>
           <div class="progress-chip" data-store="tin_hoc_1_qz_progress_v1" data-total="108">✅ Đã thuộc: 0/108</div>
         </div>
@@ -417,31 +635,94 @@
   </section>
 
   <footer class="portal-footer">
-    💡 Mẹo: Bạn có thể gửi trực tiếp link trang này cho bạn bè chọn môn, hoặc bấm <strong>Sao chép link môn này</strong> để gửi riêng từng bài. Tiến độ từng người được lưu cục bộ ngay trên trình duyệt của người đó.
+    💡 Mẹo: Bạn có thể gửi trực tiếp link trang này cho bạn bè chọn mục, hoặc bấm <strong>Sao chép link</strong> để gửi thẳng vào đúng mục Kiểm Tra Kỳ 1 / Cuối Kỳ 1 hoặc từng môn học.
   </footer>
 </main>
 
 <script>
 (function () {
   "use strict";
-  document.querySelectorAll(".progress-chip").forEach((el) => {
-    const key = el.getAttribute("data-store");
-    const total = el.getAttribute("data-total");
+
+  function readStoreStats(key) {
     try {
       const raw = localStorage.getItem(key);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        const mastered = parsed && parsed.mastered ? Object.keys(parsed.mastered).length : 0;
-        const mistakes = parsed && parsed.mistakes ? Object.keys(parsed.mistakes).length : 0;
-        el.textContent = `✅ Đã thuộc: ${mastered}/${total} • 🔁 Cần ôn: ${mistakes}`;
-      }
-    } catch (_) {}
+      if (!raw) return { mastered: 0, mistakes: 0 };
+      const parsed = JSON.parse(raw);
+      return {
+        mastered: parsed && parsed.mastered ? Object.keys(parsed.mastered).length : 0,
+        mistakes: parsed && parsed.mistakes ? Object.keys(parsed.mistakes).length : 0
+      };
+    } catch (_) {
+      return { mastered: 0, mistakes: 0 };
+    }
+  }
+
+  document.querySelectorAll(".progress-chip[data-store]").forEach((el) => {
+    const key = el.getAttribute("data-store");
+    const total = el.getAttribute("data-total");
+    const stats = readStoreStats(key);
+    if (stats.mastered > 0 || stats.mistakes > 0) {
+      el.textContent = `✅ Đã thuộc: ${stats.mastered}/${total} • 🔁 Cần ôn: ${stats.mistakes}`;
+    }
   });
+
+  document.querySelectorAll(".progress-chip[data-group-stores]").forEach((el) => {
+    const keys = el.getAttribute("data-group-stores").split(",").map((s) => s.trim()).filter(Boolean);
+    const total = el.getAttribute("data-total");
+    let sumMastered = 0;
+    let sumMistakes = 0;
+    keys.forEach((k) => {
+      const s = readStoreStats(k);
+      sumMastered += s.mastered;
+      sumMistakes += s.mistakes;
+    });
+    if (sumMastered > 0 || sumMistakes > 0) {
+      el.textContent = `✅ Đã thuộc: ${sumMastered}/${total} • 🔁 Cần ôn: ${sumMistakes}`;
+    }
+  });
+
+  function renderRoute() {
+    const hash = window.location.hash.replace(/^#/, "").trim();
+    const viewHome = document.getElementById("view-home");
+    const viewMidterm = document.getElementById("view-kiem-tra-ky-1");
+    const viewFinal = document.getElementById("view-cuoi-ky-1");
+
+    viewHome.classList.toggle("hidden", hash === "kiem-tra-ky-1" || hash === "cuoi-ky-1");
+    viewMidterm.classList.toggle("hidden", hash !== "kiem-tra-ky-1");
+    viewFinal.classList.toggle("hidden", hash !== "cuoi-ky-1");
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  document.querySelectorAll("[data-open-group]").forEach((el) => {
+    el.addEventListener("click", (e) => {
+      if (e.target.closest(".btn-copy")) return;
+      const group = el.getAttribute("data-open-group");
+      if (window.location.hash !== "#" + group) {
+        window.location.hash = "#" + group;
+      } else {
+        renderRoute();
+      }
+    });
+  });
+
+  document.querySelectorAll("[data-go-home]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (window.location.hash) {
+        history.pushState(null, "", window.location.pathname + window.location.search);
+      }
+      renderRoute();
+    });
+  });
+
+  window.addEventListener("hashchange", renderRoute);
+  renderRoute();
 
   document.querySelectorAll(".btn-copy").forEach((btn) => {
     const origText = btn.textContent;
-    btn.addEventListener("click", async () => {
-      const targetUrl = new URL(btn.getAttribute("data-path"), window.location.href).href;
+    btn.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      const baseUrl = window.location.href.split("#")[0];
+      const targetUrl = new URL(btn.getAttribute("data-path"), baseUrl).href;
       try {
         await navigator.clipboard.writeText(targetUrl);
       } catch (_) {
