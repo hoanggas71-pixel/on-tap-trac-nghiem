@@ -13,10 +13,10 @@ Kho tổng hợp các bộ đề ôn tập trắc nghiệm tương tác (chạy 
 - **Môn Photoshop — Kiểm Tra Kỳ 1 (106 câu):** https://hoanggas71-pixel.github.io/on-tap-trac-nghiem/photoshop/
 - **Lịch sử Đảng Cộng sản Việt Nam (120 câu):** https://hoanggas71-pixel.github.io/on-tap-trac-nghiem/lich-su-dang/
 
-### 🎯 Mục 2: Tập Bài Tập Cuối Kỳ 1 (4 môn • 740 câu)
+### 🎯 Mục 2: Tập Bài Tập Cuối Kỳ 1 (4 môn • 835 câu)
 - **Mở nhanh mục Cuối Kỳ 1:** https://hoanggas71-pixel.github.io/on-tap-trac-nghiem/#cuoi-ky-1
 - **Môn Toán — Ôn Cuối Kỳ 1 (On-TRR-2026, 350 câu):** https://hoanggas71-pixel.github.io/on-tap-trac-nghiem/on-trr-2026/
-- **Môn Photoshop — Ôn Cuối Kỳ 1 (ĐHMT, 132 câu):** https://hoanggas71-pixel.github.io/on-tap-trac-nghiem/photoshop-cuoi-ky/
+- **Môn Photoshop — Ôn Cuối Kỳ 1 (ĐHMT, 227 câu):** https://hoanggas71-pixel.github.io/on-tap-trac-nghiem/photoshop-cuoi-ky/
 - **Tin học 1 — Ôn Cuối Kỳ 1 (Windows & Microsoft Word, 108 câu):** https://hoanggas71-pixel.github.io/on-tap-trac-nghiem/tin-hoc-1/
 - **Pháp luật đại cương — Ôn Cuối Kỳ 1 (K31, 150 câu):** https://hoanggas71-pixel.github.io/on-tap-trac-nghiem/phap-luat-dai-cuong/
 
