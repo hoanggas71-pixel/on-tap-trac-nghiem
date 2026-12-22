@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <title>Ôn Tập Cuối Kỳ 1 — Kho Đề &amp; Phòng Thi Nhóm</title>
-<meta name="description" content="Kho ôn tập trắc nghiệm Cuối Kỳ 1 gồm 4 môn (835 câu) kèm 6 giao diện học tập, tự động lưu bài làm dở và Phòng Thi Nhóm 2–5 người.">
+<meta name="description" content="Kho ôn tập trắc nghiệm Cuối Kỳ 1 gồm 4 môn (835 câu) kèm 12 giao diện & nền động, tự động lưu bài làm dở và Phòng Thi Nhóm 2–5 người.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ôn Tập Cuối Kỳ 1 — Kho Đề &amp; Phòng Thi Nhóm">
 <meta property="og:description" content="4 môn Cuối Kỳ 1 (Toán, Photoshop, Pháp Luật ĐC, Tin Học 1 — 835 câu), tự động lưu bài làm dở &amp; ghép Phòng Thi Nhóm 2–5 người.">
 <meta property="og:image" content="./assets/og-preview.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%231b1f2a'/%3E%3Crect x='2' y='2' width='12' height='12' fill='%232f9e44'/%3E%3Crect x='7' y='4' width='2' height='2' fill='%23fcc419'/%3E%3Crect x='5' y='6' width='6' height='2' fill='%23fcc419'/%3E%3Crect x='7' y='8' width='2' height='2' fill='%23fcc419'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="./assets/pixel-fonts.css">
+<link rel="stylesheet" href="./assets/pixel-fonts.css?v=2">
 <style>
   /* ==================== 1. BASE TOKEN-DRIVEN LAYOUT ==================== */
   :root {
@@ -36,9 +36,17 @@
     --red: #dc2626;
     --amber-kpi: #b45309;
     --banner-bg: linear-gradient(135deg, #312e81 0%, #4f46e5 58%, #0284c7 100%);
-    --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --font-heading: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --hero-bg: linear-gradient(135deg, #ffffff 0%, #f5f7ff 58%, #eef2ff 100%);
+    --font-body: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-heading: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --font-num: inherit;
+  }
+
+  /* Hide boxy pixel icon frames in non-Pixel themes for clean modern look */
+  body:not(.ui-pixel) .px-icon-frame,
+  body:not(.ui-pixel) .trophy-frame,
+  body:not(.ui-pixel) .brand-icon {
+    display: none;
   }
 
   * { box-sizing: border-box; }
@@ -49,6 +57,8 @@
     font-family: var(--font-body);
     background-color: var(--bg);
     background-image: var(--bg-extra);
+    background-attachment: fixed;
+    background-size: cover;
     color: var(--text-main);
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
@@ -131,7 +141,7 @@
 
   /* Airy Showcase Hero */
   .hero-box {
-    background: var(--card-bg);
+    background: var(--hero-bg);
     border: var(--border-w) solid var(--border);
     border-radius: var(--radius-card);
     box-shadow: var(--shadow-card);
@@ -285,6 +295,7 @@
   .kpi-val {
     display: block;
     font-family: var(--font-num);
+    font-variant-numeric: tabular-nums;
     font-size: 18px;
     font-weight: 800;
     line-height: 1.15;
@@ -413,13 +424,6 @@
     gap: 16px;
     overflow: hidden;
     transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-  }
-  .quiz-card::before {
-    content: "";
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 4px;
-    background: var(--card-accent, var(--accent));
   }
   .quiz-card:hover {
     transform: translateY(-3px);
@@ -635,21 +639,22 @@
     font-weight: 600;
   }
 
-  /* ==================== 2. SIX CLEAN THEME DEFINITIONS ==================== */
+  /* ==================== 2. TWELVE COHESIVE THEME DEFINITIONS ==================== */
   /* 1. Studio (Default Light + Dark) */
   body.ui-studio.theme-dark {
     --bg: #0b1120;
-    --bg-extra: radial-gradient(circle at top left, #172038 0%, #0b1120 55%, #090e1a 100%);
-    --nav-bg: rgba(15, 23, 42, 0.86);
-    --card-bg: #151e32;
+    --bg-extra: radial-gradient(circle at top left, #1b2852 0%, #0b1120 55%, #070b14 100%);
+    --nav-bg: rgba(15, 23, 42, 0.84);
+    --card-bg: rgba(21, 30, 50, 0.90);
+    --hero-bg: linear-gradient(135deg, rgba(26, 38, 70, 0.92) 0%, rgba(19, 27, 48, 0.92) 100%);
     --card-surface: #1e293b;
-    --border: #2a3954;
-    --shadow-card: 0 18px 46px rgba(0, 0, 0, 0.45);
+    --border: rgba(99, 102, 241, 0.28);
+    --shadow-card: 0 18px 46px rgba(0, 0, 0, 0.48);
     --text-main: #f1f5f9;
     --text-muted: #94a3b8;
     --accent: #6366f1;
     --accent-hover: #818cf8;
-    --accent-soft: rgba(99, 102, 241, 0.18);
+    --accent-soft: rgba(99, 102, 241, 0.2);
     --accent-text: #c7d2fe;
     --green: #34d399;
     --red: #f87171;
@@ -658,54 +663,71 @@
 
   /* 2. Moonlight (Đêm Trăng — Deep Midnight Study) */
   body.ui-moonlight {
-    --bg: #090e1c;
-    --bg-extra: radial-gradient(circle at top center, #1e2952 0%, #0d1326 55%, #070b17 100%);
-    --nav-bg: rgba(13, 19, 38, 0.88);
-    --card-bg: #151e38;
-    --card-surface: #1d2849;
-    --border: #334470;
-    --shadow-card: 0 18px 46px rgba(3, 7, 18, 0.58);
-    --text-main: #e6edf7;
-    --text-muted: #9fb0d6;
+    --bg: #040614;
+    --bg-extra: linear-gradient(180deg, #040614 0%, #0c1338 42%, #1d1b54 78%, #2d1e5c 100%);
+    --nav-bg: rgba(10, 14, 40, 0.72);
+    --card-bg: rgba(14, 19, 52, 0.76);
+    --hero-bg: linear-gradient(135deg, rgba(24, 28, 78, 0.82) 0%, rgba(15, 20, 54, 0.76) 100%);
+    --card-surface: rgba(28, 35, 82, 0.82);
+    --border: rgba(196, 207, 255, 0.34);
+    --border-w: 1.5px;
+    --shadow-card: 0 18px 46px rgba(3, 7, 18, 0.58), 0 0 28px rgba(129, 140, 248, 0.14);
+    --shadow-hover: 0 20px 52px rgba(3, 7, 18, 0.68), 0 0 32px rgba(196, 207, 255, 0.26);
+    --text-main: #f3f4ff;
+    --text-muted: #c2c9ee;
     --accent: #6366f1;
     --accent-hover: #818cf8;
-    --accent-soft: rgba(129, 140, 248, 0.18);
-    --accent-text: #c7d2fe;
+    --accent-soft: rgba(196, 207, 255, 0.18);
+    --accent-text: #e0e7ff;
     --green: #34d399;
     --red: #f87171;
-    --amber-kpi: #fbbf24;
-    --banner-bg: linear-gradient(135deg, #1e1b4b 0%, #312e81 60%, #1d4ed8 100%);
+    --amber-kpi: #fde68a;
+    --banner-bg: linear-gradient(135deg, rgba(30, 27, 75, 0.9) 0%, rgba(67, 56, 202, 0.88) 55%, rgba(99, 102, 241, 0.86) 100%);
+    --font-heading: "Lora", Georgia, serif;
+  }
+  body.ui-moonlight .hero-box,
+  body.ui-moonlight .progress-strip,
+  body.ui-moonlight .quiz-card,
+  body.ui-moonlight .room-feature-card,
+  body.ui-moonlight .portal-footer {
+    backdrop-filter: blur(14px) saturate(150%);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
   }
 
   /* 3. Calm (Êm Dịu — Warm Paper Low-Glare) */
   body.ui-calm {
-    --bg: #f5f1e6;
-    --bg-extra: none;
-    --nav-bg: rgba(251, 249, 243, 0.92);
-    --card-bg: #fbf9f3;
-    --card-surface: #f0ebe0;
-    --border: #dcd4c0;
-    --shadow-card: 0 8px 24px rgba(38, 36, 31, 0.06);
-    --shadow-hover: 0 12px 28px rgba(38, 36, 31, 0.11);
-    --text-main: #26241f;
-    --text-muted: #665f52;
+    --bg: #f3ede0;
+    --bg-extra: radial-gradient(circle at top right, #f9f5eb 0%, #f3ede0 58%, #e8dec8 100%);
+    --nav-bg: rgba(251, 248, 240, 0.92);
+    --card-bg: rgba(252, 249, 242, 0.94);
+    --hero-bg: linear-gradient(135deg, #fdfaf3 0%, #f2ece0 100%);
+    --card-surface: #ede5d4;
+    --border: #cfc4ab;
+    --border-w: 1.5px;
+    --shadow-card: 0 10px 26px rgba(52, 42, 26, 0.08);
+    --shadow-hover: 0 14px 32px rgba(45, 106, 79, 0.14);
+    --text-main: #26221b;
+    --text-muted: #615847;
     --accent: #2d6a4f;
     --accent-hover: #1b4332;
-    --accent-soft: #e7efe8;
+    --accent-soft: #dfece3;
     --accent-text: #1b4332;
     --green: #2d6a4f;
     --red: #c92a2a;
     --amber-kpi: #b45309;
-    --banner-bg: linear-gradient(135deg, #1b4332 0%, #2d6a4f 65%, #40916c 100%);
+    --banner-bg: linear-gradient(135deg, #1b4332 0%, #2d6a4f 62%, #40916c 100%);
+    --font-heading: "Lora", Georgia, serif;
   }
   body.ui-calm.theme-dark {
-    --bg: #171b17;
-    --nav-bg: rgba(32, 37, 32, 0.92);
-    --card-bg: #202520;
-    --card-surface: #283028;
-    --border: #3a453a;
+    --bg: #151b15;
+    --bg-extra: radial-gradient(circle at top right, #1f2b21 0%, #151b15 65%, #0e130f 100%);
+    --nav-bg: rgba(26, 33, 27, 0.92);
+    --card-bg: rgba(30, 38, 31, 0.94);
+    --hero-bg: linear-gradient(135deg, rgba(36, 48, 38, 0.95) 0%, rgba(26, 34, 27, 0.95) 100%);
+    --card-surface: #283329;
+    --border: #435444;
     --text-main: #eae6dc;
-    --text-muted: #a6ad9f;
+    --text-muted: #b0b8a8;
     --accent: #40916c;
     --accent-hover: #52b788;
     --accent-soft: #28382c;
@@ -713,100 +735,160 @@
     --amber-kpi: #fbbf24;
   }
 
-  /* 4. Sakura (Anh Đào — Gentle Rose Blossom) */
+  /* 4. Sakura (Mưa Anh Đào — Rich Blossom Glass) */
   body.ui-sakura {
-    --bg: #fff5f8;
-    --bg-extra: radial-gradient(circle at top right, #ffe4ee 0%, #fff5f8 48%, #fdf2f8 100%);
-    --nav-bg: rgba(255, 255, 255, 0.9);
-    --card-bg: #ffffff;
-    --card-surface: #fff1f5;
-    --border: #fbcfe8;
-    --shadow-card: 0 12px 32px rgba(219, 39, 119, 0.08);
-    --shadow-hover: 0 16px 38px rgba(219, 39, 119, 0.14);
-    --text-main: #3b1628;
-    --text-muted: #8a4b69;
+    --bg: #ffe4f0;
+    --bg-extra: linear-gradient(180deg, #ffd4e6 0%, #fff0f6 46%, #ffe3f1 78%, #fecdd3 100%);
+    --nav-bg: rgba(255, 240, 247, 0.72);
+    --card-bg: rgba(255, 248, 251, 0.78);
+    --hero-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.86) 0%, rgba(252, 231, 243, 0.80) 100%);
+    --card-surface: rgba(255, 232, 242, 0.86);
+    --border: rgba(236, 72, 153, 0.34);
+    --border-w: 1.5px;
+    --radius-card: 22px;
+    --shadow-card: 0 12px 34px rgba(219, 39, 119, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    --shadow-hover: 0 18px 42px rgba(219, 39, 119, 0.24);
+    --text-main: #4a1530;
+    --text-muted: #833658;
     --accent: #db2777;
     --accent-hover: #be185d;
-    --accent-soft: #fce7f3;
+    --accent-soft: rgba(244, 114, 182, 0.22);
     --accent-text: #9d174d;
     --green: #059669;
     --red: #e11d48;
     --amber-kpi: #b45309;
-    --banner-bg: linear-gradient(135deg, #9d174d 0%, #db2777 65%, #f43f5e 100%);
+    --banner-bg: linear-gradient(135deg, #9d174d 0%, #db2777 55%, #f472b6 100%);
+    --font-body: "Quicksand", "Be Vietnam Pro", -apple-system, sans-serif;
+    --font-heading: "Quicksand", "Be Vietnam Pro", sans-serif;
+  }
+  body.ui-sakura .hero-box,
+  body.ui-sakura .progress-strip,
+  body.ui-sakura .quiz-card,
+  body.ui-sakura .room-feature-card,
+  body.ui-sakura .portal-footer {
+    backdrop-filter: blur(14px) saturate(165%);
+    -webkit-backdrop-filter: blur(14px) saturate(165%);
   }
   body.ui-sakura.theme-dark {
-    --bg: #1d1019;
-    --bg-extra: radial-gradient(circle at top right, #3a1a2e 0%, #1d1019 60%, #140b12 100%);
-    --nav-bg: rgba(41, 24, 36, 0.9);
-    --card-bg: #291824;
-    --card-surface: #362030;
-    --border: #59334d;
+    --bg: #1c0b17;
+    --bg-extra: linear-gradient(180deg, #1b0a16 0%, #311428 52%, #1d0c18 100%);
+    --nav-bg: rgba(41, 18, 34, 0.78);
+    --card-bg: rgba(42, 20, 36, 0.78);
+    --hero-bg: linear-gradient(135deg, rgba(64, 24, 52, 0.84) 0%, rgba(40, 18, 34, 0.80) 100%);
+    --card-surface: rgba(62, 28, 52, 0.86);
+    --border: rgba(244, 114, 182, 0.36);
     --text-main: #fdf2f8;
-    --text-muted: #dba9c4;
-    --accent: #db2777;
-    --accent-hover: #ec4899;
-    --accent-soft: #4a233d;
+    --text-muted: #f5b8d9;
+    --accent: #ec4899;
+    --accent-hover: #f472b6;
+    --accent-soft: rgba(236, 72, 153, 0.24);
     --accent-text: #fbcfe8;
     --amber-kpi: #fbbf24;
   }
 
-  /* 5. Liquid Glass (Kính Lỏng Frosted Aurora) */
+  /* 5. Liquid Glass (Apple HIG: Vivid Prismatic Refraction + Frosted Glass) */
   body.ui-glass {
-    --bg: #eff6ff;
-    --bg-extra:
-      radial-gradient(circle at 15% 20%, #bfdbfe 0%, transparent 45%),
-      radial-gradient(circle at 85% 15%, #e9d5ff 0%, transparent 45%),
-      radial-gradient(circle at 75% 85%, #a5f3fc 0%, transparent 45%),
-      linear-gradient(135deg, #eff6ff 0%, #f5f3ff 100%);
-    --nav-bg: rgba(255, 255, 255, 0.65);
-    --card-bg: rgba(255, 255, 255, 0.62);
-    --card-surface: rgba(255, 255, 255, 0.54);
-    --border: rgba(255, 255, 255, 0.85);
-    --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 14px 36px rgba(30, 58, 138, 0.12);
-    --shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 18px 42px rgba(30, 58, 138, 0.18);
+    --bg: #93c5fd;
+    --bg-extra: linear-gradient(145deg, #93c5fd 0%, #c4b5fd 38%, #f5d0fe 72%, #bae6fd 100%);
+    --nav-bg: rgba(255, 255, 255, 0.42);
+    --card-bg: rgba(255, 255, 255, 0.68);
+    --hero-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.76) 0%, rgba(238, 242, 255, 0.62) 100%);
+    --card-surface: rgba(255, 255, 255, 0.78);
+    --border: rgba(255, 255, 255, 0.92);
+    --border-w: 1.5px;
+    --radius-card: 24px;
+    --radius-btn: 13px;
+    --shadow-card:
+      inset 0 2px 0 rgba(255, 255, 255, 0.98),
+      inset 0 -1px 0 rgba(15, 23, 42, 0.08),
+      0 14px 36px rgba(30, 58, 138, 0.16);
+    --shadow-hover:
+      inset 0 2px 0 rgba(255, 255, 255, 1),
+      inset 0 -1px 0 rgba(10, 132, 255, 0.22),
+      0 20px 46px rgba(10, 132, 255, 0.24);
     --text-main: #0f172a;
-    --text-muted: #334155;
-    --accent: #2563eb;
-    --accent-hover: #1d4ed8;
-    --accent-soft: rgba(219, 234, 254, 0.85);
-    --accent-text: #1e40af;
-    --banner-bg: linear-gradient(135deg, rgba(37, 99, 235, 0.88), rgba(14, 165, 233, 0.85));
+    --text-muted: #1e293b;
+    --accent: #0066cc;
+    --accent-hover: #0051a8;
+    --accent-soft: rgba(0, 102, 204, 0.15);
+    --accent-text: #004494;
+    --banner-bg: linear-gradient(135deg, rgba(2, 132, 199, 0.88) 0%, rgba(124, 58, 237, 0.86) 55%, rgba(236, 72, 153, 0.82) 100%);
+    --font-body: "Plus Jakarta Sans", "Be Vietnam Pro", -apple-system, sans-serif;
+    --font-heading: "Plus Jakarta Sans", "Be Vietnam Pro", sans-serif;
   }
   body.ui-glass.theme-dark {
-    --bg: #090e1a;
-    --bg-extra:
-      radial-gradient(circle at 15% 20%, #1e3a8a 0%, transparent 48%),
-      radial-gradient(circle at 85% 20%, #4c1d95 0%, transparent 48%),
-      radial-gradient(circle at 75% 85%, #0e7490 0%, transparent 45%),
-      #090e1a;
-    --nav-bg: rgba(15, 23, 42, 0.65);
-    --card-bg: rgba(15, 23, 42, 0.58);
-    --card-surface: rgba(30, 41, 59, 0.6);
-    --border: rgba(148, 163, 184, 0.3);
-    --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 18px 44px rgba(2, 6, 23, 0.55);
+    --bg: #060d1f;
+    --bg-extra: linear-gradient(145deg, #060d1f 0%, #121236 52%, #1b0e2e 100%);
+    --nav-bg: rgba(15, 23, 42, 0.48);
+    --card-bg: rgba(15, 23, 42, 0.68);
+    --hero-bg: linear-gradient(135deg, rgba(30, 41, 59, 0.72) 0%, rgba(15, 23, 42, 0.66) 100%);
+    --card-surface: rgba(30, 41, 59, 0.80);
+    --border: rgba(255, 255, 255, 0.34);
+    --shadow-card:
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.42),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.38),
+      0 18px 44px rgba(0, 0, 0, 0.50);
     --text-main: #f8fafc;
-    --text-muted: #cbd5e1;
-    --accent: #0284c7;
+    --text-muted: #dbeafe;
+    --accent: #0a84ff;
     --accent-hover: #38bdf8;
-    --accent-soft: rgba(56, 189, 248, 0.2);
-    --accent-text: #bae6fd;
+    --accent-soft: rgba(56, 189, 248, 0.22);
+    --accent-text: #93c5fd;
     --amber-kpi: #fbbf24;
+  }
+  body.ui-glass .portal-nav,
+  body.ui-glass .nav-btn,
+  body.ui-glass .filter-chip {
+    backdrop-filter: blur(20px) saturate(210%);
+    -webkit-backdrop-filter: blur(20px) saturate(210%);
+    box-shadow:
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.82),
+      inset 0 -1px 0 rgba(15, 23, 42, 0.12),
+      0 6px 18px rgba(15, 23, 42, 0.12);
   }
   body.ui-glass .hero-box,
   body.ui-glass .progress-strip,
   body.ui-glass .quiz-card,
   body.ui-glass .room-feature-card,
   body.ui-glass .portal-footer {
-    backdrop-filter: blur(18px) saturate(165%);
-    -webkit-backdrop-filter: blur(18px) saturate(165%);
+    backdrop-filter: blur(22px) saturate(210%);
+    -webkit-backdrop-filter: blur(22px) saturate(210%);
+    background-image: radial-gradient(110% 60% at 16% 0%, rgba(255, 255, 255, 0.52), transparent 55%);
+  }
+  body.ui-glass.theme-dark .hero-box,
+  body.ui-glass.theme-dark .progress-strip,
+  body.ui-glass.theme-dark .quiz-card,
+  body.ui-glass.theme-dark .portal-footer {
+    background-image: radial-gradient(110% 60% at 16% 0%, rgba(255, 255, 255, 0.16), transparent 55%);
+  }
+  body.ui-glass .nav-btn,
+  body.ui-glass .filter-chip,
+  body.ui-glass .btn-ghost,
+  body.ui-glass .btn-copy {
+    transition: transform 340ms cubic-bezier(0.34, 1.56, 0.64, 1), background 0.15s ease;
+  }
+  body.ui-glass .nav-btn:hover,
+  body.ui-glass .btn-primary:hover {
+    transform: translateY(-2px) scale(1.02);
+  }
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    body.ui-glass .portal-nav, body.ui-glass .hero-box, body.ui-glass .progress-strip, body.ui-glass .quiz-card, body.ui-glass .portal-footer {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      background: #ffffff !important;
+    }
+    body.ui-glass.theme-dark .portal-nav, body.ui-glass.theme-dark .hero-box, body.ui-glass.theme-dark .progress-strip, body.ui-glass.theme-dark .quiz-card, body.ui-glass.theme-dark .portal-footer {
+      background: #151e32 !important;
+    }
   }
 
-  /* 6. Pixel Quest (16-bit Retro RPG) */
+  /* 6. Pixel Quest (16-bit Retro RPG — Original Warm Gold & Parchment Palette) */
   body.ui-pixel {
     --bg: #ede6d6;
     --bg-extra: radial-gradient(#cfc3aa 1.5px, transparent 1.5px);
     --nav-bg: #fffdf5;
     --card-bg: #fffdf5;
+    --hero-bg: linear-gradient(135deg, #fffdf5 0%, #fff3bf 100%);
     --card-surface: #f4efe1;
     --border: #1b1f2a;
     --border-w: 3px;
@@ -829,12 +911,14 @@
     --font-heading: "Chakra Petch", "Segoe UI", Tahoma, Arial, sans-serif;
     --font-num: "Tiny5", "Cascadia Mono", monospace;
     background-size: 20px 20px;
+    background-attachment: scroll;
   }
   body.ui-pixel.theme-dark {
     --bg: #161925;
     --bg-extra: radial-gradient(#262c42 1.5px, transparent 1.5px);
     --nav-bg: #202536;
     --card-bg: #202536;
+    --hero-bg: linear-gradient(135deg, #242b42 0%, #2f2814 100%);
     --card-surface: #282f44;
     --border: #4a5578;
     --shadow-card: 5px 5px 0 #090b10;
@@ -851,15 +935,307 @@
   }
   body.ui-pixel,
   body.ui-pixel * { border-radius: 0 !important; }
+  body.ui-pixel .portal-title {
+    text-shadow: 3px 3px 0 rgba(252, 196, 25, 0.55);
+  }
+  body.ui-pixel.theme-dark .portal-title {
+    text-shadow: 3px 3px 0 #090b10;
+  }
+  body.ui-pixel .hero-eyebrow {
+    background: #fff3bf;
+    color: #5c3c00;
+    border: 2px solid #1b1f2a;
+    box-shadow: 2px 2px 0 #1b1f2a;
+  }
+  body.ui-pixel.theme-dark .hero-eyebrow {
+    background: #3b2d0b;
+    color: #ffe066;
+    border-color: #fcc419;
+    box-shadow: 2px 2px 0 #090b10;
+  }
+  body.ui-pixel .room-feature-card {
+    background: #1f2438;
+    border: 3px solid #1b1f2a;
+    box-shadow: 6px 6px 0 #1b1f2a, inset 0 4px 0 #fcc419;
+  }
+  body.ui-pixel.theme-dark .room-feature-card {
+    border-color: #fcc419;
+    box-shadow: 6px 6px 0 #090b10;
+  }
+  body.ui-pixel .room-feature-pill {
+    background: rgba(252, 196, 25, 0.16);
+    color: #fcc419;
+    border: 1.5px solid #fcc419;
+  }
+  body.ui-pixel .trophy-frame {
+    background: #2b324d;
+    border: 2.5px solid #fcc419;
+  }
+  body.ui-pixel .resume-pill-badge {
+    background: #fcc419;
+    color: #1b1f2a;
+    border: 2px solid #1b1f2a;
+  }
+  body.ui-pixel .nav-btn:hover,
+  body.ui-pixel .btn-ghost:hover,
+  body.ui-pixel .btn-copy:hover,
+  body.ui-pixel .ov-sub-row:hover {
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    border-color: var(--border);
+  }
   body.ui-pixel .xp-fill,
   body.ui-pixel .card-prog-fill {
     background: repeating-linear-gradient(90deg, #2f9e44 0px, #2f9e44 9px, #51cf66 9px, #51cf66 11px);
   }
   body.ui-pixel .quiz-card::before { height: 5px; }
+
+  /* 7. Đại Dương (Ocean Deep — Sunlit Sea Glass) */
+  body.ui-ocean {
+    --bg: #bae6fd;
+    --bg-extra: linear-gradient(180deg, #bae6fd 0%, #7dd3fc 38%, #38bdf8 74%, #0284c7 100%);
+    --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --nav-bg: rgba(224, 242, 254, 0.72);
+    --card-bg: rgba(240, 250, 255, 0.80);
+    --hero-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(224, 242, 254, 0.82) 100%);
+    --card-surface: rgba(224, 242, 254, 0.86);
+    --border: rgba(2, 132, 199, 0.36);
+    --border-w: 1.5px;
+    --text-main: #082f49;
+    --text-muted: #1e4b6e;
+    --accent: #0284c7;
+    --accent-hover: #0369a1;
+    --accent-soft: rgba(14, 165, 233, 0.18);
+    --accent-text: #0369a1;
+    --green: #059669;
+    --red: #dc2626;
+    --amber-kpi: #b45309;
+    --banner-bg: linear-gradient(135deg, #0c4a6e 0%, #0284c7 55%, #06b6d4 100%);
+    --radius-card: 22px;
+    --shadow-card: 0 12px 32px rgba(2, 105, 161, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+    --shadow-hover: 0 18px 42px rgba(2, 105, 161, 0.28);
+  }
+  body.ui-ocean.theme-dark {
+    --bg: #031325;
+    --bg-extra: linear-gradient(180deg, #031325 0%, #062848 52%, #0a3a66 100%);
+    --nav-bg: rgba(5, 26, 48, 0.76);
+    --card-bg: rgba(7, 36, 66, 0.80);
+    --hero-bg: linear-gradient(135deg, rgba(12, 52, 92, 0.86) 0%, rgba(7, 34, 62, 0.80) 100%);
+    --card-surface: rgba(12, 48, 86, 0.88);
+    --border: rgba(56, 189, 248, 0.38);
+    --text-main: #e0f2fe;
+    --text-muted: #93c5fd;
+    --accent: #0ea5e9;
+    --accent-hover: #38bdf8;
+    --accent-soft: rgba(14, 165, 233, 0.24);
+    --accent-text: #7dd3fc;
+    --amber-kpi: #fde68a;
+  }
+
+  /* 8. Rừng Đom Đóm (Enchanted Pine Forest) */
+  body.ui-forest {
+    --bg: #d1fae5;
+    --bg-extra: linear-gradient(180deg, #d1fae5 0%, #a7f3d0 48%, #ecfdf5 100%);
+    --font-body: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-heading: 'Lora', Georgia, serif;
+    --nav-bg: rgba(236, 253, 245, 0.76);
+    --card-bg: rgba(244, 254, 248, 0.82);
+    --hero-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(220, 252, 231, 0.82) 100%);
+    --card-surface: rgba(220, 252, 231, 0.86);
+    --border: rgba(22, 163, 74, 0.34);
+    --border-w: 1.5px;
+    --text-main: #0c2e1c;
+    --text-muted: #2d5e43;
+    --accent: #15803d;
+    --accent-hover: #166534;
+    --accent-soft: rgba(22, 163, 74, 0.16);
+    --accent-text: #166534;
+    --green: #15803d;
+    --red: #dc2626;
+    --amber-kpi: #b45309;
+    --banner-bg: linear-gradient(135deg, #064e3b 0%, #15803d 58%, #65a30d 100%);
+    --radius-card: 20px;
+    --shadow-card: 0 10px 28px rgba(21, 128, 61, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.82);
+    --shadow-hover: 0 18px 38px rgba(21, 128, 61, 0.24);
+  }
+  body.ui-forest.theme-dark {
+    --bg: #04140d;
+    --bg-extra: linear-gradient(180deg, #04140d 0%, #07271a 52%, #0d3b27 100%);
+    --nav-bg: rgba(7, 29, 19, 0.78);
+    --card-bg: rgba(10, 38, 25, 0.78);
+    --hero-bg: linear-gradient(135deg, rgba(16, 56, 36, 0.84) 0%, rgba(10, 36, 24, 0.80) 100%);
+    --card-surface: rgba(16, 54, 36, 0.88);
+    --border: rgba(74, 222, 128, 0.38);
+    --text-main: #ecfdf5;
+    --text-muted: #86efac;
+    --accent: #16a34a;
+    --accent-hover: #22c55e;
+    --accent-soft: rgba(74, 222, 128, 0.20);
+    --accent-text: #a7f3d0;
+    --amber-kpi: #fde047;
+  }
+
+  /* 9. Hoàng Hôn (Golden Hour Sunset) */
+  body.ui-sunset {
+    --bg: #fed7aa;
+    --bg-extra: linear-gradient(180deg, #e9d5ff 0%, #f9a8d4 34%, #fdba74 72%, #fef08a 100%);
+    --font-body: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-heading: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+    --nav-bg: rgba(255, 244, 236, 0.74);
+    --card-bg: rgba(255, 249, 244, 0.80);
+    --hero-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 237, 213, 0.80) 100%);
+    --card-surface: rgba(255, 237, 213, 0.88);
+    --border: rgba(234, 88, 12, 0.34);
+    --border-w: 1.5px;
+    --text-main: #431407;
+    --text-muted: #7c2d12;
+    --accent: #ea580c;
+    --accent-hover: #c2410c;
+    --accent-soft: rgba(251, 146, 60, 0.22);
+    --accent-text: #9a3412;
+    --green: #059669;
+    --red: #dc2626;
+    --amber-kpi: #b45309;
+    --banner-bg: linear-gradient(135deg, #831843 0%, #ea580c 55%, #f59e0b 100%);
+    --radius-card: 24px;
+    --shadow-card: 0 12px 32px rgba(194, 65, 12, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.86);
+    --shadow-hover: 0 18px 42px rgba(194, 65, 12, 0.26);
+  }
+  body.ui-sunset.theme-dark {
+    --bg: #1a0729;
+    --bg-extra: linear-gradient(180deg, #1a0729 0%, #4c1438 48%, #8a243d 80%, #c2410c 100%);
+    --nav-bg: rgba(38, 14, 30, 0.78);
+    --card-bg: rgba(46, 18, 34, 0.78);
+    --hero-bg: linear-gradient(135deg, rgba(72, 24, 48, 0.84) 0%, rgba(44, 18, 34, 0.80) 100%);
+    --card-surface: rgba(68, 28, 46, 0.88);
+    --border: rgba(251, 146, 60, 0.42);
+    --text-main: #fff1f2;
+    --text-muted: #fdba74;
+    --accent: #f97316;
+    --accent-hover: #fb923c;
+    --accent-soft: rgba(249, 115, 22, 0.26);
+    --accent-text: #fed7aa;
+    --amber-kpi: #fde047;
+  }
+
+  /* 10. Cực Quang (Arctic Aurora) */
+  body.ui-aurora {
+    --bg: #020817;
+    --bg-extra: linear-gradient(180deg, #020817 0%, #051d2e 45%, #093042 78%, #0d2240 100%);
+    --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --nav-bg: rgba(6, 22, 38, 0.74);
+    --card-bg: rgba(8, 28, 48, 0.76);
+    --hero-bg: linear-gradient(135deg, rgba(12, 42, 66, 0.82) 0%, rgba(8, 26, 46, 0.76) 100%);
+    --card-surface: rgba(14, 44, 72, 0.86);
+    --border: rgba(45, 212, 191, 0.40);
+    --border-w: 1.5px;
+    --text-main: #ecfeff;
+    --text-muted: #99f6e4;
+    --accent: #0d9488;
+    --accent-hover: #14b8a6;
+    --accent-soft: rgba(45, 212, 191, 0.20);
+    --accent-text: #5eead4;
+    --green: #34d399;
+    --red: #fb7185;
+    --amber-kpi: #fde68a;
+    --banner-bg: linear-gradient(135deg, #064e3b 0%, #0d9488 50%, #4f46e5 100%);
+    --radius-card: 22px;
+    --shadow-card: 0 14px 36px rgba(2, 10, 26, 0.54), 0 0 24px rgba(45, 212, 191, 0.14);
+    --shadow-hover: 0 18px 44px rgba(20, 184, 166, 0.28);
+  }
+
+  /* 11. Đêm Mưa Lofi (Cozy Rain) */
+  body.ui-rain {
+    --bg: #090d1a;
+    --bg-extra: linear-gradient(180deg, #090d1a 0%, #141d33 52%, #1e2942 100%);
+    --font-body: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-heading: 'Lora', Georgia, serif;
+    --nav-bg: rgba(14, 20, 36, 0.78);
+    --card-bg: rgba(19, 26, 46, 0.78);
+    --hero-bg: linear-gradient(135deg, rgba(28, 36, 62, 0.84) 0%, rgba(18, 24, 44, 0.80) 100%);
+    --card-surface: rgba(30, 40, 68, 0.88);
+    --border: rgba(251, 191, 36, 0.34);
+    --border-w: 1.5px;
+    --text-main: #f8fafc;
+    --text-muted: #cbd5e1;
+    --accent: #d97706;
+    --accent-hover: #f59e0b;
+    --accent-soft: rgba(245, 158, 11, 0.20);
+    --accent-text: #fcd34d;
+    --green: #34d399;
+    --red: #fb7185;
+    --amber-kpi: #fde047;
+    --banner-bg: linear-gradient(135deg, #1e293b 0%, #92400e 55%, #d97706 100%);
+    --radius-card: 20px;
+    --shadow-card: 0 14px 34px rgba(4, 8, 20, 0.56), 0 0 20px rgba(251, 191, 36, 0.08);
+    --shadow-hover: 0 18px 42px rgba(245, 158, 11, 0.22);
+  }
+
+  /* 12. Cyberpunk (Neon Horizon) */
+  body.ui-cyber {
+    --bg: #060212;
+    --bg-extra: linear-gradient(180deg, #060212 0%, #14062e 55%, #2a0a4a 100%);
+    --font-body: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-heading: 'Chakra Petch', 'Be Vietnam Pro', sans-serif;
+    --nav-bg: rgba(12, 6, 32, 0.78);
+    --card-bg: rgba(16, 10, 42, 0.76);
+    --hero-bg: linear-gradient(135deg, rgba(24, 14, 62, 0.82) 0%, rgba(18, 10, 44, 0.78) 100%);
+    --card-surface: rgba(28, 18, 66, 0.88);
+    --border: rgba(34, 211, 238, 0.54);
+    --border-w: 1.5px;
+    --text-main: #f0f9ff;
+    --text-muted: #c4b5fd;
+    --accent: #06b6d4;
+    --accent-hover: #22d3ee;
+    --accent-soft: rgba(34, 211, 238, 0.20);
+    --accent-text: #22d3ee;
+    --green: #34d399;
+    --red: #fb7185;
+    --amber-kpi: #f0abfc;
+    --banner-bg: linear-gradient(135deg, #0e7490 0%, #7c3aed 55%, #db2777 100%);
+    --radius-card: 16px;
+    --shadow-card: 0 0 24px rgba(34, 211, 238, 0.18), 0 0 10px rgba(232, 121, 249, 0.14), 0 10px 28px rgba(0, 0, 0, 0.55);
+    --shadow-hover: 0 0 32px rgba(232, 121, 249, 0.34), 0 0 14px rgba(34, 211, 238, 0.30), 0 14px 36px rgba(0, 0, 0, 0.65);
+  }
+  body.ui-ocean .hero-box,
+  body.ui-ocean .progress-strip,
+  body.ui-ocean .quiz-card,
+  body.ui-ocean .room-feature-card,
+  body.ui-ocean .portal-footer,
+  body.ui-forest .hero-box,
+  body.ui-forest .progress-strip,
+  body.ui-forest .quiz-card,
+  body.ui-forest .room-feature-card,
+  body.ui-forest .portal-footer,
+  body.ui-sunset .hero-box,
+  body.ui-sunset .progress-strip,
+  body.ui-sunset .quiz-card,
+  body.ui-sunset .room-feature-card,
+  body.ui-sunset .portal-footer,
+  body.ui-aurora .hero-box,
+  body.ui-aurora .progress-strip,
+  body.ui-aurora .quiz-card,
+  body.ui-aurora .room-feature-card,
+  body.ui-aurora .portal-footer,
+  body.ui-rain .hero-box,
+  body.ui-rain .progress-strip,
+  body.ui-rain .quiz-card,
+  body.ui-rain .room-feature-card,
+  body.ui-rain .portal-footer,
+  body.ui-cyber .hero-box,
+  body.ui-cyber .progress-strip,
+  body.ui-cyber .quiz-card,
+  body.ui-cyber .room-feature-card,
+  body.ui-cyber .portal-footer {
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+  }
 </style>
 </head>
 <body>
-<script>try{if(localStorage.getItem("ontap_portal_theme_v1")==="dark")document.body.classList.add("theme-dark");var _rawUs=localStorage.getItem("ontap_ui_style_v1");var _us=["studio","moonlight","calm","sakura","glass","pixel"].includes(_rawUs)?_rawUs:"studio";document.body.classList.add("ui-"+_us);}catch(_){document.body.classList.add("ui-studio");}</script>
+<script>try{if(localStorage.getItem("ontap_portal_theme_v1")==="dark")document.body.classList.add("theme-dark");var _rawUs=localStorage.getItem("ontap_ui_style_v1");var _us=["studio","moonlight","calm","sakura","glass","ocean","forest","sunset","aurora","rain","cyber","pixel"].includes(_rawUs)?_rawUs:"studio";document.body.classList.add("ui-"+_us);}catch(_){document.body.classList.add("ui-studio");}</script>
 
 <nav class="portal-nav">
   <div class="portal-nav-inner">
@@ -892,7 +1268,7 @@
       <div class="hero-eyebrow">🎯 Cuối Kỳ 1 • 4 Môn Học • 835 Câu Chuẩn</div>
       <h1 class="portal-title">Kho Ôn Tập Trắc Nghiệm Cuối Kỳ 1</h1>
       <p class="portal-subtitle">
-        Tự học kèm lưu bài làm dở tự động, 6 giao diện tùy biến theo mắt đọc và Phòng Thi Nhóm 2–5 người dùng chung đề xáo trộn.
+        Tự học kèm lưu bài làm dở tự động, 12 giao diện & nền động tùy biến theo mắt đọc và Phòng Thi Nhóm 2–5 người dùng chung đề xáo trộn.
       </p>
     </div>
     <div class="hero-cta-row">
@@ -1362,7 +1738,7 @@
       if (data.theme === "dark" || data.theme === "light") {
         localStorage.setItem("ontap_portal_theme_v1", data.theme);
       }
-      if (["studio", "moonlight", "calm", "sakura", "glass", "pixel"].includes(data.uiStyle)) {
+      if (["studio", "moonlight", "calm", "sakura", "glass", "ocean", "forest", "sunset", "aurora", "rain", "cyber", "pixel"].includes(data.uiStyle)) {
         localStorage.setItem("ontap_ui_style_v1", data.uiStyle);
         if (window.ontapUiStyle) window.ontapUiStyle.set(data.uiStyle);
       }
@@ -1399,6 +1775,6 @@
   });
 })();
 </script>
-<script src="./assets/ui-switcher.js"></script>
+<script src="./assets/ui-switcher.js?v=10"></script>
 </body>
 </html>
