@@ -3,20 +3,35 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Tập Bài Tập Ôn Thi Cuối Kỳ 1</title>
+<title>Ôn Tập Cuối Kỳ 1 — Studio Dashboard</title>
 <style>
   :root {
-    --qz-bg: #461a42;
-    --qz-bg-dark: #2c0d29;
-    --qz-accent: #8854c0;
-    --qz-accent-hover: #9b67d4;
-    --qz-accent-shadow: #643699;
+    --bg-canvas: radial-gradient(circle at top left, #eef2ff 0%, #f4f6fb 48%, #f8fafc 100%);
+    --nav-bg: rgba(255, 255, 255, 0.84);
     --card-bg: #ffffff;
-    --card-surface: #f8f7fb;
-    --card-border: #e5e2ee;
-    --text-main: #1f1b2e;
-    --text-muted: #645e78;
-    --green: #16a34a;
+    --card-surface: #f8fafc;
+    --card-border: #e2e8f0;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --accent: #4f46e5;
+    --accent-hover: #4338ca;
+    --accent-shadow: #3730a3;
+    --green: #10b981;
+    --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 14px 36px -10px rgba(15, 23, 42, 0.09);
+  }
+
+  body.theme-dark {
+    --bg-canvas: radial-gradient(circle at top left, #172038 0%, #0b1120 55%, #090e1a 100%);
+    --nav-bg: rgba(15, 23, 42, 0.84);
+    --card-bg: #151e32;
+    --card-surface: #1e293b;
+    --card-border: #2a3954;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --accent: #6366f1;
+    --accent-hover: #818cf8;
+    --accent-shadow: #4338ca;
+    --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.45);
   }
 
   * { box-sizing: border-box; }
@@ -25,307 +40,656 @@
     padding: 0;
     min-height: 100%;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background: radial-gradient(circle at top center, #5d2358 0%, var(--qz-bg) 42%, var(--qz-bg-dark) 100%);
-    color: #ffffff;
+    background: var(--bg-canvas);
+    color: var(--text-main);
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
 
-  .portal-shell {
-    min-height: 100vh;
-    max-width: 1020px;
+  .hidden { display: none !important; }
+
+  /* Sticky Glass Navbar */
+  .studio-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--nav-bg);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--card-border);
+  }
+  .studio-nav-inner {
+    max-width: 1060px;
     margin: 0 auto;
-    padding: 36px 18px 44px;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-main);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .brand-dot {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .nav-pill {
+    text-decoration: none;
+    background: var(--card-surface);
+    border: 1px solid var(--card-border);
+    color: var(--text-main);
+    border-radius: 999px;
+    padding: 7px 13px;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .nav-pill:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .portal-shell {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 26px 18px 52px;
+  }
+
+  /* 2-Column Dashboard Hero */
+  .dash-hero {
+    display: grid;
+    grid-template-columns: 0.95fr 1.3fr;
+    gap: 18px;
+    align-items: stretch;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 860px) {
+    .dash-hero { grid-template-columns: 1fr; }
+  }
+
+  .hero-left {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 22px;
+    padding: 24px 24px;
+    box-shadow: var(--shadow-card);
     display: flex;
     flex-direction: column;
+    justify-content: center;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
     align-items: center;
+    gap: 6px;
+    align-self: flex-start;
+    background: rgba(79, 70, 229, 0.1);
+    color: var(--accent);
+    border: 1px solid rgba(79, 70, 229, 0.22);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 12px;
+  }
+  .portal-title {
+    margin: 0 0 8px;
+    font-size: clamp(24px, 3.6vw, 34px);
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+  }
+  .portal-subtitle {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--text-muted);
   }
 
-  .portal-hero {
+  .overview-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 22px;
+    padding: 22px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .overview-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .overview-label { font-size: 13px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; }
+  .overview-pct { font-size: 30px; font-weight: 900; color: var(--accent); letter-spacing: -0.03em; }
+  .overall-track {
+    width: 100%;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--card-surface);
+    border: 1px solid var(--card-border);
+    overflow: hidden;
+  }
+  .overall-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #4f46e5, #10b981);
+    transition: width 0.25s ease;
+  }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .kpi-box {
+    background: var(--card-surface);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 8px 10px;
     text-align: center;
-    max-width: 760px;
-    margin-bottom: 24px;
+  }
+  .kpi-val { display: block; font-size: 16px; font-weight: 800; }
+  .kpi-cap { font-size: 11px; font-weight: 700; color: var(--text-muted); }
+
+  .ov-sub-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border-top: 1px solid var(--card-border);
+    padding-top: 10px;
+  }
+  .ov-sub-row {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: var(--card-surface);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 8px 11px;
+    transition: border-color 0.14s ease, transform 0.12s ease;
+  }
+  .ov-sub-row:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .ov-sub-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .ov-sub-bar {
+    width: 100%;
+    height: 5px;
+    background: var(--card-bg);
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 5px 0 4px;
+  }
+  .ov-sub-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+  .ov-last-line {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .card-last-run {
+    margin-top: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    background: var(--card-surface);
+    border: 1px solid var(--card-border);
+    border-radius: 9px;
+    padding: 6px 9px;
   }
 
-  .portal-badge {
+  /* Bento Multiplayer Room Banner */
+  .room-feature-card {
+    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 52%, #0f766e 100%);
+    color: #ffffff;
+    border-radius: 22px;
+    padding: 22px 24px;
+    box-shadow: 0 18px 42px -12px rgba(49, 46, 129, 0.45);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .room-feature-info { flex: 1; min-width: 260px; }
+  .room-feature-pill {
     display: inline-flex;
     align-items: center;
     gap: 6px;
     background: rgba(255, 255, 255, 0.14);
     border: 1px solid rgba(255, 255, 255, 0.24);
-    padding: 6px 14px;
+    color: #a7f3d0;
     border-radius: 999px;
-    font-size: 12.5px;
-    font-weight: 700;
-    color: #f3e8ff;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+  .room-feature-title { margin: 0 0 6px; font-size: 21px; font-weight: 800; }
+  .room-feature-desc { margin: 0; font-size: 14px; line-height: 1.5; color: #e0e7ff; }
+  .room-feature-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    min-width: 260px;
+  }
+  .btn-room-primary {
+    flex: 1;
+    min-width: 140px;
+    text-align: center;
+    text-decoration: none;
+    background: #ffffff;
+    color: #1e1b4b;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 14.5px;
+    font-weight: 800;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  }
+  .btn-room-primary:hover { background: #eef2ff; }
+  .btn-room-secondary {
+    flex: 1;
+    min-width: 140px;
+    text-align: center;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 14.5px;
+    font-weight: 800;
+  }
+  .btn-room-secondary:hover { background: rgba(255, 255, 255, 0.24); }
+
+  .sec-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
     margin-bottom: 14px;
   }
+  .sec-title { margin: 0; font-size: 18px; font-weight: 800; }
+  .sec-note { font-size: 13px; font-weight: 600; color: var(--text-muted); }
 
-  .portal-title {
-    margin: 0;
-    font-size: clamp(24px, 4.4vw, 38px);
-    font-weight: 800;
-    line-height: 1.22;
-    letter-spacing: 0.4px;
-    text-transform: uppercase;
-    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
-  }
-
-  .portal-subtitle {
-    margin: 10px 0 0;
-    font-size: clamp(14.5px, 2vw, 17px);
-    line-height: 1.5;
-    color: #e9d5ff;
-  }
-
-  .portal-section {
-    width: 100%;
-    margin-top: 8px;
-  }
-
+  /* 2x2 Bento Subject Grid */
   .cards-grid {
-    width: 100%;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
   }
   @media (max-width: 760px) {
-    .cards-grid { grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; }
+    .cards-grid { grid-template-columns: 1fr; }
   }
 
   .quiz-card {
     background: var(--card-bg);
     color: var(--text-main);
-    border-radius: 18px;
-    padding: 22px 20px 20px;
+    border-radius: 20px;
+    padding: 22px;
     border: 1px solid var(--card-border);
-    box-shadow: 0 18px 46px rgba(15, 4, 20, 0.36);
+    box-shadow: var(--shadow-card);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 16px;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .quiz-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
   }
 
-  .card-top-meta {
+  .card-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 10px;
-    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
   }
-
-  .subject-pill {
+  .subject-icon-wrap {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    background: rgba(124, 58, 237, 0.16);
-    color: #5b21b6;
-    border: 1px solid rgba(124, 58, 237, 0.25);
-    padding: 4px 10px;
-    border-radius: 999px;
-    font-size: 12px;
+    gap: 10px;
+  }
+  .subject-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
     font-weight: 800;
   }
+  .ic-math { background: rgba(79, 70, 229, 0.12); color: #4f46e5; }
+  .ic-ps { background: rgba(236, 72, 153, 0.12); color: #db2777; }
+  .ic-law { background: rgba(14, 165, 233, 0.12); color: #0284c7; }
+  .ic-it { background: rgba(16, 185, 129, 0.12); color: #059669; }
 
+  .subject-tag {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
   .count-pill {
     background: var(--card-surface);
     border: 1px solid var(--card-border);
     color: var(--text-muted);
-    padding: 4px 10px;
+    padding: 5px 10px;
     border-radius: 999px;
     font-size: 12px;
     font-weight: 700;
   }
 
   .card-title {
-    margin: 0 0 8px;
-    font-size: 20px;
+    margin: 0 0 6px;
+    font-size: 19px;
     font-weight: 800;
     line-height: 1.3;
-    color: var(--text-main);
   }
-
   .card-desc {
-    margin: 0 0 12px;
-    font-size: 14px;
+    margin: 0 0 14px;
+    font-size: 13.5px;
     line-height: 1.5;
     color: var(--text-muted);
   }
 
-  .progress-chip {
-    display: inline-flex;
+  .card-prog-row {
+    display: flex;
     align-items: center;
-    gap: 6px;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
     font-size: 12.5px;
     font-weight: 700;
+  }
+  .resume-pill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11.5px;
+    font-weight: 800;
+    background: rgba(245, 158, 11, 0.15);
+    color: #b45309;
+    border-radius: 999px;
+    padding: 3px 9px;
+  }
+  body.theme-dark .resume-pill-badge { color: #fbbf24; }
+  .card-prog-track {
+    width: 100%;
+    height: 7px;
     background: var(--card-surface);
     border: 1px solid var(--card-border);
-    color: var(--text-main);
-    border-radius: 9px;
-    padding: 6px 10px;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 7px;
+  }
+  .card-prog-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #4f46e5, #10b981);
+    transition: width 0.25s ease;
   }
 
   .card-actions {
     display: flex;
-    flex-direction: column;
     gap: 9px;
+    align-items: center;
   }
-
   .btn-play {
-    display: flex;
+    flex: 1;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    width: 100%;
+    gap: 6px;
     text-decoration: none;
-    background: var(--qz-accent);
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
     color: #ffffff;
-    border: none;
     border-radius: 12px;
-    padding: 13px 16px;
-    font-size: 15px;
+    padding: 12px 14px;
+    font-size: 14px;
     font-weight: 800;
-    font-family: inherit;
-    letter-spacing: 0.4px;
-    cursor: pointer;
-    box-shadow: 0 4px 0 var(--qz-accent-shadow);
-    transition: transform 0.12s ease, background 0.15s ease;
+    box-shadow: 0 3px 0 #3730a3;
+    transition: transform 0.12s ease;
   }
-  .btn-play:hover {
-    background: var(--qz-accent-hover);
-    transform: translateY(-1px);
-  }
-  .btn-play:active {
-    transform: translateY(2px);
-  }
-
+  .btn-play:hover { transform: translateY(-1px); }
   .btn-copy {
-    width: 100%;
     background: var(--card-surface);
     color: var(--text-main);
     border: 1px solid var(--card-border);
-    border-radius: 10px;
-    padding: 10px 14px;
-    font-size: 13.5px;
+    border-radius: 12px;
+    padding: 12px 13px;
+    font-size: 13px;
     font-weight: 700;
     font-family: inherit;
     cursor: pointer;
-    transition: border-color 0.15s ease, color 0.15s ease;
+    white-space: nowrap;
   }
-  .btn-copy:hover {
-    border-color: var(--qz-accent);
-    color: var(--qz-accent);
-  }
-  .btn-copy.copied {
-    color: var(--green);
-    border-color: #86efac;
-    background: #ecfdf3;
-  }
+  .btn-copy:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-copy.copied { color: var(--green); border-color: var(--green); }
 
   .portal-footer {
     margin-top: 28px;
     text-align: center;
-    max-width: 720px;
     font-size: 13px;
     line-height: 1.55;
-    color: rgba(255, 255, 255, 0.8);
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: var(--text-muted);
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
     border-radius: 14px;
     padding: 14px 18px;
-    backdrop-filter: blur(8px);
   }
 </style>
 </head>
 <body>
-<main class="portal-shell">
-  <header class="portal-hero">
-    <div class="portal-badge">🎯 Ôn Thi Cuối Kỳ 1 • 4 Môn • 835 Câu Hỏi • Làm Bài Trực Tiếp</div>
-    <h1 class="portal-title">Tập Bài Tập Ôn Thi Cuối Kỳ 1</h1>
-    <p class="portal-subtitle">
-      Chọn môn học bên dưới để chọn từng phần bài cần ôn, làm trắc nghiệm trực tiếp, xem lời giải chi tiết hoặc ôn thẻ ghi nhớ 3D.
-    </p>
-  </header>
+<nav class="studio-nav">
+  <div class="studio-nav-inner">
+    <a class="brand-mark" href="./">
+      <span class="brand-dot">🎓</span>
+      <span>Ôn Thi Cuối Kỳ 1</span>
+    </a>
+    <div class="nav-actions">
+      <a class="nav-pill" href="#subjects">📚 4 Môn Tự Học</a>
+      <a class="nav-pill" href="./phong-thi/">🏆 Phòng Thi Nhóm</a>
+      <button id="btn-portal-theme" class="nav-pill" type="button">🌙 Giao diện tối</button>
+    </div>
+  </div>
+</nav>
 
-  <section class="portal-section">
+<main class="portal-shell">
+  <section class="dash-hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">✨ HỌC KỲ 1 • 835 CÂU HỎI CHUẨN ĐỀ</div>
+      <h1 class="portal-title">Tập Bài Tập Ôn Thi Cuối Kỳ 1</h1>
+      <p class="portal-subtitle">
+        Giao diện học tập gọn nhẹ, tự động lưu tiến độ làm dở khi lỡ thoát trang, kèm chế độ ghép phòng thi chung đề tối đa 5 người.
+      </p>
+    </div>
+
+    <div class="overview-card">
+      <div>
+        <div class="overview-head">
+          <span class="overview-label">Tiến độ toàn kỳ</span>
+          <span id="overall-pct" class="overview-pct">0%</span>
+        </div>
+        <div class="overall-track" style="margin-top:8px;"><div id="overall-fill" class="overall-fill"></div></div>
+        <div id="overall-text" style="margin-top:8px; font-size:13px; font-weight:700; color:var(--text-muted);">Đã thuộc 0/835 câu (0%)</div>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi-box"><span id="kpi-mastered" class="kpi-val" style="color:var(--green)">0</span><span class="kpi-cap">Đã thuộc</span></div>
+        <div class="kpi-box"><span id="kpi-mistakes" class="kpi-val" style="color:#ef4444">0</span><span class="kpi-cap">Cần ôn</span></div>
+        <div class="kpi-box"><span id="kpi-drafts" class="kpi-val" style="color:#f59e0b">0</span><span class="kpi-cap">Đang làm dở</span></div>
+      </div>
+      <div id="overview-subjects" class="ov-sub-list"></div>
+    </div>
+  </section>
+
+  <!-- Dedicated Multiplayer Quiz Room Section -->
+  <section class="room-feature-card">
+    <div class="room-feature-info">
+      <div class="room-feature-pill">● PHÒNG THI NHÓM • TỐI ĐA 5 NGƯỜI</div>
+      <h2 class="room-feature-title">Ghép Thi Chung Đề Theo Mã Phòng</h2>
+      <p class="room-feature-desc">
+        Tạo phòng bằng mã 6 ký tự, chọn môn &amp; phần thi — tất cả cùng làm 1 đề trộn giống hệt nhau và xem thanh tiến độ đúng/sai trực tiếp (phóng to/thu nhỏ tùy ý).
+      </p>
+    </div>
+    <div class="room-feature-actions">
+      <a class="btn-room-primary" href="./phong-thi/?tab=create">🏠 Tạo phòng thi</a>
+      <a class="btn-room-secondary" href="./phong-thi/?tab=join">🔑 Nhập mã vào phòng</a>
+    </div>
+  </section>
+
+  <section id="subjects">
+    <div class="sec-header">
+      <h2 class="sec-title">📚 Danh sách 4 môn Cuối Kỳ 1</h2>
+      <span class="sec-note">Nhấn vào từng môn để chọn phần bài muốn học</span>
+    </div>
+
     <div class="cards-grid">
       <article class="quiz-card">
         <div>
-          <div class="card-top-meta">
-            <span class="subject-pill">🎯 CUỐI KỲ 1 • Toán</span>
+          <div class="card-head">
+            <div class="subject-icon-wrap">
+              <span class="subject-icon ic-math">📐</span>
+              <span class="subject-tag">CUỐI KỲ 1 • TOÁN</span>
+            </div>
             <span class="count-pill">350 câu hỏi</span>
           </div>
-          <h2 class="card-title">Môn Toán — Ôn Cuối Kỳ 1 (On-TRR-2026)</h2>
+          <h3 class="card-title">Môn Toán — Ôn Cuối Kỳ 1 (On-TRR-2026)</h3>
           <p class="card-desc">
-            Gộp trọn 3 bài (chọn học từng bài hoặc từng mục nhỏ): Bài 1 Toán Rời Rạc (100) • Bài 2 Đồ Thị (100) • Bài 3 Đại Số (50) – Giải Tích (50) – XSTK (50).
+            Gộp trọn 3 bài: Bài 1 Toán Rời Rạc (100) • Bài 2 Đồ Thị (100) • Bài 3 Đại Số (50) – Giải Tích (50) – XSTK (50).
           </p>
-          <div class="progress-chip" data-store="on_trr_2026_3bai_qz_progress_v1" data-total="350">✅ Đã thuộc: 0/350</div>
+          <div class="card-prog-row">
+            <span class="progress-chip" data-store="on_trr_2026_3bai_qz_progress_v1" data-total="350">✅ Đã thuộc: 0/350</span>
+            <span class="resume-pill-badge hidden" data-resume-store="on_trr_2026_3bai_qz_progress_v1">📌 Đang làm dở</span>
+          </div>
+          <div class="card-prog-track"><div class="card-prog-fill" data-fill-store="on_trr_2026_3bai_qz_progress_v1" data-total="350"></div></div>
+          <div class="card-last-run" data-lastrun-store="on_trr_2026_3bai_qz_progress_v1">Lần cuối: Chưa bắt đầu làm bài</div>
         </div>
         <div class="card-actions">
-          <a class="btn-play" href="./on-trr-2026/">▶ VÀO CHỌN BÀI &amp; LÀM NGAY</a>
-          <button class="btn-copy" type="button" data-path="./on-trr-2026/">📋 Sao chép link môn này</button>
+          <a class="btn-play" href="./on-trr-2026/">▶ Vào chọn bài</a>
+          <button class="btn-copy" type="button" data-path="./on-trr-2026/">📋 Link</button>
         </div>
       </article>
 
       <article class="quiz-card">
         <div>
-          <div class="card-top-meta">
-            <span class="subject-pill">🎯 CUỐI KỲ 1 • Photoshop</span>
+          <div class="card-head">
+            <div class="subject-icon-wrap">
+              <span class="subject-icon ic-ps">🎨</span>
+              <span class="subject-tag">CUỐI KỲ 1 • PHOTOSHOP</span>
+            </div>
             <span class="count-pill">227 câu hỏi</span>
           </div>
-          <h2 class="card-title">Môn Photoshop — Ôn Cuối Kỳ 1 (ĐHMT)</h2>
+          <h3 class="card-title">Môn Photoshop — Ôn Cuối Kỳ 1 (ĐHMT)</h3>
           <p class="card-desc">
-            Trọn bộ 227 câu ON TAP DHMT (chọn học theo Nhóm A – B – C) kèm 3 ảnh gốc &amp; 56 hình minh họa giao diện – hiệu ứng Photoshop CS.
+            Trọn bộ 227 câu ON TAP DHMT (Nhóm A – B – C) kèm 3 ảnh gốc &amp; 56 sơ đồ giao diện – hiệu ứng Photoshop CS.
           </p>
-          <div class="progress-chip" data-store="photoshop_cuoi_ky_1_qz_progress_v1" data-total="227">✅ Đã thuộc: 0/227</div>
+          <div class="card-prog-row">
+            <span class="progress-chip" data-store="photoshop_cuoi_ky_1_qz_progress_v1" data-total="227">✅ Đã thuộc: 0/227</span>
+            <span class="resume-pill-badge hidden" data-resume-store="photoshop_cuoi_ky_1_qz_progress_v1">📌 Đang làm dở</span>
+          </div>
+          <div class="card-prog-track"><div class="card-prog-fill" data-fill-store="photoshop_cuoi_ky_1_qz_progress_v1" data-total="227"></div></div>
+          <div class="card-last-run" data-lastrun-store="photoshop_cuoi_ky_1_qz_progress_v1">Lần cuối: Chưa bắt đầu làm bài</div>
         </div>
         <div class="card-actions">
-          <a class="btn-play" href="./photoshop-cuoi-ky/">▶ VÀO CHỌN PHẦN &amp; LÀM NGAY</a>
-          <button class="btn-copy" type="button" data-path="./photoshop-cuoi-ky/">📋 Sao chép link môn này</button>
+          <a class="btn-play" href="./photoshop-cuoi-ky/">▶ Vào chọn phần</a>
+          <button class="btn-copy" type="button" data-path="./photoshop-cuoi-ky/">📋 Link</button>
         </div>
       </article>
 
       <article class="quiz-card">
         <div>
-          <div class="card-top-meta">
-            <span class="subject-pill">🎯 CUỐI KỲ 1 • Pháp luật</span>
+          <div class="card-head">
+            <div class="subject-icon-wrap">
+              <span class="subject-icon ic-law">⚖️</span>
+              <span class="subject-tag">CUỐI KỲ 1 • PHÁP LUẬT</span>
+            </div>
             <span class="count-pill">150 câu hỏi</span>
           </div>
-          <h2 class="card-title">Pháp Luật Đại Cương — Ôn Cuối Kỳ 1 (K31)</h2>
+          <h3 class="card-title">Pháp Luật Đại Cương — Ôn Cuối Kỳ 1 (K31)</h3>
           <p class="card-desc">
-            5 phần trọng tâm (chọn học từng phần): Lý luận Nhà nước, Pháp luật, Các ngành luật cơ bản, Phòng chống tham nhũng &amp; Quyền con người.
+            5 phần trọng tâm: Lý luận Nhà nước, Pháp luật, Các ngành luật cơ bản, Phòng chống tham nhũng &amp; Quyền con người.
           </p>
-          <div class="progress-chip" data-store="phap_luat_dai_cuong_k31_qz_progress_v1" data-total="150">✅ Đã thuộc: 0/150</div>
+          <div class="card-prog-row">
+            <span class="progress-chip" data-store="phap_luat_dai_cuong_k31_qz_progress_v1" data-total="150">✅ Đã thuộc: 0/150</span>
+            <span class="resume-pill-badge hidden" data-resume-store="phap_luat_dai_cuong_k31_qz_progress_v1">📌 Đang làm dở</span>
+          </div>
+          <div class="card-prog-track"><div class="card-prog-fill" data-fill-store="phap_luat_dai_cuong_k31_qz_progress_v1" data-total="150"></div></div>
+          <div class="card-last-run" data-lastrun-store="phap_luat_dai_cuong_k31_qz_progress_v1">Lần cuối: Chưa bắt đầu làm bài</div>
         </div>
         <div class="card-actions">
-          <a class="btn-play" href="./phap-luat-dai-cuong/">▶ VÀO CHỌN PHẦN &amp; LÀM NGAY</a>
-          <button class="btn-copy" type="button" data-path="./phap-luat-dai-cuong/">📋 Sao chép link môn này</button>
+          <a class="btn-play" href="./phap-luat-dai-cuong/">▶ Vào chọn phần</a>
+          <button class="btn-copy" type="button" data-path="./phap-luat-dai-cuong/">📋 Link</button>
         </div>
       </article>
 
       <article class="quiz-card">
         <div>
-          <div class="card-top-meta">
-            <span class="subject-pill">🎯 CUỐI KỲ 1 • Tin học 1</span>
+          <div class="card-head">
+            <div class="subject-icon-wrap">
+              <span class="subject-icon ic-it">💻</span>
+              <span class="subject-tag">CUỐI KỲ 1 • TIN HỌC 1</span>
+            </div>
             <span class="count-pill">108 câu hỏi</span>
           </div>
-          <h2 class="card-title">Tin Học 1 — Ôn Cuối Kỳ 1 (Windows &amp; Word)</h2>
+          <h3 class="card-title">Tin Học 1 — Ôn Cuối Kỳ 1 (Windows &amp; Word)</h3>
           <p class="card-desc">
-            108 câu chuẩn đề thi cuối kỳ kèm 15 hình minh họa (chọn học theo 8 chủ đề): Hệ đếm, Phần cứng – Windows, Bảng mã Font &amp; Microsoft Word.
+            108 câu chuẩn đề thi kèm 15 hình minh họa (8 chủ đề): Hệ đếm, Phần cứng – Windows, Bảng mã Font &amp; Microsoft Word.
           </p>
-          <div class="progress-chip" data-store="tin_hoc_1_qz_progress_v1" data-total="108">✅ Đã thuộc: 0/108</div>
+          <div class="card-prog-row">
+            <span class="progress-chip" data-store="tin_hoc_1_qz_progress_v1" data-total="108">✅ Đã thuộc: 0/108</span>
+            <span class="resume-pill-badge hidden" data-resume-store="tin_hoc_1_qz_progress_v1">📌 Đang làm dở</span>
+          </div>
+          <div class="card-prog-track"><div class="card-prog-fill" data-fill-store="tin_hoc_1_qz_progress_v1" data-total="108"></div></div>
+          <div class="card-last-run" data-lastrun-store="tin_hoc_1_qz_progress_v1">Lần cuối: Chưa bắt đầu làm bài</div>
         </div>
         <div class="card-actions">
-          <a class="btn-play" href="./tin-hoc-1/">▶ VÀO CHỌN PHẦN &amp; LÀM NGAY</a>
-          <button class="btn-copy" type="button" data-path="./tin-hoc-1/">📋 Sao chép link môn này</button>
+          <a class="btn-play" href="./tin-hoc-1/">▶ Vào chọn phần</a>
+          <button class="btn-copy" type="button" data-path="./tin-hoc-1/">📋 Link</button>
         </div>
       </article>
     </div>
   </section>
 
   <footer class="portal-footer">
-    💡 Mẹo: Bạn có thể gửi trực tiếp link trang này cho bạn bè chọn môn, hoặc bấm <strong>Sao chép link môn này</strong> để gửi riêng từng bài. Tiến độ từng người được lưu cục bộ ngay trên trình duyệt.
+    💡 Mẹo: Tiến độ tự học được lưu tự động trên trình duyệt — khi lỡ thoát giữa chừng, mở lại môn đó sẽ có thông báo hỏi <strong>Học tiếp tiến độ cũ</strong> hay <strong>Làm mới</strong>.
   </footer>
 </main>
 
@@ -333,19 +697,107 @@
 (function () {
   "use strict";
 
-  document.querySelectorAll(".progress-chip[data-store]").forEach((el) => {
-    const key = el.getAttribute("data-store");
-    const total = el.getAttribute("data-total");
+  const btnTheme = document.getElementById("btn-portal-theme");
+  function applyTheme(dark) {
+    document.body.classList.toggle("theme-dark", !!dark);
+    btnTheme.textContent = dark ? "☀️ Giao diện sáng" : "🌙 Giao diện tối";
+    try { localStorage.setItem("ontap_portal_theme_v1", dark ? "dark" : "light"); } catch (_) {}
+  }
+  applyTheme(localStorage.getItem("ontap_portal_theme_v1") === "dark");
+  btnTheme.addEventListener("click", () => applyTheme(!document.body.classList.contains("theme-dark")));
+
+  function escHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function fmtStamp(ts) {
+    if (!ts) return "";
+    const d = new Date(ts);
+    const hh = String(d.getHours()).padStart(2, "0");
+    const mm = String(d.getMinutes()).padStart(2, "0");
+    const dd = String(d.getDate()).padStart(2, "0");
+    const mo = String(d.getMonth() + 1).padStart(2, "0");
+    return `${hh}:${mm} ${dd}/${mo}`;
+  }
+
+  const SUBJECT_META = [
+    { key: "on_trr_2026_3bai_qz_progress_v1", total: 350, name: "📐 Toán (On-TRR-2026)", href: "./on-trr-2026/", color: "#4f46e5" },
+    { key: "photoshop_cuoi_ky_1_qz_progress_v1", total: 227, name: "🎨 Photoshop (ĐHMT)", href: "./photoshop-cuoi-ky/", color: "#db2777" },
+    { key: "phap_luat_dai_cuong_k31_qz_progress_v1", total: 150, name: "⚖️ Pháp Luật ĐC (K31)", href: "./phap-luat-dai-cuong/", color: "#0284c7" },
+    { key: "tin_hoc_1_qz_progress_v1", total: 108, name: "💻 Tin Học 1", href: "./tin-hoc-1/", color: "#059669" }
+  ];
+
+  let totalMastered = 0;
+  let totalMistakes = 0;
+  let totalDrafts = 0;
+  let totalQuestions = 0;
+  const ovRowsHtml = [];
+
+  SUBJECT_META.forEach((sub) => {
+    totalQuestions += sub.total;
+    let mastered = 0, mistakes = 0, lastRun = null;
     try {
-      const raw = localStorage.getItem(key);
+      const raw = localStorage.getItem(sub.key);
       if (raw) {
         const parsed = JSON.parse(raw);
-        const mastered = parsed && parsed.mastered ? Object.keys(parsed.mastered).length : 0;
-        const mistakes = parsed && parsed.mistakes ? Object.keys(parsed.mistakes).length : 0;
-        el.textContent = `✅ Đã thuộc: ${mastered}/${total} • 🔁 Cần ôn: ${mistakes}`;
+        mastered = parsed && parsed.mastered ? Object.keys(parsed.mastered).length : 0;
+        mistakes = parsed && parsed.mistakes ? Object.keys(parsed.mistakes).length : 0;
+        lastRun = parsed && parsed.lastRun ? parsed.lastRun : null;
       }
     } catch (_) {}
+    totalMastered += mastered;
+    totalMistakes += mistakes;
+
+    let draft = null;
+    try {
+      const activeRaw = localStorage.getItem(sub.key + "_active_session_v1");
+      if (activeRaw) draft = JSON.parse(activeRaw);
+    } catch (_) {}
+
+    let lastLineText = "Chưa bắt đầu làm bài";
+    if (draft && Array.isArray(draft.items) && draft.items.length > 0 && (!lastRun || (draft.savedAt || 0) >= (lastRun.at || 0))) {
+      totalDrafts += 1;
+      let ans = 0;
+      draft.items.forEach((it) => { if (it.sel !== null && it.sel !== undefined) ans += 1; });
+      const curQ = Math.min((draft.index || 0) + 1, draft.items.length);
+      lastLineText = `📌 Đang dở Câu ${curQ}/${draft.items.length} (đã làm ${ans}/${draft.items.length}) • ${fmtStamp(draft.savedAt)}`;
+      const badge = document.querySelector(`[data-resume-store="${sub.key}"]`);
+      if (badge) badge.classList.remove("hidden");
+    } else if (lastRun) {
+      lastLineText = `🏁 Lần cuối: ${lastRun.score}đ (✓ ${lastRun.right} • ✕ ${lastRun.wrong} / ${lastRun.total} câu) • ${fmtStamp(lastRun.at)}`;
+    } else if (mastered > 0 || mistakes > 0) {
+      lastLineText = `📝 Đã ôn: ✓ ${mastered} thuộc • ✕ ${mistakes} cần ôn`;
+    }
+
+    const chip = document.querySelector(`.progress-chip[data-store="${sub.key}"]`);
+    if (chip && (mastered > 0 || mistakes > 0)) {
+      chip.textContent = `✅ Đã thuộc: ${mastered}/${sub.total} • 🔁 Cần ôn: ${mistakes}`;
+    }
+    const pct = sub.total > 0 ? Math.min(100, Math.round((mastered / sub.total) * 100)) : 0;
+    const fill = document.querySelector(`.card-prog-fill[data-fill-store="${sub.key}"]`);
+    if (fill) fill.style.width = `${pct}%`;
+
+    const cardLast = document.querySelector(`[data-lastrun-store="${sub.key}"]`);
+    if (cardLast) cardLast.textContent = lastLineText;
+
+    ovRowsHtml.push(
+      `<a class="ov-sub-row" href="${sub.href}">` +
+      `<div class="ov-sub-top"><span>${escHtml(sub.name)}</span><span>${mastered}/${sub.total} (${pct}%)</span></div>` +
+      `<div class="ov-sub-bar"><div class="ov-sub-fill" style="width:${pct}%; background:${sub.color};"></div></div>` +
+      `<div class="ov-last-line">${escHtml(lastLineText)}</div>` +
+      `</a>`
+    );
   });
+
+  document.getElementById("overview-subjects").innerHTML = ovRowsHtml.join("");
+
+  const overallPct = totalQuestions > 0 ? Math.round((totalMastered / totalQuestions) * 100) : 0;
+  document.getElementById("overall-pct").textContent = `${overallPct}%`;
+  document.getElementById("overall-text").textContent = `Đã thuộc ${totalMastered}/${totalQuestions} câu (${overallPct}%)`;
+  document.getElementById("overall-fill").style.width = `${overallPct}%`;
+  document.getElementById("kpi-mastered").textContent = String(totalMastered);
+  document.getElementById("kpi-mistakes").textContent = String(totalMistakes);
+  document.getElementById("kpi-drafts").textContent = String(totalDrafts);
 
   document.querySelectorAll(".btn-copy").forEach((btn) => {
     const origText = btn.textContent;
@@ -362,7 +814,7 @@
         ta.remove();
       }
       btn.classList.add("copied");
-      btn.textContent = "✓ Đã sao chép link!";
+      btn.textContent = "✓ Đã chép";
       setTimeout(() => {
         btn.classList.remove("copied");
         btn.textContent = origText;

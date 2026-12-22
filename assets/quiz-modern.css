@@ -1,0 +1,245 @@
+/* Unified Modern EdTech Studio Theme ("Crisp Daylight & Deep Slate Night")
+   Overrides both Template A (on-trr-2026, photoshop-cuoi-ky) and Template B (phap-luat-dai-cuong, tin-hoc-1) */
+
+:root {
+  --qz-bg: #f4f6fb;
+  --qz-bg-dark: #eef2ff;
+  --qz-accent: #4f46e5;
+  --qz-accent-hover: #4338ca;
+  --qz-accent-shadow: #3730a3;
+  --qz-gold: #f59e0b;
+  --card-bg: #ffffff;
+  --card-surface: #f8fafc;
+  --card-border: #e2e8f0;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --opt-bg: #ffffff;
+  --opt-border: #e2e8f0;
+  --opt-hover-bg: #eef2ff;
+  --opt-hover-border: #4f46e5;
+  --green: #10b981;
+  --green-soft: #ecfdf5;
+  --green-border: #6ee7b7;
+  --red: #ef4444;
+  --red-soft: #fef2f2;
+  --red-border: #fca5a5;
+  --amber-bg: #fffbeb;
+  --amber-border: #f59e0b;
+  --amber-text: #92400e;
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 14px 36px -10px rgba(15, 23, 42, 0.1);
+  --radius-card: 20px;
+  --radius-opt: 14px;
+}
+
+body.dark-card {
+  --qz-bg: #0b1120;
+  --qz-bg-dark: #090e1a;
+  --qz-accent: #6366f1;
+  --qz-accent-hover: #818cf8;
+  --qz-accent-shadow: #4338ca;
+  --card-bg: #151e32;
+  --card-surface: #1e293b;
+  --card-border: #2a3954;
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --opt-bg: #1e293b;
+  --opt-border: #334155;
+  --opt-hover-bg: #26344f;
+  --opt-hover-border: #818cf8;
+  --green-soft: #064e3b;
+  --green-border: #10b981;
+  --red-soft: #450a0a;
+  --red-border: #ef4444;
+  --amber-bg: #451a03;
+  --amber-border: #f59e0b;
+  --amber-text: #fde68a;
+  --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+html, body {
+  background: radial-gradient(circle at top left, #eef2ff 0%, #f4f6fb 48%, #f8fafc 100%) !important;
+  color: var(--text-main) !important;
+}
+
+body.dark-card {
+  background: radial-gradient(circle at top left, #172038 0%, #0b1120 55%, #090e1a 100%) !important;
+  color: #f1f5f9 !important;
+}
+
+/* Topbar / Hero controls (ensure high contrast in both Light and Dark modes) */
+.icon-btn,
+.ghost-pill,
+.top-pill {
+  background: #ffffff !important;
+  color: #1e293b !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05) !important;
+  font-weight: 700 !important;
+}
+.icon-btn:hover,
+.ghost-pill:hover,
+.top-pill:hover {
+  background: #eef2ff !important;
+  border-color: #6366f1 !important;
+  color: #4338ca !important;
+}
+
+body.dark-card .icon-btn,
+body.dark-card .ghost-pill,
+body.dark-card .top-pill {
+  background: #1e293b !important;
+  color: #f1f5f9 !important;
+  border-color: #334155 !important;
+}
+body.dark-card .icon-btn:hover,
+body.dark-card .ghost-pill:hover,
+body.dark-card .top-pill:hover {
+  background: #26344f !important;
+  border-color: #818cf8 !important;
+  color: #c7d2fe !important;
+}
+
+.cover-badge,
+.hero-badge,
+.pill-badge {
+  background: rgba(79, 70, 229, 0.1) !important;
+  color: #4338ca !important;
+  border: 1px solid rgba(79, 70, 229, 0.25) !important;
+}
+body.dark-card .cover-badge,
+body.dark-card .hero-badge,
+body.dark-card .pill-badge {
+  background: rgba(99, 102, 241, 0.18) !important;
+  color: #c7d2fe !important;
+  border-color: rgba(129, 140, 248, 0.35) !important;
+}
+
+.hero-title,
+.cover-title {
+  color: #0f172a !important;
+  text-shadow: none !important;
+  letter-spacing: -0.02em !important;
+}
+body.dark-card .hero-title,
+body.dark-card .cover-title {
+  color: #f8fafc !important;
+}
+
+.hero-subtitle,
+.cover-subtitle {
+  color: #475569 !important;
+}
+body.dark-card .hero-subtitle,
+body.dark-card .cover-subtitle {
+  color: #94a3b8 !important;
+}
+
+/* Main Cards */
+.card,
+.cover-setup,
+.quiz-card,
+.result-card,
+.fc-face,
+.browse-card {
+  background: var(--card-bg) !important;
+  color: var(--text-main) !important;
+  border: 1px solid var(--card-border) !important;
+  border-radius: var(--radius-card) !important;
+  box-shadow: var(--shadow-card) !important;
+}
+
+/* Quick-Picker Cards */
+.part-card-btn {
+  background: var(--card-surface) !important;
+  border: 1.5px solid var(--card-border) !important;
+  color: var(--text-main) !important;
+  border-radius: 14px !important;
+}
+.part-card-btn:hover {
+  border-color: var(--qz-accent) !important;
+  background: var(--opt-hover-bg) !important;
+}
+.part-card-btn.active {
+  border: 2px solid var(--qz-accent) !important;
+  background: rgba(79, 70, 229, 0.08) !important;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12) !important;
+}
+body.dark-card .part-card-btn.active {
+  background: rgba(99, 102, 241, 0.18) !important;
+}
+
+/* Primary Start Button */
+.btn-start-main {
+  background: linear-gradient(135deg, #4f46e5, #6366f1) !important;
+  box-shadow: 0 4px 0 #3730a3, 0 10px 22px -6px rgba(79, 70, 229, 0.45) !important;
+  border-radius: 14px !important;
+  color: #ffffff !important;
+}
+.btn-start-main:hover {
+  background: linear-gradient(135deg, #4338ca, #4f46e5) !important;
+}
+
+/* Quiz Topbar & Pills */
+.quiz-topbar {
+  background: rgba(255, 255, 255, 0.88) !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 16px !important;
+  padding: 10px 12px !important;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06) !important;
+}
+body.dark-card .quiz-topbar {
+  background: rgba(21, 30, 50, 0.88) !important;
+  border-color: #2a3954 !important;
+}
+
+.timer-pill,
+.streak-pill,
+.tally-pill,
+.q-num-pill,
+.q-topic-pill,
+.stat-chip {
+  background: var(--card-surface) !important;
+  color: var(--text-main) !important;
+  border: 1px solid var(--card-border) !important;
+}
+
+.progress-bar-track,
+.progress-track {
+  background: #e2e8f0 !important;
+}
+body.dark-card .progress-bar-track,
+body.dark-card .progress-track {
+  background: #1e293b !important;
+}
+
+/* Option Rows */
+.option-row {
+  border-radius: var(--radius-opt) !important;
+  border: 1.5px solid var(--opt-border) !important;
+  background: var(--opt-bg) !important;
+  color: var(--text-main) !important;
+}
+.option-row:hover:not(:disabled) {
+  background: var(--opt-hover-bg) !important;
+  border-color: var(--opt-hover-border) !important;
+}
+.option-row.is-correct {
+  background: var(--green-soft) !important;
+  border-color: var(--green) !important;
+}
+.option-row.is-wrong {
+  background: var(--red-soft) !important;
+  border-color: var(--red) !important;
+}
+
+/* Resume Modal & Banner */
+.resume-cover-banner {
+  background: rgba(79, 70, 229, 0.08) !important;
+  border: 1.5px solid var(--qz-accent) !important;
+  border-radius: 14px !important;
+}
+.resume-modal-card {
+  border-radius: 22px !important;
+  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.32) !important;
+}

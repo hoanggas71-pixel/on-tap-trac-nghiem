@@ -230,6 +230,121 @@
     letter-spacing: 0.4px;
   }
 
+
+  .resume-cover-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: rgba(136, 84, 192, 0.12);
+    border: 1.5px solid var(--qz-accent);
+    border-radius: 12px;
+    padding: 11px 13px;
+    margin-bottom: 14px;
+    color: var(--text-main);
+  }
+  .resume-cover-text { font-size: 13px; line-height: 1.45; }
+  .resume-cover-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn-resume-sm {
+    background: var(--qz-accent);
+    color: #ffffff;
+    border: none;
+    border-radius: 9px;
+    padding: 7px 12px;
+    font-size: 12.5px;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .btn-resume-sm.is-clear {
+    background: var(--card-surface);
+    color: var(--text-muted);
+    border: 1px solid var(--card-border);
+  }
+  .resume-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 9990;
+    background: rgba(15, 4, 24, 0.68);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .resume-modal-card {
+    width: 100%;
+    max-width: 440px;
+    background: var(--card-bg);
+    color: var(--text-main);
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    padding: 22px 20px 18px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  }
+  .resume-modal-title {
+    margin: 0 0 8px;
+    font-size: 19px;
+    font-weight: 800;
+  }
+  .resume-modal-desc {
+    margin: 0 0 12px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
+  .resume-stats-box {
+    background: var(--card-surface);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 11px 13px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    margin-bottom: 16px;
+  }
+  .resume-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .btn-resume-primary {
+    width: 100%;
+    background: var(--qz-accent);
+    color: #ffffff;
+    border: none;
+    border-radius: 11px;
+    padding: 12px 14px;
+    font-size: 14.5px;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--qz-accent-shadow);
+  }
+  .btn-resume-secondary {
+    width: 100%;
+    background: var(--card-surface);
+    color: var(--text-main);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .btn-resume-ghost {
+    width: 100%;
+    background: transparent;
+    color: var(--text-muted);
+    border: none;
+    padding: 7px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
   .part-picker-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1028,6 +1143,7 @@
     .browse-item { break-inside: avoid; border-color: #cccccc !important; background: #ffffff !important; }
   }
 </style>
+<link rel="stylesheet" href="../assets/quiz-modern.css">
 </head>
 <body>
 <div class="app-shell">
@@ -1051,7 +1167,8 @@
           <div id="mastery-summary" class="mastery-summary"></div>
         </div>
 
-        <div class="scope-row">
+        <div id="resume-cover-banner" class="resume-cover-banner hidden"></div>
+      <div class="scope-row">
           <label>Chọn nhanh phần bài muốn học</label>
           <div class="part-picker-grid" id="part-picker-grid"></div>
         </div>
@@ -1335,6 +1452,20 @@
   </div>
 </div>
 
+<div id="resume-modal" class="resume-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title">
+  <div class="resume-modal-card">
+    <h3 id="resume-modal-title" class="resume-modal-title">📌 Phát hiện bài học đang làm dở</h3>
+    <p class="resume-modal-desc">Bạn có một tiến độ tự học trước đó chưa hoàn thành. Bạn muốn học tiếp ngay từ chỗ đã dừng hay bắt đầu làm mới?</p>
+    <div id="resume-modal-info" class="resume-stats-box"></div>
+    <div class="resume-actions">
+      <button id="btn-resume-continue" class="btn-resume-primary" type="button">▶ Học tiếp tiến độ trước đó</button>
+      <button id="btn-resume-restart" class="btn-resume-secondary" type="button">🔄 Bắt đầu làm mới (xóa bài dở)</button>
+      <button id="btn-resume-later" class="btn-resume-ghost" type="button">Để sau (giữ ở màn hình chính)</button>
+    </div>
+  </div>
+</div>
+
+
 <script>
 (function () {
   "use strict";
@@ -1344,6 +1475,202 @@
   const QUESTIONS = [{"num": 1, "topic": 0, "question": "Khái niệm dữ liệu là?", "options": ["Dữ liệu là đối tượng mang thông tin.", "Dữ liệu là các tín hiệu vật lý và các số liệu.", "Dữ liệu là các kí hiệu, các hình ảnh.", "Dữ liệu là đối tượng mang thông tin, dữ liệu sau khi được xử lý sẽ cho ta thông tin."], "answer": 3, "figure": null, "explanation": "Dữ liệu là nguyên liệu thô (con số, ký hiệu, hình ảnh...) mang thông tin; chỉ sau khi được xử lý mới trở thành thông tin có ý nghĩa."}, {"num": 2, "topic": 0, "question": "Dữ liệu trong máy tính có thể là?", "options": ["Là các số liệu hoặc tài liệu cho trước chưa được xử lý.", "Là các tín hiệu vật lý như sóng điện từ, ánh sáng, âm thanh.", "Là các hình ảnh.", "Tất cả các đáp án đều đúng."], "answer": 3, "figure": null, "explanation": "Trong máy tính, dữ liệu tồn tại dưới nhiều dạng: số liệu, văn bản thô, hình ảnh và các tín hiệu vật lý (âm thanh, ánh sáng, sóng điện từ)."}, {"num": 3, "topic": 0, "question": "Hãy nêu khái niệm thông tin? Chọn phương án đúng nhất.", "options": ["Thông tin là một khái niệm mô tả những gì đem lại sự hiểu biết cho con người.", "Thông tin là một khái niệm mô tả những gì đem lại sự hiểu biết và nhận thức cho con người. Thông tin có thể được tạo ra, truyền đi, lưu trữ và xử lý.", "Thông tin có thể được tạo ra, truyền đi, lưu trữ và xử lý.", "Thông tin mang những dữ liệu quan trọng mang lại hiểu biết cho con người."], "answer": 1, "figure": null, "explanation": "Khái niệm đầy đủ nhất của thông tin là những gì đem lại sự hiểu biết và nhận thức cho con người, đồng thời có thể tạo ra, truyền đi, lưu trữ và xử lý."}, {"num": 4, "topic": 0, "question": "Trong quy trình xử lý thông tin, bước đầu tiên là bước nào?", "options": ["Vào thông tin.", "Xử lý thông tin.", "Xuất và lưu trữ thông tin.", "Biểu diễn thông tin."], "answer": 0, "figure": null, "explanation": "Quy trình xử lý thông tin gồm 3 bước cơ bản: Bước 1 - Vào thông tin (Input), Bước 2 - Xử lý thông tin (Process), Bước 3 - Xuất và lưu trữ thông tin (Output & Storage)."}, {"num": 5, "topic": 0, "question": "Trong quy trình xử lý thông tin, bước Xử lý thông tin, là bước thứ mấy?", "options": ["Bước 2.", "Bước 1.", "Bước 3.", "Xử lý thông tin không nằm trong quy trình xử lý thông tin."], "answer": 0, "figure": null, "explanation": "Xử lý thông tin là bước thứ 2 nằm giữa bước nhập (Vào) và bước xuất/lưu trữ (Ra)."}, {"num": 6, "topic": 0, "question": "Hệ nhị phân chỉ sử dụng những chữ số nào để biểu diễn dữ liệu?", "options": ["0, 1, 2, …, 9", "0, 1, 2, …, 7", "0, 1, 2, …, 9, A, B, C, D, E, F", "0, 1"], "answer": 3, "figure": null, "explanation": "Hệ nhị phân (cơ số 2) chỉ dùng 2 chữ số là 0 và 1 để biểu diễn mọi dữ liệu trong máy tính."}, {"num": 7, "topic": 0, "question": "Hãy cho biết hệ nào chỉ sử dụng số 0 và 1 để biểu diễn dữ liệu?", "options": ["Hệ bát phân (Oct).", "Hệ thập lục phân (Hex).", "Hệ nhị phân (Bin).", "Hệ thập phân (Dec)."], "answer": 2, "figure": null, "explanation": "Hệ nhị phân viết tắt là Bin (Binary), chỉ sử dụng hai chữ số 0 và 1."}, {"num": 8, "topic": 0, "question": "Hex (Hexadecimal Number System) là hệ đếm nào trong các hệ sau:", "options": ["Hệ nhị phân", "Hệ bát phân", "Hệ thập phân", "Hệ thập lục phân"], "answer": 3, "figure": null, "explanation": "Hex (Hexadecimal) là hệ đếm thập lục phân (cơ số 16), sử dụng 0–9 và A–F."}, {"num": 9, "topic": 0, "question": "Bin (Binary Number System) là hệ đếm nào trong các hệ sau:", "options": ["Hệ nhị phân.", "Hệ bát phân.", "Hệ thập phân.", "Hệ thập lục phân."], "answer": 0, "figure": null, "explanation": "Bin (Binary Number System) là tên tiếng Anh của hệ đếm nhị phân (cơ số 2)."}, {"num": 10, "topic": 0, "question": "Hãy chọn phát biểu đúng nhất trong các phát biểu sau?", "options": ["Hệ nhị phân chỉ sử dụng các số 0, 1, 2 để biểu diễn dữ liệu.", "Hệ thập phân sử dụng các số từ 1, 2, ... 10 để biểu diễn dữ liệu.", "Hệ nhị phân chỉ sử dụng các số 0,1 để biểu diễn dữ liệu.", "Hệ thập phân sử dụng các số từ 1, 2, ... 9 để biểu diễn dữ liệu."], "answer": 2, "figure": null, "explanation": "Hệ thập phân dùng 0–9 (không phải 1–10), còn hệ nhị phân dùng đúng hai chữ số 0 và 1."}, {"num": 11, "topic": 0, "question": "Muốn chuyển đổi 1 số từ hệ 10 sang hệ 2, phát biểu nào sau đây là đúng?", "options": ["Lấy số nguyên thập phân chia cho 2 đến khi thương số bằng 0. Kết quả số chuyển đổi nhị phân là các số dư trong phép chia viết theo thứ tự từ dưới lên.", "Lấy số nguyên thập phân chia cho 10 đến khi thương số bằng 0. Kết quả số chuyển đổi nhị phân là các số dư trong phép chia viết theo thứ tự từ dưới lên.", "Lấy số nguyên thập phân chia cho 2 đến khi thương số bằng 0. Kết quả số chuyển đổi nhị phân là các số dư trong phép chia viết theo thứ tự từ trên xuống.", "Lấy số nguyên thập phân chia cho 10 đến khi thương số bằng 0. Kết quả số chuyển đổi nhị phân là các số dư trong phép chia viết theo thứ tự từ trên xuống."], "answer": 0, "figure": null, "explanation": "Quy tắc đổi từ hệ 10 sang hệ 2 (số nguyên): chia liên tiếp cho 2 đến khi thương bằng 0, sau đó ghép các số dư từ dưới lên trên."}, {"num": 12, "topic": 0, "question": "Trong các đẳng thức sau, đẳng thức nào đúng?", "options": ["2MB = 1024 Byte.", "1 Bit = 10 Byte.", "2GB = 2048 MB.", "1GB = 1000 MB."], "answer": 2, "figure": null, "explanation": "Quy ước tin học: 1 GB = 1024 MB nên 2 GB = 2 × 1024 = 2048 MB. (1 Byte = 8 Bit; 2 MB = 2048 KB)."}, {"num": 19, "topic": 1, "question": "Hãy cho biết đối tượng số 3 trong hình là gì? (Hình D1)", "options": ["Shortcut (Biểu tượng lối tắt).", "Menu Start (Nút khởi động).", "Desktop (Màn hình nền).", "Quicklaunch (Thanh thao tác nhanh)."], "answer": 0, "figure": "Hình D1", "explanation": "Đối tượng số 3 có biểu tượng mũi tên nhỏ ở góc dưới bên trái — đây là Shortcut (biểu tượng lối tắt) dẫn tới ứng dụng."}, {"num": 20, "topic": 1, "question": "Để truy lục và khởi động các chương trình ứng dụng ta sử dụng đối tượng nào? (Hình D1)", "options": ["2.", "3.", "1.", "4."], "answer": 2, "figure": "Hình D1", "explanation": "Đối tượng số 1 là nút Start (Menu Start), dùng để truy lục và khởi động các chương trình ứng dụng cài trên Windows."}, {"num": 21, "topic": 1, "question": "Muốn hiển thị tập tin và thư mục dưới dạng danh sách, kích chuột phải vào vùng trống, sau đó ta chọn?", "options": ["View/ chọn List", "View/ chọn Contents", "View/ chọn Details", "View/ chọn Tiles"], "answer": 0, "figure": null, "explanation": "Trong menu chuột phải View của Windows Explorer, chế độ List hiển thị tập tin và thư mục theo dạng danh sách gọn."}, {"num": 22, "topic": 2, "question": "Trong khi soạn thảo, yêu cầu gõ văn bản với font chữ “.VnArabia”, ta sử dụng bảng mã nào để không bị lỗi font?", "options": ["Bảng mã Unicode", "Bảng mã VNI.", "Bảng mã TCVN3.", "Không có đáp án đúng."], "answer": 2, "figure": null, "explanation": "Các font chữ bắt đầu bằng dấu chấm như .VnTime, .VnArabia, .VnArial... thuộc bộ font TCVN3 (ABC), cần chọn bảng mã TCVN3."}, {"num": 23, "topic": 2, "question": "Trong khi soạn thảo, yêu cầu gõ văn bản với font chữ “Arial”, ta sử dụng bảng mã nào để không bị lỗi font?", "options": ["Bảng mã Unicode.", "Bảng mã VNI.", "Bảng mã TCVN3.", "Không có đáp án đúng."], "answer": 0, "figure": null, "explanation": "Các font phổ biến chuẩn quốc tế như Arial, Times New Roman, Tahoma sử dụng bảng mã Unicode."}, {"num": 24, "topic": 2, "question": "Trong khi soạn thảo, đang sử dụng bảng mã Unicode, font chữ nào sau đây không phù hợp?", "options": ["Tahoma", "Arial", "VNI - Times", "Times New Roman"], "answer": 2, "figure": null, "explanation": "VNI - Times bắt đầu bằng 'VNI-' nên dùng bảng mã VNI Windows, không phù hợp khi đang bật bảng mã Unicode (sẽ bị lỗi dấu)."}, {"num": 25, "topic": 2, "question": "Hãy nêu cách có thể khởi động Microsoft Office Word?", "options": ["Start\\ Run\\ gõ Winword.exe\\ chọn Ok.", "Start\\ All Program\\ Microsoft Office\\ Microsoft Word.", "Kích đúp chuột vào biểu tượng shortcut Microsoft Office Word trên Desktop.", "Cả ba cách đều đúng."], "answer": 3, "figure": null, "explanation": "Cả 3 cách đều mở được Word: chạy lệnh Winword.exe trong Run, vào Start -> All Programs -> Microsoft Office -> Word, hoặc nhấp đúp shortcut trên Desktop."}, {"num": 26, "topic": 2, "question": "Thao tác vào Tab File\\ Close có chức năng gì? Chọn câu trả lời đúng nhất.", "options": ["Chỉ đóng văn bản đang làm việc trên màn hình.", "Đóng toàn bộ văn bản đang mở và chương trình Word.", "Cả hai đáp án đều đúng.", "Có chức năng khác."], "answer": 0, "figure": null, "explanation": "File -> Close chỉ đóng tài liệu hiện hành đang làm việc, cửa sổ phần mềm Word vẫn giữ nguyên."}, {"num": 27, "topic": 2, "question": "Muốn đóng toàn bộ văn bản đang mở và chương trình Word, ta thao tác?", "options": ["Tab File\\ Close.", "Tab File\\ Exit.", "Gõ tổ hợp phím Ctrl + W.", "Không có đáp án đúng."], "answer": 1, "figure": null, "explanation": "File -> Exit thoát hoàn toàn chương trình Word cùng tất cả văn bản đang mở (Ctrl + W chỉ đóng tệp hiện tại)."}, {"num": 28, "topic": 2, "question": "Tổ hợp phím Ctrl + N trong môi trường Word có chức năng gì?", "options": ["Lưu văn bản đang làm việc.", "Tạo một tệp văn bản mới.", "In văn bản đang mở.", "Không có đáp án đúng."], "answer": 1, "figure": null, "explanation": "Tổ hợp phím Ctrl + N (New) dùng để tạo mới một tệp văn bản trắng trong Word."}, {"num": 29, "topic": 2, "question": "Nêu thao tác mở một văn bản đã có sẵn trong máy, hãy chọn đáp án đúng?", "options": ["Gõ tổ hợp phím Alt + O.", "Gõ tổ hợp phím Shift + O.", "Tab File\\ chọn Open.", "Tab Home\\ chọn Open."], "answer": 2, "figure": null, "explanation": "Để mở tệp văn bản có sẵn trên máy, vào Tab File -> chọn Open (hoặc bấm Ctrl + O)."}, {"num": 30, "topic": 2, "question": "Để tạo tệp văn bản mới, hãy chọn đáp án đúng? (Hình G2)", "options": ["Tại H2 chọn công cụ số 6.", "Tại H1 chọn Tab File\\ New.", "Gõ tổ hợp phím Ctrl + N.", "Tất cả đều đúng."], "answer": 3, "figure": "Hình G2", "explanation": "Tạo văn bản mới có thể dùng nút New (công cụ số 6 trên thanh Quick Access H2), vào File -> New (H1), hoặc nhấn Ctrl + N."}, {"num": 31, "topic": 2, "question": "Tại hình H2, cho biết chức năng của công cụ số 7? (Hình G2)", "options": ["In văn bản đang mở.", "Phóng to văn bản đang làm việc.", "Xem văn bản trước khi in.", "Tạo mới một tệp văn bản."], "answer": 2, "figure": "Hình G2", "explanation": "Biểu tượng số 7 (tờ giấy kèm kính lúp) trên thanh công cụ nhanh H2 là Print Preview and Print — xem văn bản trước khi in."}, {"num": 32, "topic": 2, "question": "Các bước tạo một bản fax sử dụng mẫu có sẵn? (Hình G2)", "options": ["Bước 1: Tại H1 chọn New. Bước 2: Chọn Sample templates. Bước 3: Chọn mẫu Fax.", "Bước 1: Gõ tổ hợp phím Ctrl + N. Bước 2: Chọn Sample templates. Bước 3: Chọn mẫu Fax.", "Bước 1: Tại H2 chọn công cụ 6. Bước 2: Chọn Sample templates. Bước 3: Chọn mẫu Fax.", "Tất cả đều đúng."], "answer": 0, "figure": "Hình G2", "explanation": "Để tạo mẫu Fax có sẵn tại màn hình File (H1): Chọn New -> Sample templates -> chọn mẫu Fax."}, {"num": 33, "topic": 4, "question": "Trong khi soạn thảo văn bản, để căn văn bản thẳng hàng về bên trái, ta thực hiện? (Hình H1)", "options": ["Hình 1 chọn công cụ số 13 hoặc ấn Ctrl + R.", "Hình 1 chọn công cụ số 12 hoặc ấn Ctrl + L.", "Hình 1 chọn công cụ số 12 hoặc ấn Ctrl + R.", "Hình 1 chọn công cụ số 13 hoặc ấn Ctrl + L."], "answer": 1, "figure": "Hình H1", "explanation": "Căn thẳng lề trái (Align Text Left) là biểu tượng số 12 trong Hình 1 hoặc tổ hợp phím Ctrl + L (13 là căn giữa Ctrl+E, 14 phải Ctrl+R, 15 đều Ctrl+J)."}, {"num": 34, "topic": 4, "question": "Chọn đoạn văn bản, sau đó ấn tổ hợp phím Ctrl + J, điều gì sẽ xảy ra?", "options": ["Văn bản sẽ được căn thẳng đều hai bên.", "Văn bản sẽ được căn thẳng hàng về bên trái.", "Văn bản sẽ được căn thẳng hàng về bên phải.", "Văn bản sẽ được căn thẳng hàng ở giữa."], "answer": 0, "figure": null, "explanation": "Tổ hợp phím Ctrl + J (Justify) căn thẳng đều cả hai lề trái và phải của đoạn văn bản."}, {"num": 35, "topic": 4, "question": "Tại hình 2, muốn chèn các biểu tượng ở tại mục 5, ta thao tác thế nào? (Hình H1)", "options": ["Tab View\\ nhóm Symbols\\Symbol.", "Tab Insert\\ nhóm Symbols\\Symbol.", "Tab Insert\\ nhóm Symbols\\Equation.", "Tab View\\ nhóm Symbols\\Equation."], "answer": 1, "figure": "Hình H1", "explanation": "Các ký hiệu đặc biệt (điện thoại, kéo, ký hiệu tiền tệ...) ở mục 5 được chèn từ Tab Insert -> nhóm Symbols -> Symbol."}, {"num": 36, "topic": 4, "question": "Nêu chức năng của thao tác sau: Tại Tab Page Layout\\ trong nhóm Page Background chọn Page Borders\\ chọn đường viền?", "options": ["Đổ bóng cho văn bản.", "Tạo đường viền cho đoạn văn bản.", "Tạo đường viền cho trang văn bản.", "Không có đáp án đúng."], "answer": 2, "figure": null, "explanation": "Thao tác Page Layout -> Page Background -> Page Borders dùng để tạo đường viền bao quanh trang văn bản."}, {"num": 37, "topic": 4, "question": "Giả sử văn bản có 5 trang, muốn chèn Footer hiển thị số thứ tự cho từng trang, hình 1 ta chọn? (Hình I3)", "options": ["Công cụ số 1", "Công cụ số 2", "Công cụ số 3", "Công cụ số 7"], "answer": 0, "figure": "Hình I3", "explanation": "Trong thanh Header & Footer Tools (Hình 1), công cụ số 1 là Page Number dùng để chèn số thứ tự trang tự động."}, {"num": 38, "topic": 4, "question": "Chuyển qua lại giữa Header và Footer ta chọn công cụ nào? (Hình I3)", "options": ["Công cụ 5, 6.", "Công cụ 3, 4.", "Công cụ 1, 2.", "Công cụ 6, 7."], "answer": 3, "figure": "Hình I3", "explanation": "Công cụ số 6 (Go to Header) và số 7 (Go to Footer) dùng để nhảy nhanh qua lại giữa phần đầu trang và chân trang."}, {"num": 39, "topic": 5, "question": "Khi soạn thảo dữ liệu trong bảng, cách nào trong các cách sau dồn văn bản trong một ô lên phía trên bên trái?", "options": ["Tab Table Tool chọn Tab Layout\\ Chọn Align Top Left trong nhóm Alignment", "Tab Table Tool chọn Tab Layout\\ Chọn Align Center Left trong nhóm Alignment", "Tab Table Tool chọn Tab Layout\\ Chọn Align Bottom Left trong nhóm Alignment", "Tab Table Tool chọn Tab Layout\\ Chọn Align Top Right trong nhóm Alignment"], "answer": 0, "figure": null, "explanation": "Căn văn bản lên góc trên bên trái trong ô bảng: Table Tools -> Tab Layout -> nhóm Alignment -> Align Top Left."}, {"num": 40, "topic": 5, "question": "Để thực hiện việc sắp xếp dữ liệu trong bảng ta chọn mục nào?", "options": ["Tại Tab Table Tool\\ chọn Tab Layout\\ nhóm Data\\Formula.", "Tại Tab Table Tool\\ chọn Tab Design\\ nhóm Data\\Formula.", "Tại Tab Table Tool\\ chọn Tab Layout\\ nhóm Data\\Sort.", "Tại Tab Table Tool\\ chọn Tab Design\\ nhóm Data\\Sort."], "answer": 2, "figure": null, "explanation": "Sắp xếp dữ liệu trong bảng nằm ở Table Tools -> Tab Layout -> nhóm Data -> Sort."}, {"num": 41, "topic": 5, "question": "Khi soạn thảo dữ liệu trong bảng, để thực hiện việc tính toán giá trị trong ô ta chọn?", "options": ["Tab Table Tool chọn Tab Layout\\ Chọn Formula trong nhóm Data", "Tab Table Tool chọn Tab Design\\ Chọn Formula trong nhóm Data", "Tab Table Tool chọn Tab Design\\ Chọn Formula trong nhóm Alignment", "Tab Table Tool chọn Tab Layout\\ Chọn Formula trong nhóm Alignment"], "answer": 0, "figure": null, "explanation": "Tính toán công thức trong ô bảng dùng công cụ Formula nằm ở Table Tools -> Tab Layout -> nhóm Data -> Formula."}, {"num": 42, "topic": 5, "question": "Để xóa dòng trong bảng bạn làm như thế nào? Chọn dòng sau đó ta chọn?", "options": ["Tab Table Tool chọn Tab Layout\\ Chọn Delete trong nhóm Rows and columns\\ Delete row", "Tab Table Tool chọn Tab Layout\\ Chọn Delete trong nhóm Rows and columns\\ Delete column", "Tab Table Tool chọn Tab Layout\\ Chọn Delete trong nhóm Rows and columns\\ Delete cells", "Tab Table Tool chọn Tab Layout\\ Chọn Delete trong nhóm Rows and columns\\ Delete table"], "answer": 0, "figure": null, "explanation": "Xóa dòng đang chọn trong bảng: Table Tools -> Tab Layout -> Delete -> Delete Rows."}, {"num": 43, "topic": 5, "question": "Để xóa cột tại vị trí con trỏ chuột bạn làm như thế nào? Chọn cột sau đó ta chọn?", "options": ["Tab Table Tool chọn Tab Layout\\ Chọn Delete trong nhóm Rows and columns\\ Delete row", "Tab Table Tool chọn Tab Layout\\ Chọn Delete trong nhóm Rows and columns\\ Delete column", "Tab Table Tool chọn Tab Layout\\ Chọn Delete trong nhóm Rows and columns\\ Delete cells", "Tab Table Tool chọn Tab Layout\\ Chọn Delete trong nhóm Rows and columns\\ Delete table"], "answer": 1, "figure": null, "explanation": "Xóa cột tại vị trí con trỏ: Table Tools -> Tab Layout -> Delete -> Delete Columns."}, {"num": 44, "topic": 6, "question": "Muốn thay đổi độ rộng lề ta làm như thế nào?", "options": ["Chọn Tab Page Layout\\ chọn Margins trong nhóm Page Setup.", "Chọn Tab Page Layout\\ chọn Orientation trong nhóm Page Setup.", "Chọn Tab Page Layout\\ chọn Size trong nhóm Page Setup.", "Không có đáp án đúng."], "answer": 0, "figure": null, "explanation": "Thay đổi độ rộng lề trang in: vào Tab Page Layout -> nhóm Page Setup -> Margins."}, {"num": 45, "topic": 6, "question": "Tại hình H1, giả sử ta muốn đặt lề trên cho văn bản là 3cm và lề trái là 2,5cm ta làm như thế nào? (Hình I2)", "options": ["Tại mục Margins chọn Top là 3cm và Left là 2,5cm", "Tại mục Margins chọn Bottom là 3cm và Left là 2,5cm", "Tại mục Margins chọn Right là 3cm và Left là 2,5cm", "Tại mục Margins chọn Gutter là 3cm và Right là 2,5cm"], "answer": 0, "figure": "Hình I2", "explanation": "Trong hộp thoại Page Setup tab Margins (Hình I2), đặt Top = 3 cm (lề trên) và Left = 2,5 cm (lề trái)."}, {"num": 46, "topic": 6, "question": "Tại hình H1, nếu mục Orientation chọn Landscape, khi in sẽ cho ta kết quả ? (Hình I2)", "options": ["In theo hướng giấy ngang.", "In theo hướng giấy dọc.", "In văn bản với khổ giấy tự chọn.", "Không có đáp án đúng."], "answer": 0, "figure": "Hình I2", "explanation": "Trong mục Orientation, chọn Landscape là đặt hướng trang giấy nằm ngang khi in."}, {"num": 47, "topic": 6, "question": "Muốn in văn bản theo hướng giấy dọc, ta thực hiện? (Hình I2)", "options": ["Tại hình H1 mục Orientation chọn Landscape.", "Tại hình H1 mục Multiple pages chọn hướng giấy.", "Tại hình H1 mục Orientation chọn Portrait.", "Không có đáp án đúng."], "answer": 2, "figure": "Hình I2", "explanation": "Trong mục Orientation, Portrait là hướng giấy đứng (dọc), còn Landscape là hướng giấy ngang."}, {"num": 48, "topic": 0, "question": "Trong quy trình xử lý thông tin, bước thực hiện 50 * 1000 là? (Hình A1)", "options": ["Bước vào thông tin.", "Bước xử lý thông tin.", "Lưu trữ.", "Ra thông tin."], "answer": 1, "figure": "Hình A1", "explanation": "Phép tính 50 * 1000 = 50000 là thao tác tính toán biến đổi dữ liệu đầu vào — đây là bước xử lý thông tin."}, {"num": 49, "topic": 0, "question": "Trong hình trên “150, 200” được biểu diễn trong máy tính thuộc loại thông tin - dữ liệu nào? (Hình A1)", "options": ["Thông tin văn bản.", "Thông tin số liệu.", "Thông tin âm thanh.", "Thông tin hình ảnh."], "answer": 1, "figure": "Hình A1", "explanation": "Các con số 150, 200 là giá trị định lượng, thuộc loại thông tin/dữ liệu dạng số liệu."}, {"num": 50, "topic": 0, "question": "Hai đối tượng 50 và 50000 trong hình trên là gì? (Hình A1)", "options": ["Dữ liệu.", "Đối tượng mang thông tin.", "Thông tin.", "Không có đáp án đúng."], "answer": 2, "figure": "Hình A1", "explanation": "50 (số điện tiêu thụ) và 50000 (tiền điện) là kết quả sau khi đã tính toán xử lý — chính là thông tin thu được."}, {"num": 51, "topic": 0, "question": "Chuyển đổi 18 (10) = ? (2)", "options": ["11010", "10010", "10011", "10000"], "answer": 1, "figure": null, "explanation": "18 = 16 + 2 = 2^4 + 2^1 -> 10010 (chia 2 lần lượt: 18/2=9 dư 0, 9/2=4 dư 1, 4/2=2 dư 0, 2/2=1 dư 0, 1/2=0 dư 1 -> đọc ngược: 10010)."}, {"num": 52, "topic": 0, "question": "Số 10010 hệ 2 là số bao nhiêu trong hệ 10?", "options": ["17", "18", "19", "20"], "answer": 1, "figure": null, "explanation": "10010(2) = 1×2^4 + 0×2^3 + 0×2^2 + 1×2^1 + 0×2^0 = 16 + 2 = 18(10)."}, {"num": 53, "topic": 0, "question": "Số 33 hệ 10 là dãy số nào trong hệ 2?", "options": ["110011", "100110", "100001", "100011"], "answer": 2, "figure": null, "explanation": "33 = 32 + 1 = 2^5 + 2^0 -> viết dạng nhị phân 6 bit là 100001."}, {"num": 54, "topic": 0, "question": "Biểu thức 110011 Or 10111 cho kết quả?", "options": ["110111", "011101", "111101", "100111"], "answer": 0, "figure": null, "explanation": "Phép OR từng bit (chỉ cần 1 trong 2 bit bằng 1 thì kết quả bằng 1): 110011 OR 010111 = 110111."}, {"num": 55, "topic": 0, "question": "Biểu thức 11001 AND 10111 cho kết quả?", "options": ["01110", "11110", "10011", "10001"], "answer": 3, "figure": null, "explanation": "Phép AND từng bit (cả 2 bit cùng bằng 1 mới cho kết quả 1): 11001 AND 10111 = 10001."}, {"num": 56, "topic": 1, "question": "Tốc độ của máy tính phụ thuộc vào các yếu tố nào sau đây?", "options": ["Tốc độ của bộ vi xử lý. Tốc độ, dung lượng và không gian trống của ổ cứng.", "Dung lượng bộ nhớ truy cập ngẫu nhiên RAM.", "Hệ điều hành và quá trình tiến hành gom các tệp tin đã bị phân mảnh theo định kỳ.", "Tất cả các yếu tố trên đều đúng."], "answer": 3, "figure": null, "explanation": "Tốc độ máy tính phụ thuộc tổng hợp vào tốc độ CPU, dung lượng RAM, tốc độ/dung lượng trống ổ cứng và độ tối ưu của hệ điều hành."}, {"num": 57, "topic": 1, "question": "Bộ vi xử lý trung tâm CPU (Central Processing Unit) bao gồm các thành phần chính nào sau đây?", "options": ["Khối tính toán (ALU), khối điều khiển (CU), thanh ghi (Register).", "Bộ nhớ truy cập ngẫu nhiên (RAM).", "Bộ nhớ chỉ đọc (ROM).", "Khối tính toán (ALU), khối điều khiển (CU), bộ nhớ (RAM) và bộ nhớ (ROM)."], "answer": 0, "figure": null, "explanation": "Ba thành phần cốt lõi bên trong CPU gồm: khối tính toán số học & logic (ALU), khối điều khiển (CU) và các thanh ghi (Register). RAM/ROM thuộc bộ nhớ ngoài CPU."}, {"num": 58, "topic": 1, "question": "Thiết bị nào thực hiện thao tác vào dữ liệu, trong các thiết bị sau: Màn hình, máy in, máy vẽ, bàn phím, ổ đĩa cứng, ổ đĩa mềm, chuột, loa, máy quét?", "options": ["Máy in, màn hình, máy quét, chuột.", "Máy vẽ, ổ đĩa cứng, ổ đĩa mềm, bàn phím.", "Bàn phím, chuột, máy quét.", "Máy quét, Loa, chuột, màn hình."], "answer": 2, "figure": null, "explanation": "Bàn phím, chuột, máy quét dùng để đưa dữ liệu từ bên ngoài vào máy tính nên là thiết bị vào (Input). Màn hình, loa, máy in, máy vẽ là thiết bị ra."}, {"num": 59, "topic": 1, "question": "Các thiết bị: màn hình, loa, máy in, thuộc khối chức năng nào?", "options": ["Thiết bị vào.", "Thiết bị ra.", "Khối xử lý.", "Các thiết bị lưu trữ."], "answer": 1, "figure": null, "explanation": "Màn hình, loa, máy in dùng để xuất thông tin cho người dùng nên đều là thiết bị ra (Output)."}, {"num": 60, "topic": 1, "question": "Hãy chọn nhóm trong đó có thiết bị không cùng chức năng với những thiết bị còn lại?", "options": ["Màn hình, máy in, máy chiếu, loa.", "Bàn phím, chuột, máy quét.", "Màn hình, máy in, loa, bàn phím.", "USB, ổ đĩa cứng (HDD), ổ đĩa mềm (FDD)."], "answer": 2, "figure": null, "explanation": "Trong nhóm 'Màn hình, máy in, loa, bàn phím', có 3 thiết bị ra (màn hình, máy in, loa) và 1 thiết bị vào (bàn phím) không cùng chức năng."}, {"num": 61, "topic": 1, "question": "Hãy nêu cách đặt tên tệp? Chọn đáp án chính xác nhất.", "options": ["Tên tệp dài tối đa là 255 ký tự, không có các ký tự đặc biệt như: (:), (\\), (?).", "Tên tệp dài tối đa là 255 ký tự, có thể có các ký tự đặc biệt như: (:), (\\), (?).", "Tên tệp dài tối đa là 255 ký tự, có thể có các ký tự đặc biệt như: (:), (\\), (?). Ngoài ra có thêm phần mở rộng, ngăn cách với tên bằng dấu (.).", "Tên tệp dài tối đa là 255 ký tự, không có các ký tự đặc biệt như: (:), (\\), (?). Ngoài ra có thêm phần mở rộng, ngăn cách với tên bằng dấu (.)."], "answer": 3, "figure": null, "explanation": "Quy tắc đặt tên tệp trong Windows: tối đa ~255 ký tự, không chứa các ký tự cấm (\\ / : * ? \" < > |), phần mở rộng ngăn cách bởi dấu chấm (.)."}, {"num": 62, "topic": 1, "question": "Trong các tên tệp sau đây, khi sử dụng tên tệp nào máy sẽ báo lỗi?", "options": ["Hoc_phan_tin1?.docx", "Hoc_phan_tin_1.docx", "Hoc,phan,tin,1.docx", "Hoc phan tin 1.docx"], "answer": 0, "figure": null, "explanation": "Tên tệp 'Hoc_phan_tin1?.docx' chứa ký tự đặc biệt '?' không hợp lệ nên Windows sẽ báo lỗi."}, {"num": 63, "topic": 1, "question": "Trong các tên tệp tin sau đây, tên tệp tin nào là đúng quy định?", "options": ["Hoc_phan_tin:1.docx", "Hoc?phan?tin?1", "Hoc_phan_tin_1:", "Hoc phan tin 1.docx"], "answer": 3, "figure": null, "explanation": "'Hoc phan tin 1.docx' hợp lệ (dấu cách được phép dùng); các tên còn lại chứa ':' hoặc '?' đều vi phạm quy tắc."}, {"num": 64, "topic": 1, "question": "Để chọn toàn bộ các thư mục từ thư mục 1 tới thư mục 5, ta thao tác thế nào? (Hình D2)", "options": ["Kéo chuột để bôi đen toàn bộ 5 thư mục.", "Chọn thư mục 1, giữ phím Shift, sau đó kích chuột chọn thư mục 5.", "Gõ tổ hợp phím Ctrl + A.", "Tất cả các đáp án đều đúng."], "answer": 3, "figure": "Hình D2", "explanation": "Để chọn toàn bộ dãy 5 thư mục liên tiếp từ 1 đến 5, cả 3 cách (quét chuột, click 1 + giữ Shift click 5, hoặc Ctrl + A) đều thực hiện được."}, {"num": 65, "topic": 1, "question": "Muốn chọn thư mục 2 và thư mục 4, ta thao tác như thế nào? (Hình D2)", "options": ["Chọn thư mục 2, giữ phím Shift, sau đó kích chuột chọn thư mục 4.", "Chọn thư mục 2, giữ phím Ctrl, sau đó kích chuột chọn thư mục 4.", "Chọn thư mục 2, giữ phím Alt, sau đó kích chuột chọn thư mục 4.", "Không có đáp án đúng."], "answer": 1, "figure": "Hình D2", "explanation": "Giữ phím Ctrl khi nhấp chuột cho phép chọn nhiều đối tượng rời rạc (thư mục 2 và 4). Giữ Shift sẽ chọn cả dãy liên tiếp."}, {"num": 66, "topic": 1, "question": "Để đổi tên thư mục ta thao tác thế nào?", "options": ["Chọn thư mục. Tab Edit\\ Rename.", "Chọn thư mục, ấn phím F2 và gõ tên mới.", "Không có đáp án đúng.", "Cả hai đáp án đều đúng."], "answer": 1, "figure": null, "explanation": "Phím tắt nhanh để đổi tên tệp/thư mục đang chọn trong Windows là phím F2, sau đó gõ tên mới và nhấn Enter."}, {"num": 67, "topic": 1, "question": "Muốn xoá hẳn thư mục ra khỏi máy, ta thao tác thế nào?", "options": ["Chọn thư mục\\ gõ tổ hợp phím Shift + Delete.", "Chọn thư mục\\ chuột phải chọn Delete.", "Chọn thư mục\\ Tab File\\ Delete.", "Không có đáp án đúng."], "answer": 0, "figure": null, "explanation": "Delete thông thường chuyển thư mục vào Thùng rác (Recycle Bin); giữ Shift + Delete sẽ xóa vĩnh viễn không qua Thùng rác."}, {"num": 68, "topic": 1, "question": "Để sắp xếp các cửa sổ theo chiều dọc ta chọn thao tác?", "options": ["Kích chuột phải vào thanh Taskbar \\ Cascade Windows.", "Kích chuột phải vào thanh Taskbar \\ Show windows stacked.", "Kích chuột phải vào thanh Taskbar \\ Show windows side by side", "Không có đáp án đúng."], "answer": 2, "figure": null, "explanation": "Chuột phải vào thanh Taskbar: Show windows side by side xếp các cửa sổ song song theo chiều dọc; Show windows stacked xếp chồng theo chiều ngang; Cascade xếp tầng."}, {"num": 69, "topic": 3, "question": "Để di chuyển con trỏ chuột trong khi soạn thảo, tổ hợp phím Ctrl + <- (mũi tên sang trái), có chức năng gì?", "options": ["Sang phải một ký tự", "Sang trái một ký tự", "Sang phải một từ", "Sang trái một từ"], "answer": 3, "figure": null, "explanation": "Trong khi soạn thảo, phím Ctrl kết hợp mũi tên trái (<-) di chuyển con trỏ văn bản sang trái từng từ một."}, {"num": 70, "topic": 3, "question": "Muốn đưa con trỏ chuột sang trái một từ trong khi soạn thảo, ta sử dụng phím nào?", "options": ["Ctrl + -> (mũi tên sang phải)", "-> (mũi tên sang phải)", "<- (mũi tên sang trái)", "Ctrl + <- (mũi tên sang trái)"], "answer": 3, "figure": null, "explanation": "Di chuyển sang trái một từ dùng Ctrl + <- (mũi tên trái đơn chỉ dịch sang trái một ký tự)."}, {"num": 71, "topic": 3, "question": "Muốn đưa dấu chèn xuống cuối một trang văn bản trong khi soạn thảo, ta gõ tổ hợp phím nào?", "options": ["Ctrl + Page Up", "Shift + Page Down", "Page Up", "Ctrl + Page Down"], "answer": 3, "figure": null, "explanation": "Ctrl + Page Down nhảy tới đầu trang tiếp theo / cuối vùng xem trang; Page Up/Down cuộn màn hình; Ctrl + End về cuối văn bản."}, {"num": 72, "topic": 3, "question": "Cho biết chức năng của tổ hợp phím Ctrl + Home trong môi trường Word?", "options": ["Dời dấu chèn về đầu tư liệu.", "Dời dấu chèn về cuối tư liệu.", "Chọn văn bản từ vị trí dấu chèn về đầu tư liệu.", "Chọn văn bản từ vị trí dấu chèn về cuối tư liệu."], "answer": 0, "figure": null, "explanation": "Tổ hợp phím Ctrl + Home đưa dấu nháy soạn thảo về vị trí đầu tiên của tài liệu."}, {"num": 73, "topic": 3, "question": "Trong khi soạn thảo, muốn chọn văn bản từ vị trí dấu chèn về cuối tư liệu?", "options": ["Ctrl + Home.", "Ctrl + End.", "Ctrl + Shift + Home.", "Ctrl + Shift + End."], "answer": 3, "figure": null, "explanation": "Ctrl + End chỉ di chuyển con trỏ về cuối tài liệu; thêm phím Shift (Ctrl + Shift + End) sẽ bôi đen chọn từ vị trí hiện tại đến hết tài liệu."}, {"num": 74, "topic": 3, "question": "Trong khi soạn thảo văn bản, ấn phím Delete sẽ xóa?", "options": ["Một ký tự phía bên phải dấu chèn.", "Một ký tự phía bên trái dấu chèn.", "Một từ nằm bên phải dấu chèn.", "Một từ nằm bên trái dấu chèn."], "answer": 0, "figure": null, "explanation": "Phím Delete xóa 1 ký tự nằm bên phải dấu chèn (phía sau con trỏ), còn phím Backspace xóa 1 ký tự bên trái."}, {"num": 75, "topic": 3, "question": "Tổ hợp phím Ctrl + Enter trong môi trường Word có chức năng gì?", "options": ["Ngắt đoạn văn bản.", "Ngắt dòng văn bản.", "Ngắt trang văn bản.", "Không có đáp án đúng."], "answer": 2, "figure": null, "explanation": "Tổ hợp Ctrl + Enter chèn dấu ngắt trang cứng (Page Break), đẩy nội dung sau con trỏ sang đầu trang mới."}, {"num": 76, "topic": 3, "question": "Trong khi soạn thảo văn bản, nếu ta ấn phím Enter, điều gì sẽ xảy ra?", "options": ["Ngắt dòng văn bản đang gõ.", "Ngắt trang văn bản.", "Ngắt câu văn bản.", "Không có đáp án đúng."], "answer": 3, "figure": null, "explanation": "Phím Enter tạo đoạn văn bản mới (ngắt đoạn / Paragraph Break), không phải chỉ ngắt dòng đơn thuần (Shift + Enter) hay ngắt trang; nên đáp án là Không có đáp án đúng."}, {"num": 77, "topic": 3, "question": "Muốn hiển thị văn bản từ bộ nhớ đệm, ta thao tác thế nào, chọn đáp án đúng?", "options": ["Đưa trỏ chuột tới vị trí muốn hiển thị\\ chuột phải\\ Copy.", "Đưa trỏ chuột tới vị trí muốn hiển thị\\ Paste.", "Đưa trỏ chuột tới vị trí muốn hiển thị\\ Cut.", "Đưa trỏ chuột tới vị trí muốn hiển thị\\ Ctrl + Z."], "answer": 1, "figure": null, "explanation": "Hiển thị/dán nội dung đã lưu trong bộ nhớ đệm (Clipboard) ra vị trí con trỏ sử dụng lệnh Paste (Ctrl + V)."}, {"num": 78, "topic": 3, "question": "Tổ hợp phím Ctrl + C trong môi trường Word có chức năng gì?", "options": ["Sao chép văn bản được chọn, và đưa vào bộ nhớ đệm.", "Di chuyển văn bản được chọn, và đưa vào bộ nhớ đệm.", "Hiển thị văn bản từ bộ nhớ đệm.", "Phục hồi lại thao tác trước đó."], "answer": 0, "figure": null, "explanation": "Tổ hợp Ctrl + C (Copy) sao chép phần văn bản đang chọn vào bộ nhớ đệm Clipboard mà vẫn giữ nguyên bản gốc."}, {"num": 79, "topic": 3, "question": "Trong quá trình soạn thảo văn bản, để di chuyển con trỏ chuột đến trang 32, tại hình 2 ta thực hiện? (Hình F1)", "options": ["Trong mục Go to what chọn Page, mục Enter page number gõ 32.", "Trong mục Go to what chọn Line, mục Enter line number gõ 32.", "Trong mục Go to what chọn Section, mục Enter section gõ 32.", "Không có đáp án đúng."], "answer": 0, "figure": "Hình F1", "explanation": "Trong tab Go To (Hình 2), chọn đối tượng là Page ở cột Go to what rồi nhập số trang 32 vào ô Enter page number."}, {"num": 80, "topic": 3, "question": "Tại hình 2, nếu Go to What ta chọn Line, mục Enter line number ta gõ 32, Word sẽ thực hiện công việc gì? (Hình F1)", "options": ["Di chuyển con trỏ chuột tới trang 32.", "Di chuyển con trỏ chuột tới phần 32.", "Di chuyển con trỏ chuột tới dòng 32.", "Di chuyển con trỏ chuột tới dòng 32 của trang 32."], "answer": 2, "figure": "Hình F1", "explanation": "Khi chọn Line ở mục Go to what và nhập 32, Word sẽ nhảy thẳng con trỏ tới dòng thứ 32 của văn bản."}, {"num": 81, "topic": 3, "question": "Tại hình 1, nút Replace có chức năng là gì? (Hình F1)", "options": ["Thay thế văn bản đầu tiên tìm thấy trong mục Find What bằng văn bản trong mục Replace With.", "Thay thế toàn bộ văn bản được tìm thấy trong mục Find What bằng văn bản trong mục Replace With.", "Tìm kiếm văn bản tiếp theo trong mục Find What.", "Thêm một số kiểu tìm kiếm chính xác khác dành cho văn bản trong mục Find What."], "answer": 0, "figure": "Hình F1", "explanation": "Nút Replace chỉ thay thế 1 kết quả tìm thấy kế tiếp (khác với Replace All thay thế hàng loạt toàn bộ văn bản)."}, {"num": 82, "topic": 4, "question": "Muốn định dạng chữ “văn bản” như mục 1 hình 2, ta thao tác? (Hình H1)", "options": ["Chọn văn bản, tại hình 3, mục Font Style chọn Bold.", "Chọn văn bản, tại hình 1 chọn công cụ số 6.", "ấn tổ hợp phím Ctrl + B", "Tất cả các đáp án đều đúng."], "answer": 3, "figure": "Hình H1", "explanation": "Mục 1 Hình 2 là chữ in đậm (Bold) — có thể thao tác qua hộp thoại Font chọn Bold, nhấn nút B (số 6) hoặc gõ Ctrl + B."}, {"num": 83, "topic": 4, "question": "Muốn định dạng chữ “văn bản” lần lượt theo thứ tự như mục 1,2,3 hình 2, ta thao tác thế nào? (Hình H1)", "options": ["Chọn văn bản tương ứng. Tại hình 3, mục Font Style, chọn lần lượt: Regular, Italic, Bold.", "Chọn văn bản tương ứng. Tại hình 1, chọn lần lượt công cụ số 6, 7, 8.", "Chọn văn bản tương ứng. Gõ lần lượt tổ hợp phím: Ctrl + I, Ctrl + B, Ctrl + U.", "Tất cả các đáp án đều đúng."], "answer": 1, "figure": "Hình H1", "explanation": "Mục 1 là Đậm (công cụ 6 - B), mục 2 là Nghiêng (công cụ 7 - I), mục 3 là Gạch chân (công cụ 8 - U). Lưu ý thứ tự phím tắt đúng phải là Ctrl+B, Ctrl+I, Ctrl+U."}, {"num": 84, "topic": 4, "question": "Để đổ màu nền cho văn bản, ta thao tác như thế nào? (Hình H1)", "options": ["Chọn văn bản, tại hình 1 chọn công cụ số 17/ chọn màu sắc.", "Chọn văn bản, tại hình 1 chọn công cụ số 13/ chọn màu sắc.", "Chọn văn bản, tại hình 3 chọn mục Font color/ chọn màu sắc.", "Chọn văn bản, tại hình 3 chọn mục Underline color/ chọn màu sắc.", "Không có đáp án đúng (Đúng phải là chọn công cụ số 16 — Text Highlight Color)"], "answer": 4, "figure": "Hình H1", "explanation": "Công cụ đổ màu nền nổi bật cho chữ là số 16 (Text Highlight Color), còn số 17 là đổi màu chữ (Font Color). Cả 4 phương án A–D đều sai nên chọn E.", "warning": "Ghi chú tài liệu gốc: Câu này trong đề cương gốc được tô đỏ ghi '/k có đáp án đúng' vì cả 4 lựa chọn A–D đều không nhắc tới công cụ số 16 (Text Highlight Color). Đã bổ sung thêm lựa chọn E để bạn vẫn làm bài và chấm điểm đầy đủ."}, {"num": 85, "topic": 4, "question": "Chọn văn bản, tại hình 1, chọn công cụ số 16/ chọn màu sắc, sau đó tại hình 3 chọn Bold Italic, văn bản sẽ thay đổi như thế nào? (Hình H1)", "options": ["Văn bản được in đậm, in nghiêng và đổ màu chữ cho văn bản.", "Văn bản được in đậm, gạch chân và đổ màu chữ cho văn bản.", "Văn bản được in nghiêng, gạch chân và đổ màu nền cho văn bản.", "Văn bản được in đậm, in nghiêng và đổ màu nền cho văn bản."], "answer": 3, "figure": "Hình H1", "explanation": "Công cụ 16 đổ màu nền (Highlight) và Bold Italic trong hộp thoại Font giúp chữ vừa in đậm, in nghiêng vừa có màu nền."}, {"num": 86, "topic": 4, "question": "Nếu ta chọn chữ “văn bản”, sau đó tại hình 1, lần lượt chọn công cụ 6, 8, 16 chọn màu. Hình 2, sẽ cho ta định dạng như mục nào? (Hình H1)", "options": ["6", "3", "7", "4"], "answer": 2, "figure": "Hình H1", "explanation": "Công cụ 6 (Đậm - B) + 8 (Gạch chân - U) + 16 (Tô màu nền vàng) tạo ra định dạng giống hệt mục 7 trong Hình 2."}, {"num": 87, "topic": 4, "question": "Để Copy kiểu định dạng font chữ, trong quá trình soạn thảo, ta thao tác? (Hình F2)", "options": ["Chọn công cụ 4", "Chọn công cụ 7", "Chọn công cụ 8", "Chọn công cụ 10"], "answer": 3, "figure": "Hình F2", "explanation": "Công cụ số 10 (biểu tượng cây chổi Format Painter) dùng để sao chép định dạng chữ/đoạn từ vùng này áp sang vùng khác."}, {"num": 88, "topic": 4, "question": "Hãy cho biết công cụ số 7 có chức năng gì? (Hình F2)", "options": ["Sao chép văn bản vào bộ nhớ đệm.", "Hiển thị văn bản từ bộ nhớ đệm.", "Di chuyển văn bản vào bộ nhớ đệm.", "Không có đáp án đúng."], "answer": 1, "figure": "Hình F2", "explanation": "Công cụ số 7 là nút Paste (hình bảng kẹp giấy), dùng để dán nội dung từ bộ nhớ đệm ra văn bản."}, {"num": 89, "topic": 6, "question": "Tại hình 2, chọn Only Print Odd Pages. Khi in sẽ cho ta kết quả? (Hình I1)", "options": ["In toàn bộ các trang chẵn.", "In toàn bộ các trang lẻ.", "In toàn bộ văn bản.", "Không có đáp án đúng."], "answer": 1, "figure": "Hình I1", "explanation": "Only Print Odd Pages chỉ in các trang lẻ (1, 3, 5...); Only Print Even Pages chỉ in các trang chẵn."}, {"num": 90, "topic": 6, "question": "Tại hình 1 mục 3, phần Pages gõ: 1, 4, 7 - 10, sẽ cho ta kết quả? (Hình I1)", "options": ["In các trang 1, 4, 7 và 10.", "In các trang từ 1 đến 4 và từ trang số 7 đến trang số 10.", "In các trang 1, 4 và từ trang số 7 đến trang số 10.", "Không có đáp án đúng."], "answer": 2, "figure": "Hình I1", "explanation": "Dấu phẩy ',' tách từng trang riêng lẻ (trang 1, trang 4), dấu gạch ngang '-' chỉ định khoảng trang liên tục (từ trang 7 đến 10)."}, {"num": 91, "topic": 6, "question": "Hình 1, mục 5 chọn khổ giấy A4. Sau đó chọn mũi tên ở mục 3 phần Print All Pages, hình 2, ta chọn Print Current Page. Khi in sẽ cho kết quả? (Hình I1)", "options": ["In trang hiện tại và in trên khổ giấy A4.", "In phần được chọn và in trên khổ giấy A4.", "In trang hiện tại và tự kéo dãn trang trên khổ giấy A4.", "In phần được chọn và tự kéo dãn trang trên khổ giấy A4."], "answer": 0, "figure": "Hình I1", "explanation": "Mục 5 chọn khổ giấy A4 và mục 3 chọn Print Current Page (in trang hiện tại đang đặt con trỏ) -> kết quả in trang hiện tại trên khổ A4."}, {"num": 92, "topic": 6, "question": "Giả sử máy tính được kết nối tới nhiều máy in, muốn chỉ định máy in để in ta chọn? (Hình I1)", "options": ["Tại mục Printer\\ chọn Printer Properties\\ chọn tên máy in.", "Tại mục Printer\\ chọn tên máy in.", "Tại mục Printer\\ tích chọn Print to File\\ chọn tên máy in.", "Tại mục Printer\\ tích chọn mục Manual Duplex\\ chọn tên máy in."], "answer": 1, "figure": "Hình I1", "explanation": "Mục Printer (số 2) liệt kê danh sách máy in đang kết nối; bấm vào đó để chọn đúng tên máy in muốn xuất."}, {"num": 93, "topic": 6, "question": "Muốn chia cột cho đoạn văn bản, ta thao tác?", "options": ["Tab Page Layout\\ chọn Columns trong nhóm Page Setup.", "Tab Insert\\ chọn Columns trong nhóm Page Setup.", "Tab Home\\ chọn Columns trong nhóm Page Setup.", "Tab File\\ chọn Columns trong nhóm Page Setup."], "answer": 0, "figure": null, "explanation": "Lệnh chia cột báo cho đoạn văn bản nằm ở Tab Page Layout -> nhóm Page Setup -> Columns."}, {"num": 94, "topic": 6, "question": "Sử dụng các mẫu chia cột do word gợi ý sẵn, ta chọn mục nào? (Hình I4)", "options": ["Presets.", "Width and spacing.", "Equal column width.", "Không có đáp án đúng."], "answer": 0, "figure": "Hình I4", "explanation": "Khung Presets ở trên cùng hộp thoại Columns (Hình I4) chứa các mẫu chia cột có sẵn của Word (One, Two, Three, Left, Right)."}, {"num": 95, "topic": 6, "question": "Nêu thao tác chia cột văn bản để có kết quả giống như đoạn 1. Ta chọn văn bản, Tab Page Layout chọn Columns\\ More Columns, sau đó? (Hình I4)", "options": ["Mục Number of columns gõ 2.", "Mục Number of columns gõ 2, tích kiểm vào mục Line between.", "Mục Number of columns gõ 2, tại Presets chọn Right.", "Mục Number of columns gõ 2, tại Presets chọn Left."], "answer": 0, "figure": "Hình I4", "explanation": "Đoạn 1 được chia đều thành 2 cột không có đường kẻ giữa, tương ứng đặt Number of columns = 2 (không tích Line between)."}, {"num": 96, "topic": 5, "question": "Tại bảng 1, muốn tách ô A1 thành 3 ô, ta thao tác như thế nào? (Hình I5)", "options": ["Đặt con trỏ chuột tại vị trí ô A1, chọn công cụ 12", "Đặt con trỏ chuột tại vị trí ô A1, click chuột phải chọn split cells", "Đặt con trỏ chuột tại vị trí ô A1, chọn Tab Layout trong thanh Table\\ split cells", "Tất cả các phương án đều đúng."], "answer": 3, "figure": "Hình I5", "explanation": "Để tách ô trong bảng thành nhiều ô (Split Cells), có thể nhấn nút số 12 trên Ribbon, nhấp chuột phải chọn Split Cells hoặc vào Table Tools Layout -> Split Cells."}, {"num": 97, "topic": 5, "question": "Tại bảng 1, muốn đổ màu nền cho ô B1, ta thao tác? (Hình I5)", "options": ["Đặt con trỏ chuột tại vị trí ô B1, chọn Tab Design trong thanh Table\\ chọn Shading", "Đặt con trỏ chuột tại vị trí ô B1, click chuột phải chọn Border and Shading\\ chọn Shading", "Cả 2 phương trên đều đúng", "Không có phương án đúng"], "answer": 2, "figure": "Hình I5", "explanation": "Đổ màu nền ô bảng thực hiện qua Tab Design -> Shading hoặc chuột phải chọn Borders and Shading -> thẻ Shading."}, {"num": 98, "topic": 5, "question": "Tại bảng 1, muốn sắp xếp cột ĐTB HK1 tăng dần hoặc giảm dần, ta thao tác thế nào? (Hình I5)", "options": ["Chọn vùng dữ liệu, hình 1 chọn công cụ 16.", "Chọn vùng dữ liệu, hình 1 chọn công cụ 17.", "Cả ba đáp án đều đúng", "Chọn vùng dữ liệu, hình 1 chọn công cụ 15."], "answer": 1, "figure": "Hình I5", "explanation": "Công cụ số 17 (biểu tượng A-Z mũi tên xuống) là Sort, dùng để sắp xếp cột điểm tăng dần hoặc giảm dần."}, {"num": 99, "topic": 5, "question": "Tại bảng 1, muốn căn chỉnh lề cho văn bản trong bảng ta chọn công cụ nào trong hình 1? (Hình I5)", "options": ["Công cụ số 10.", "Công cụ số 11.", "Công cụ số 14.", "Công cụ số 15."], "answer": 2, "figure": "Hình I5", "explanation": "Nhóm lưới 9 ô vuông ở vị trí số 14 (Alignment) dùng để căn chỉnh lề văn bản bên trong ô bảng (trái/giữa/phải, trên/giữa/dưới)."}, {"num": 100, "topic": 5, "question": "Hình trên, nếu ta tích chọn mục Ascending thì dữ liệu sẽ được sắp xếp thế nào? (Hình O1)", "options": ["Dữ liệu được sắp xếp tăng dần.", "Dữ liệu được sắp xếp giảm dần.", "Sắp xếp dữ liệu tùy ý và sắp xếp cả dòng văn bản tiêu đề.", "Sắp xếp dữ liệu tùy ý và không sắp xếp cả dòng văn bản tiêu đề."], "answer": 0, "figure": "Hình O1", "explanation": "Trong hộp thoại Sort (Hình O1), Ascending nghĩa là sắp xếp tăng dần (từ nhỏ đến lớn / A->Z), còn Descending là giảm dần."}, {"num": 101, "topic": 5, "question": "Muốn dòng đầu tiên – dòng tiêu đề, không bị sắp xếp cùng với dữ liệu trong bảng, ta chọn vùng dữ liệu muốn sắp xếp, sau đó ta chọn mục nào? (Hình O1)", "options": ["Ascending", "Descending", "Header row", "No header row"], "answer": 2, "figure": "Hình O1", "explanation": "Chọn 'Header row' ở mục My list has để Word hiểu hàng đầu tiên là tiêu đề cột và giữ nguyên không trộn lẫn vào dữ liệu khi sắp xếp."}, {"num": 102, "topic": 5, "question": "Khi không kẻ đường viền cho bảng, để hiện đường lưới trong bảng ta thực hiện như thế nào?", "options": ["Tab Table Tools\\ Tab Layout\\ View Gridlines trong nhóm Table", "Tab Table Tools\\ Tab Design\\ View Gridlines trong nhóm Table", "Tab Insert\\ View Gridlines trong nhóm Table", "Tab View\\ View Gridlines trong nhóm Table"], "answer": 0, "figure": null, "explanation": "Khi bảng không có viền, bật đường lưới mờ hỗ trợ căn chỉnh tại Table Tools -> Tab Layout -> nhóm Table -> View Gridlines."}, {"num": 103, "topic": 7, "question": "Để chèn hộp văn bản vào Word, ta chọn công cụ nào? (Hình K1)", "options": ["Công cụ số 2", "Công cụ số 4", "Công cụ số 6", "Công cụ số 7"], "answer": 2, "figure": "Hình K1", "explanation": "Công cụ số 6 có biểu tượng Text Box, dùng để chèn hộp văn bản vào tài liệu Word."}, {"num": 104, "topic": 7, "question": "Nêu thao tác thực hiện vẽ hình tròn? (Hình K1)", "options": ["Vào 3 chọn hình tròn, vào Shape Outline chọn màu đỏ, vào 3-D Effect chọn hiệu ứng.", "Vào 3 chọn hình tròn, vào Shape Fill chọn màu đỏ, vào Shadow Effects chọn hiệu ứng.", "Vào 4 chọn hình tròn, vào Shape Fill chọn màu đỏ, vào 3-D Effect chọn hiệu ứng.", "Vào 3 chọn hình tròn, vào Shape Fill chọn màu đỏ, vào 3-D Effect chọn hiệu ứng."], "answer": 1, "figure": "Hình K1", "explanation": "Theo ngân hàng đề gốc (in đậm phương án B), chọn từ Shapes (3) -> tô màu đỏ Shape Fill -> áp hiệu ứng Shadow Effects. Tuy nhiên xem kỹ Hình K1, hình tròn đỏ thực tế có hiệu ứng khối 3-D Effects.", "warning": "Lưu ý đối chiếu: Tài liệu gốc in đậm lựa chọn 'Shadow Effects' (giữ nguyên để bạn ôn đúng ngân hàng đề), nhưng nhìn trực quan Hình K1 thì hình tròn đỏ thực tế đang dùng hiệu ứng khối '3-D Effects' (hình vuông vàng mới dùng 'Shadow Effects'). Nên hỏi lại giảng viên nếu đi thi gặp câu này."}, {"num": 105, "topic": 7, "question": "Chọn Shadow Effects máy sẽ áp dụng hiệu ứng gì cho hình? (Hình K1)", "options": ["Hiệu ứng bóng đổ", "Hiệu ứng 3 - D", "Đổ màu nền cho hình", "Tạo màu đường viền cho hình"], "answer": 0, "figure": "Hình K1", "explanation": "Shadow Effects (biểu tượng đổ bóng) dùng để tạo hiệu ứng bóng đổ cho đối tượng đồ họa Shape."}, {"num": 106, "topic": 7, "question": "Khi thực hiện các thao tác sau đây: vào 3 chọn hình vuông, vào Shape Fill chọn màu đỏ, vào Shadow Effect chọn hiệu ứng. Kết quả sẽ cho ta hình nào? (Hình K1)", "options": ["Hình vuông.", "Hình tròn.", "Hình ngôi sao.", "Không có đáp án đúng."], "answer": 3, "figure": "Hình K1", "explanation": "Trong Hình K1, hình vuông được tô nền màu VÀNG (không phải màu đỏ như câu hỏi nêu), nên không có hình nào khớp mô tả -> chọn Không có đáp án đúng."}, {"num": 107, "topic": 7, "question": "Để lật hình theo chiều dọc, tại hình 3 ta chọn? (Hình K2)", "options": ["Rotate Left.", "Rotate Right.", "Flip Horizontal.", "Flip Vertical."], "answer": 3, "figure": "Hình K2", "explanation": "Flip Vertical lật ngược hình theo chiều dọc (trên <-> dưới); Flip Horizontal lật theo chiều ngang (trái <-> phải)."}, {"num": 108, "topic": 7, "question": "Mục Align Middle ở hình 4 có chức năng? (Hình K2)", "options": ["Căn các hình thẳng hàng bên trái.", "Căn các hình thẳng hàng bên phải.", "Căn các hình thẳng hàng ở giữa theo chiều ngang.", "Căn các hình thẳng hàng ở giữa theo chiều dọc."], "answer": 3, "figure": "Hình K2", "explanation": "Align Middle căn các hình thẳng hàng ở chính giữa theo phương dọc (giữa trên-dưới); Align Center mới căn giữa theo chiều ngang."}, {"num": 109, "topic": 7, "question": "Muốn đưa hình tròn lên trên cùng, tại hình 1 ta chọn? (Hình K2)", "options": ["Bring Forward.", "Bring in Front of Text", "Bring to Front.", "Không có đáp án đúng."], "answer": 2, "figure": "Hình K2", "explanation": "Để đưa một hình đang bị che (hình tròn ở lớp dưới cùng) lên lớp trên cùng vượt qua tất cả các hình khác trong một lần, chọn Bring to Front."}, {"num": 110, "topic": 7, "question": "Muốn đưa hình vuông lên trên cùng, tại hình 1 ta chọn? (Hình K2)", "options": ["Bring Forward.", "Bring to Front.", "Không có đáp án đúng.", "Cả hai đáp án đều đúng."], "answer": 3, "figure": "Hình K2", "explanation": "Hình vuông hiện chỉ nằm ngay dưới hình ngôi sao (lớp trên cùng), nên chọn Bring Forward (tiến lên 1 lớp) hay Bring to Front (lên trên cùng) đều đưa hình vuông lên trên cùng."}, {"num": 111, "topic": 7, "question": "Để nhóm các đối tượng đồ họa thành một nhóm, ta thực hiện thế nào?", "options": ["Chọn các đối tượng, vào Draw Tools Format\\ nhóm Arrange\\ Group\\ Ungroup.", "Chọn các đối tượng, vào Draw Tools Format\\ nhóm Arrange\\ Group\\ Group.", "Chọn các đối tượng, vào Draw Tools Format\\ nhóm Arrange\\ Group\\ Regroup.", "Không có phương án đúng."], "answer": 1, "figure": null, "explanation": "Sau khi chọn nhiều đối tượng, vào Drawing Tools Format -> nhóm Arrange -> Group -> Group để gộp thành một nhóm duy nhất."}, {"num": 112, "topic": 7, "question": "Để trộn và gửi thư theo mẫu sẵn có ta thực hiện?", "options": ["Mailings/ Start Mail Merge, nhắp chọn Mail Merge wizard", "Insert/ Start Mail Merge, nhắp chọn Mail Merge wizard", "View/ Start Mail Merge, nhắp chọn Mail Merge wizard", "Edit/ Start Mail Merge, nhắp chọn Mail Merge wizard"], "answer": 0, "figure": null, "explanation": "Trộn thư theo trình hướng dẫn từng bước sẵn có: vào Tab Mailings -> Start Mail Merge -> Step-by-Step Mail Merge Wizard."}, {"num": 113, "topic": 7, "question": "Để trộn thư và gửi thư hàng loạt, ta thực hiện?", "options": ["Mailings/ Start Mail Merge, nhắp chọn Envelopes/ thao tác theo chỉ dẫn.", "Mailings/ Start Mail Merge, nhắp chọn Letters/ thao tác theo chỉ dẫn.", "Insert/ Start Mail Merge, nhắp chọn Envelopes/ thao tác theo chỉ dẫn.", "Mailings/ Select Recipients, nhắp chọn Letters/ thao tác theo chỉ dẫn"], "answer": 1, "figure": null, "explanation": "Trộn thư và gửi thư hàng loạt (Letters): vào Tab Mailings -> Start Mail Merge -> Letters và làm theo chỉ dẫn."}, {"num": 114, "topic": 7, "question": "Để tạo bì thư và nhãn, ta thực hiện?", "options": ["Mailings/ Start Mail Merge, nhắp chọn Envelopes/ thao tác theo chỉ dẫn.", "Mailings/ Start Mail Merge, nhắp chọn Letters/ thao tác theo chỉ dẫn.", "Insert/ Start Mail Merge, nhắp chọn Envelopes/ thao tác theo chỉ dẫn.", "Mailings/ Select Recipients, nhắp chọn Letters/ thao tác theo chỉ dẫn."], "answer": 0, "figure": null, "explanation": "Tạo bì thư và nhãn trộn: vào Tab Mailings -> Start Mail Merge -> Envelopes (hoặc Labels) rồi làm theo chỉ dẫn."}];
 
   const STORAGE_KEY = "tin_hoc_1_qz_progress_v1";
+
+  const ACTIVE_SESSION_KEY = STORAGE_KEY + "_active_session_v1";
+
+  function saveActiveSession() {
+    if (!quizSession || !quizSession.items || !quizSession.items.length) return;
+    try {
+      const selEl = document.getElementById("scope-select");
+      const optEl = selEl && selEl.selectedOptions && selEl.selectedOptions[0];
+      const payload = {
+        savedAt: Date.now(),
+        index: quizSession.index || 0,
+        streak: quizSession.streak || 0,
+        elapsedSec: quizSession.elapsedSec || 0,
+        shuffleQ: !!quizSession.shuffleQ,
+        shuffleOpt: !!quizSession.shuffleOpt,
+        lastScope: quizSession.lastScope || "all",
+        scopeLabel: quizSession.scopeLabel || (optEl ? optEl.textContent : "Bài ôn tập"),
+        items: quizSession.items.map((it) => ({
+          num: it.q.num,
+          order: it.order || it.q.options.map((_, i) => i),
+          sel: it.selectedDisplayIdx
+        }))
+      };
+      localStorage.setItem(ACTIVE_SESSION_KEY, JSON.stringify(payload));
+    } catch (_) {}
+  }
+
+  function loadSavedSession() {
+    try {
+      const raw = localStorage.getItem(ACTIVE_SESSION_KEY);
+      if (!raw) return null;
+      const saved = JSON.parse(raw);
+      if (!saved || !Array.isArray(saved.items) || !saved.items.length) return null;
+      const byNum = new Map(QUESTIONS.map((q) => [q.num, q]));
+      if (!saved.items.every((it) => byNum.has(it.num))) return null;
+      let answered = 0, right = 0, wrong = 0;
+      saved.items.forEach((it) => {
+        const q = byNum.get(it.num);
+        if (it.sel !== null && it.sel !== undefined) {
+          answered += 1;
+          const ord = Array.isArray(it.order) && it.order.length === q.options.length
+            ? it.order
+            : q.options.map((_, i) => i);
+          if (ord.indexOf(q.answer) === it.sel) right += 1;
+          else wrong += 1;
+        }
+      });
+      if (answered >= saved.items.length) return null;
+      return { saved, total: saved.items.length, answered, right, wrong };
+    } catch (_) {
+      return null;
+    }
+  }
+
+
+  function recordLastRun(status) {
+    if (!quizSession || !quizSession.items || !quizSession.items.length) return;
+    let answered = 0, right = 0, wrong = 0;
+    quizSession.items.forEach((it) => {
+      if (it.selectedDisplayIdx !== null) {
+        answered += 1;
+        if (it.selectedDisplayIdx === it.displayAnswer) right += 1;
+        else wrong += 1;
+      }
+    });
+    const total = quizSession.items.length;
+    store.lastRun = {
+      at: Date.now(),
+      status: status || "done",
+      scopeLabel: quizSession.scopeLabel || "Bài ôn tập",
+      answered,
+      total,
+      right,
+      wrong,
+      score: total ? Number(((right / total) * 10).toFixed(1)) : 0,
+      elapsedSec: quizSession.elapsedSec || 0
+    };
+    saveStore();
+  }
+
+  function clearSavedSession() {
+    try { localStorage.removeItem(ACTIVE_SESSION_KEY); } catch (_) {}
+    const b = document.getElementById("resume-cover-banner");
+    if (b) b.classList.add("hidden");
+  }
+
+  function restoreSavedSession(saved) {
+    clearQuizTimers();
+    const byNum = new Map(QUESTIONS.map((q) => [q.num, q]));
+    const items = saved.items.map((it) => {
+      const q = byNum.get(it.num);
+      const order = Array.isArray(it.order) && it.order.length === q.options.length
+        ? it.order
+        : q.options.map((_, i) => i);
+      const built = {
+        q,
+        order,
+        displayOptions: order.map((origIdx) => q.options[origIdx]),
+        displayAnswer: order.indexOf(q.answer),
+        selectedDisplayIdx: (it.sel === null || it.sel === undefined) ? null : it.sel
+      };
+      if (q.optionsHtml) {
+        built.displayOptionsHtml = order.map((origIdx) => q.optionsHtml[origIdx] || null);
+      }
+      return built;
+    });
+    const safeIdx = Math.max(0, Math.min(saved.index || 0, items.length - 1));
+    quizSession = {
+      items,
+      index: safeIdx,
+      streak: saved.streak || 0,
+      elapsedSec: saved.elapsedSec || 0,
+      timerId: null,
+      autoNextTimerId: null,
+      overlayTimerId: null,
+      shuffleQ: !!saved.shuffleQ,
+      shuffleOpt: !!saved.shuffleOpt,
+      lastScope: saved.lastScope || "all",
+      scopeLabel: saved.scopeLabel || "Bài ôn tập"
+    };
+    document.getElementById("quiz-timer").textContent = formatTime(quizSession.elapsedSec);
+    quizSession.timerId = setInterval(() => {
+      quizSession.elapsedSec += 1;
+      document.getElementById("quiz-timer").textContent = formatTime(quizSession.elapsedSec);
+    }, 1000);
+    updateQuizTopBarToggles();
+    showScreen("quiz");
+    renderCurrentQuizQuestion();
+    saveActiveSession();
+  }
+
+  function checkAndPromptResume(showModalOnLoad) {
+    const info = loadSavedSession();
+    const banner = document.getElementById("resume-cover-banner");
+    const modal = document.getElementById("resume-modal");
+    if (!info) {
+      if (banner) banner.classList.add("hidden");
+      if (modal) modal.classList.add("hidden");
+      return;
+    }
+    const curQ = Math.min(info.saved.index + 1, info.total);
+    const summaryHtml =
+      `<div><strong>${escHtml(info.saved.scopeLabel || "Bài ôn tập")}</strong></div>` +
+      `<div>Đang dừng ở: <strong>Câu ${curQ}/${info.total}</strong> • Đã làm: <strong>${info.answered}/${info.total} câu</strong></div>` +
+      `<div>Kết quả tạm: <strong style="color:var(--green)">✓ ${info.right} đúng</strong> • <strong style="color:var(--red)">✕ ${info.wrong} sai</strong> • ⏱ ${formatTime(info.saved.elapsedSec || 0)}</div>`;
+
+    if (banner) {
+      banner.innerHTML =
+        `<div class="resume-cover-text">📌 <strong>Đang làm dở Câu ${curQ}/${info.total}</strong> (${info.answered} đã làm • ✓ ${info.right} / ✕ ${info.wrong})</div>` +
+        `<div class="resume-cover-btns">` +
+        `<button type="button" class="btn-resume-sm" id="btn-banner-resume">▶ Học tiếp</button>` +
+        `<button type="button" class="btn-resume-sm is-clear" id="btn-banner-clear">✕ Xóa</button>` +
+        `</div>`;
+      banner.classList.remove("hidden");
+      document.getElementById("btn-banner-resume").addEventListener("click", () => {
+        const fresh = loadSavedSession();
+        if (fresh) restoreSavedSession(fresh.saved);
+      });
+      document.getElementById("btn-banner-clear").addEventListener("click", () => {
+        clearSavedSession();
+      });
+    }
+
+    if (showModalOnLoad && modal) {
+      document.getElementById("resume-modal-info").innerHTML = summaryHtml;
+      modal.classList.remove("hidden");
+    }
+  }
+
+  (function bindResumeControls() {
+    const modal = document.getElementById("resume-modal");
+    if (!modal) return;
+    document.getElementById("btn-resume-continue").addEventListener("click", () => {
+      modal.classList.add("hidden");
+      const info = loadSavedSession();
+      if (info) restoreSavedSession(info.saved);
+    });
+    document.getElementById("btn-resume-restart").addEventListener("click", () => {
+      clearSavedSession();
+      modal.classList.add("hidden");
+    });
+    document.getElementById("btn-resume-later").addEventListener("click", () => {
+      modal.classList.add("hidden");
+    });
+    window.addEventListener("pagehide", () => {
+      const qs = document.getElementById("screen-quiz");
+      if (qs && !qs.classList.contains("hidden")) saveActiveSession();
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") {
+        const qs = document.getElementById("screen-quiz");
+        if (qs && !qs.classList.contains("hidden")) saveActiveSession();
+      }
+    });
+  })();
+
   const LABELS = ["A", "B", "C", "D", "E"];
 
   // Persistent progress
@@ -1441,6 +1768,7 @@
   }
 
   function applyThemeUI() {
+    try { const pt = localStorage.getItem("ontap_portal_theme_v1"); if (pt === "dark" || pt === "light") store.darkCard = (pt === "dark"); } catch (_) {}
     document.body.classList.toggle("dark-card", !!store.darkCard);
     const labelFull = store.darkCard ? "☀️ Giao diện sáng" : "🌙 Giao diện tối";
     const iconOnly = store.darkCard ? "☀️" : "🌙";
@@ -1453,6 +1781,7 @@
 
   function toggleTheme() {
     store.darkCard = !store.darkCard;
+    try { localStorage.setItem("ontap_portal_theme_v1", store.darkCard ? "dark" : "light"); } catch (_) {}
     saveStore();
     applyThemeUI();
   }
@@ -1513,6 +1842,7 @@
       `<option value="all">Toàn bộ 108 câu (đủ tài liệu)</option>`,
       `<option value="30">Thi nhanh 30 câu (ngẫu nhiên)</option>`,
       `<option value="50">Thi thử 50 câu (ngẫu nhiên)</option>`,
+      `<option value="unmastered">Chỉ câu chưa thuộc (${QUESTIONS.filter((q) => !store.mastered[q.num]).length} câu)</option>`,
       `<option value="mistakes">Chỉ câu từng làm sai (${mistakeCount} câu)</option>`,
       `<option value="starred">Chỉ câu đã gắn sao ⭐ (${starredCount} câu)</option>`
     ];
@@ -1616,6 +1946,7 @@
       const displayAnswer = order.indexOf(q.answer);
       return {
         q,
+        order,
         displayOptions,
         displayAnswer,
         selectedDisplayIdx: null
@@ -1635,7 +1966,8 @@
       overlayTimerId: null,
       shuffleQ,
       shuffleOpt,
-      lastScope: scopeTag
+      lastScope: scopeTag,
+      scopeLabel: (document.getElementById("scope-select") && document.getElementById("scope-select").selectedOptions[0]) ? document.getElementById("scope-select").selectedOptions[0].textContent : "Bài ôn tập"
     };
     document.getElementById("quiz-timer").textContent = "00:00";
     quizSession.timerId = setInterval(() => {
@@ -1789,6 +2121,7 @@
       store.mistakes[item.q.num] = true;
     }
     saveStore();
+    saveActiveSession();
     playTone(isCorrect);
 
     // Re-render options + explanation cleanly
@@ -1827,6 +2160,7 @@
     if (quizSession.index < quizSession.items.length - 1) {
       quizSession.index += 1;
       renderCurrentQuizQuestion();
+      saveActiveSession();
     } else {
       finishQuizSession();
     }
@@ -1836,11 +2170,14 @@
     if (quizSession.index > 0) {
       quizSession.index -= 1;
       renderCurrentQuizQuestion();
+      saveActiveSession();
     }
   }
 
   function finishQuizSession() {
     clearQuizTimers();
+    recordLastRun("done");
+    clearSavedSession();
     showScreen("result");
     renderResultScreen("all");
   }
@@ -2212,6 +2549,12 @@
     } else if (scope === "50") {
       pool = shuffleArray(QUESTIONS).slice(0, 50);
       forceShuffleQ = false;
+    } else if (scope === "unmastered") {
+      pool = QUESTIONS.filter((q) => !store.mastered[q.num]);
+      if (pool.length === 0) {
+        alert("Tuyệt vời! Bạn đã thuộc hết toàn bộ câu hỏi trong bộ đề này.");
+        return;
+      }
     } else if (scope === "mistakes") {
       pool = QUESTIONS.filter((q) => !!store.mistakes[q.num]);
       if (pool.length === 0) {
@@ -2233,9 +2576,11 @@
   });
 
   document.getElementById("btn-quiz-home").addEventListener("click", () => {
+    saveActiveSession();
     clearQuizTimers();
     refreshStartScreen();
     showScreen("start");
+    checkAndPromptResume(false);
   });
   document.getElementById("btn-result-home").addEventListener("click", () => {
     refreshStartScreen();
@@ -2465,7 +2810,9 @@
   applyThemeUI();
   refreshStartScreen();
   showScreen("start");
+  checkAndPromptResume(true);
 })();
 </script>
+
 </body>
 </html>

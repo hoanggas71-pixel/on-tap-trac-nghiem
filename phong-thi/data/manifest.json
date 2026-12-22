@@ -1,0 +1,161 @@
+[
+  {
+    "slug": "on-trr-2026",
+    "name": "Môn Toán — Ôn Cuối Kỳ 1 (On-TRR-2026)",
+    "shortName": "Toán (On-TRR-2026)",
+    "icon": "📐",
+    "hasParts": true,
+    "parts": [
+      {
+        "value": "part:1",
+        "label": "Bài 1: Toán Rời Rạc (100 câu)"
+      },
+      {
+        "value": "part:2",
+        "label": "Bài 2: Lý Thuyết Đồ Thị (100 câu)"
+      },
+      {
+        "value": "part:3",
+        "label": "Bài 3: Đại Số + Giải Tích + XSTK (150 câu)"
+      }
+    ],
+    "total": 350,
+    "topics": [
+      {
+        "index": 0,
+        "name": "Bài 1 — Toán Rời Rạc (Phần 1)",
+        "count": 100
+      },
+      {
+        "index": 1,
+        "name": "Bài 2 — Lý Thuyết Đồ Thị (Phần 2)",
+        "count": 100
+      },
+      {
+        "index": 2,
+        "name": "Bài 3A — Đại Số Tuyến Tính (Phần 3)",
+        "count": 50
+      },
+      {
+        "index": 3,
+        "name": "Bài 3B — Giải Tích (Phần 3)",
+        "count": 50
+      },
+      {
+        "index": 4,
+        "name": "Bài 3C — Xác Suất Thống Kê (Phần 3)",
+        "count": 50
+      }
+    ]
+  },
+  {
+    "slug": "photoshop-cuoi-ky",
+    "name": "Môn Photoshop — Ôn Cuối Kỳ 1 (ĐHMT)",
+    "shortName": "Photoshop (ĐHMT)",
+    "icon": "🎨",
+    "hasParts": false,
+    "total": 227,
+    "topics": [
+      {
+        "index": 0,
+        "name": "Nhóm A — Đồ họa & Khởi đầu Photoshop",
+        "count": 44
+      },
+      {
+        "index": 1,
+        "name": "Nhóm B — Vùng chọn, Layer, Chữ & Màu",
+        "count": 112
+      },
+      {
+        "index": 2,
+        "name": "Nhóm C — Pen Tool, Bộ lọc & Chấm sửa",
+        "count": 71
+      }
+    ]
+  },
+  {
+    "slug": "phap-luat-dai-cuong",
+    "name": "Pháp Luật Đại Cương — Ôn Cuối Kỳ 1 (K31)",
+    "shortName": "Pháp Luật Đại Cương",
+    "icon": "⚖️",
+    "hasParts": false,
+    "total": 150,
+    "topics": [
+      {
+        "index": 0,
+        "name": "I. Lý luận chung về Nhà nước",
+        "count": 14
+      },
+      {
+        "index": 1,
+        "name": "II. Lý luận chung về Pháp luật",
+        "count": 9
+      },
+      {
+        "index": 2,
+        "name": "III. Hệ thống PL Việt Nam & Các ngành luật cơ bản",
+        "count": 37
+      },
+      {
+        "index": 3,
+        "name": "IV. Luật Phòng, chống tham nhũng",
+        "count": 20
+      },
+      {
+        "index": 4,
+        "name": "V. Quyền con người (Quốc tế và Việt Nam)",
+        "count": 70
+      }
+    ]
+  },
+  {
+    "slug": "tin-hoc-1",
+    "name": "Tin Học 1 — Ôn Cuối Kỳ 1 (Windows & Word)",
+    "shortName": "Tin Học 1",
+    "icon": "💻",
+    "hasParts": false,
+    "total": 108,
+    "topics": [
+      {
+        "index": 0,
+        "name": "Dữ liệu, Thông tin & Hệ đếm",
+        "count": 20
+      },
+      {
+        "index": 1,
+        "name": "Phần cứng & Hệ điều hành Windows",
+        "count": 16
+      },
+      {
+        "index": 2,
+        "name": "Bảng mã, Font chữ & Cơ bản Word",
+        "count": 11
+      },
+      {
+        "index": 3,
+        "name": "Soạn thảo, Phím tắt & Tìm kiếm Word",
+        "count": 13
+      },
+      {
+        "index": 4,
+        "name": "Định dạng văn bản & Header/Footer",
+        "count": 13
+      },
+      {
+        "index": 5,
+        "name": "Bảng biểu (Table) & Sắp xếp",
+        "count": 12
+      },
+      {
+        "index": 6,
+        "name": "Trang in, Chia cột & Căn lề",
+        "count": 11
+      },
+      {
+        "index": 7,
+        "name": "Đồ họa (Shapes) & Trộn thư (Mail Merge)",
+        "count": 12
+      }
+    ]
+  }
+]
