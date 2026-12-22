@@ -157,5 +157,25 @@
         "count": 12
       }
     ]
+  },
+  {
+    "slug": "lich-su-dang",
+    "name": "Lịch Sử Đảng — Tài liệu từ bài kiểm tra (120 câu)",
+    "shortName": "Lịch Sử Đảng (Tài liệu kiểm tra)",
+    "icon": "🏛️",
+    "hasParts": false,
+    "total": 120,
+    "topics": [
+      {
+        "index": 0,
+        "name": "Nhóm Trung Bình",
+        "count": 70
+      },
+      {
+        "index": 1,
+        "name": "Nhóm Khó",
+        "count": 50
+      }
+    ]
   }
 ]
