@@ -1515,7 +1515,7 @@
     }
   });
   // ==================== ONCE-PER-DEVICE CHANGELOG & PER-SECTION GUIDE MODALS ====================
-  const CHANGELOG_KEY = "ontap_changelog_seen_v2026_12_22";
+  const CHANGELOG_KEY = "ontap_changelog_seen_v2026_12_22_r2";
   const SECTION_GUIDES = {
     "on-trr-2026": {
       eyebrow: "Hướng dẫn nhanh • Toán",
@@ -1557,9 +1557,9 @@
       eyebrow: "Hướng dẫn nhanh • Phòng Thi Nhóm",
       title: "🏆 Phòng Thi Nhóm (2–5 người)",
       items: [
-        ["🔑", "<strong>Tạo & vào phòng:</strong> Tạo phòng lấy mã 6 ký tự (hoặc gửi link mời). Tối đa 5 người làm chung 1 đề trộn."],
-        ["📊", "<strong>Xem điểm & xem bài bạn:</strong> Ai nộp bài sẽ hiện điểm & số câu đúng ngay; nộp xong chọn từng người để xem chi tiết bài làm."],
-        ["💬", "<strong>Chat tròn & thu phóng:</strong> Dùng bong bóng chat tròn ở góc trái để nhắn cả phòng hoặc riêng từng người (nút ở góc phải trên cùng để phóng to/thu nhỏ)."]
+        ["🔑", "<strong>Tạo &amp; vào phòng:</strong> Tạo phòng lấy mã 6 ký tự hoặc gửi link mời. Chủ phòng nộp xong có thể về phòng chờ chỉnh ván sau mà không cưỡng chế người đang làm."],
+        ["👁️", "<strong>Xem bài trực tiếp:</strong> Nộp xong xem ngay điểm &amp; số câu đúng; bấm xem góc nhìn trực tiếp người đang làm (chỉ xem, không can thiệp) hoặc đổi người xem."],
+        ["💬", "<strong>Bong bóng chat Messenger / Zalo:</strong> Bong bóng tròn tách riêng từng người &amp; Cả phòng, có badge đỏ + xem trước tin, thu phóng &amp; kéo thả tự do."]
       ]
     }
   };
@@ -1623,10 +1623,11 @@
             eyebrow: "✨ Có gì mới • Cập nhật web",
             title: "Chào mừng đến với bản nâng cấp Ôn Thi Cuối Kỳ 1",
             items: [
-              ["🎨", "<strong>12 giao diện &amp; nền động mượt:</strong> Đủ Mưa Anh Đào, Đại Dương, Cực Quang, Đêm Mưa Lofi, Cyberpunk, Liquid Glass… cùng <strong>Pixel Quest vàng ấm</strong>."],
-              ["🏆", "<strong>Phòng Thi Nhóm mới:</strong> Khi bạn cùng phòng nộp bài sẽ hiện điểm &amp; số câu đúng ngay; nộp xong chọn xem chi tiết bài làm của từng người."],
-              ["💬", "<strong>Bong bóng chat tròn trực tiếp:</strong> Nhắn cả phòng hoặc chat riêng 1-1 ngay trong lúc thi, có nút <strong>thu phóng</strong> ở góc phải trên cùng."],
-              ["💾", "<strong>Tự động lưu bài làm dở:</strong> Thoát giữa chừng sẽ hỏi <em>Học tiếp</em> / <em>Làm mới</em>, kèm sao lưu tiến độ XP cho 4 môn (835 câu)."]
+              ["🎨", "<strong>12 giao diện &amp; nền động mượt:</strong> Đêm Trăng, Anh Đào, Đại Dương, Cực Quang, Đêm Mưa Lofi, Cyberpunk, Liquid Glass, <strong>Pixel Quest vàng ấm</strong>… kèm Sáng/Tối và vẫn thi chung phòng bình thường dù khác giao diện."],
+              ["👁️", "<strong>Phòng Thi Nhóm — Xem bài trực tiếp:</strong> Ai nộp xong xem ngay điểm &amp; số câu đúng; chọn xem góc nhìn trực tiếp người đang làm (chỉ xem, không can thiệp), đổi người xem hoặc mở chat ngay."],
+              ["💬", "<strong>Bong bóng chat kiểu Messenger / Zalo:</strong> Tách riêng bong bóng tròn từng người &amp; Cả phòng, có badge đỏ + xem trước tin, tách sạch tin riêng khỏi mục Tất cả, thu phóng &amp; kéo thả tự do."],
+              ["⚙️", "<strong>Chủ phòng chỉnh ván sau không cưỡng chế:</strong> Nộp xong có thể về phòng chờ chỉnh môn/số câu/chế độ cho ván sau mà không đá người đang làm ra khỏi bài; chỉ mở bắt đầu ván mới khi cả phòng đã nộp xong."],
+              ["💾", "<strong>Tự lưu bài làm dở &amp; hướng dẫn nhanh:</strong> Thoát giữa chừng sẽ hỏi <em>Học tiếp / Làm mới</em>, cộng thêm hướng dẫn ngắn lần đầu khi vào từng mục."]
             ],
             note: "Thông báo này chỉ hiện 1 lần trên thiết bị này.",
             btnLabel: "Bắt đầu ôn tập"
