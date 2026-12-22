@@ -816,6 +816,21 @@
     padding: 16px;
   }
   .lightbox img { max-width: 96vw; max-height: 90vh; border-radius: 10px; background: #ffffff; }
+
+  /* ===== CLEAN THEME CASCADE END-OVERRIDES (NO PIXEL/DARK LEAKS) ===== */
+  body.ui-studio, body.ui-moonlight, body.ui-calm, body.ui-sakura, body.ui-glass {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  body.ui-studio .mode-tab.active, body.ui-moonlight .mode-tab.active, body.ui-calm .mode-tab.active, body.ui-sakura .mode-tab.active, body.ui-glass .mode-tab.active {
+    background: var(--opt-hover-bg);
+    border-color: var(--qz-accent);
+    color: var(--text-main);
+  }
+  body.ui-pixel .panel-card { border: 3px solid var(--px-ink); box-shadow: 5px 5px 0 var(--px-shadow); }
+  body.ui-pixel .pill-btn { border: 2.5px solid var(--px-ink); box-shadow: 3px 3px 0 var(--px-shadow); font-family: "Chakra Petch", sans-serif; }
+  body.ui-pixel .btn-main { border: 3px solid #1b1f2a; box-shadow: inset 2px 2px 0 rgba(255,255,255,0.3), 4px 4px 0 var(--px-shadow); font-family: "Chakra Petch", sans-serif; }
+  body.ui-pixel .live-board-pill { background: #1f2438; color: #fcc419; border: 3px solid #1b1f2a; box-shadow: 4px 4px 0 #1b1f2a; }
+  body.ui-pixel .live-board-panel { border: 3px solid var(--px-ink); box-shadow: 5px 5px 0 var(--px-shadow); }
 </style>
 </head>
 <body>

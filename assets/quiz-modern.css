@@ -593,10 +593,39 @@ body.ui-moonlight .part-card-btn.active, body.ui-calm .part-card-btn.active, bod
   box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.14) !important;
 }
 body.ui-moonlight .btn-start-main { background: linear-gradient(135deg, #4f46e5, #6366f1) !important; color: #ffffff !important; border: none !important; border-radius: 14px !important; box-shadow: 0 6px 20px rgba(15, 23, 42, 0.25) !important; }
+body.ui-moonlight .btn-start-main:hover { background: linear-gradient(135deg, #4338ca, #4f46e5) !important; }
 body.ui-calm .btn-start-main { background: #2d6a4f !important; color: #ffffff !important; border: none !important; border-radius: 14px !important; box-shadow: 0 6px 20px rgba(27, 67, 50, 0.2) !important; }
 body.ui-calm .btn-start-main:hover { background: #1b4332 !important; }
 body.ui-sakura .btn-start-main { background: linear-gradient(135deg, #db2777, #ec4899) !important; color: #ffffff !important; border: none !important; border-radius: 14px !important; box-shadow: 0 6px 20px rgba(219, 39, 119, 0.25) !important; }
+body.ui-sakura .btn-start-main:hover { background: linear-gradient(135deg, #be185d, #db2777) !important; }
 body.ui-glass .btn-start-main { background: linear-gradient(135deg, #2563eb, #06b6d4) !important; color: #ffffff !important; border: none !important; border-radius: 14px !important; box-shadow: 0 6px 20px rgba(37, 99, 235, 0.25) !important; }
+body.ui-glass .btn-start-main:hover { background: linear-gradient(135deg, #1d4ed8, #0284c7) !important; }
+body.ui-moonlight .progress-bar-track, body.ui-moonlight .progress-track, body.ui-moonlight .progress-rail,
+body.ui-calm .progress-bar-track, body.ui-calm .progress-track, body.ui-calm .progress-rail,
+body.ui-sakura .progress-bar-track, body.ui-sakura .progress-track, body.ui-sakura .progress-rail,
+body.ui-glass .progress-bar-track, body.ui-glass .progress-track, body.ui-glass .progress-rail {
+  background: var(--card-surface) !important;
+  border-radius: 999px !important;
+}
+body.ui-moonlight .progress-bar-fill, body.ui-moonlight .progress-fill,
+body.ui-calm .progress-bar-fill, body.ui-calm .progress-fill,
+body.ui-sakura .progress-bar-fill, body.ui-sakura .progress-fill,
+body.ui-glass .progress-bar-fill, body.ui-glass .progress-fill {
+  background: var(--qz-accent) !important;
+  border-radius: 999px !important;
+}
+body.ui-moonlight .resume-cover-banner, body.ui-calm .resume-cover-banner, body.ui-sakura .resume-cover-banner, body.ui-glass .resume-cover-banner {
+  background: var(--card-surface) !important;
+  border: 1.5px solid var(--qz-accent) !important;
+  border-radius: 14px !important;
+}
+body.ui-moonlight .resume-modal-card, body.ui-calm .resume-modal-card, body.ui-sakura .resume-modal-card, body.ui-glass .resume-modal-card {
+  border-radius: 22px !important;
+}
+body.ui-moonlight .fc-empty-notice, body.ui-calm .fc-empty-notice, body.ui-sakura .fc-empty-notice, body.ui-glass .fc-empty-notice,
+body.ui-moonlight .fc-toast, body.ui-calm .fc-toast, body.ui-sakura .fc-toast, body.ui-glass .fc-toast {
+  border-radius: 14px !important;
+}
 body.ui-moonlight .quiz-topbar, body.ui-moonlight .top-bar,
 body.ui-calm .quiz-topbar, body.ui-calm .top-bar,
 body.ui-sakura .quiz-topbar, body.ui-sakura .top-bar,
