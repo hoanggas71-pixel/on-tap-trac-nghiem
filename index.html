@@ -3,35 +3,54 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Ôn Tập Cuối Kỳ 1 — Studio Dashboard</title>
+<title>ÔN TẬP CUỐI KỲ 1 — KHO ĐỀ & PHÒNG THI NHÓM</title>
+<meta name="description" content="Kho ôn tập trắc nghiệm Cuối Kỳ 1 gồm 4 môn (835 câu) kèm chế độ tự học, lưu bài làm dở và Phòng Thi Nhóm 2–5 người.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ÔN TẬP CUỐI KỲ 1 — PIXEL QUEST">
+<meta property="og:description" content="4 môn Cuối Kỳ 1 (Toán, Photoshop, Pháp Luật ĐC, Tin Học 1 — 835 câu), tự động lưu bài làm dở & ghép Phòng Thi Nhóm 2–5 người.">
+<meta property="og:image" content="./assets/og-preview.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%231b1f2a'/%3E%3Crect x='2' y='2' width='12' height='12' fill='%232f9e44'/%3E%3Crect x='7' y='4' width='2' height='2' fill='%23fcc419'/%3E%3Crect x='5' y='6' width='6' height='2' fill='%23fcc419'/%3E%3Crect x='7' y='8' width='2' height='2' fill='%23fcc419'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./assets/pixel-fonts.css">
 <style>
   :root {
-    --bg-canvas: radial-gradient(circle at top left, #eef2ff 0%, #f4f6fb 48%, #f8fafc 100%);
-    --nav-bg: rgba(255, 255, 255, 0.84);
-    --card-bg: #ffffff;
-    --card-surface: #f8fafc;
-    --card-border: #e2e8f0;
-    --text-main: #0f172a;
-    --text-muted: #64748b;
-    --accent: #4f46e5;
-    --accent-hover: #4338ca;
-    --accent-shadow: #3730a3;
-    --green: #10b981;
-    --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 14px 36px -10px rgba(15, 23, 42, 0.09);
+    --px-ink: #1b1f2a;
+    --px-shadow: #1b1f2a;
+    --bg-color: #ede6d6;
+    --bg-dot: #cfc3aa;
+    --card-bg: #fffdf5;
+    --card-surface: #f4efe1;
+    --text-main: #1b1f2a;
+    --text-muted: #5a5343;
+    --green: #2f9e44;
+    --green-hover: #2b8a3e;
+    --btn-green: #237a33;
+    --btn-green-hover: #1d662a;
+    --amber-kpi: #b45309;
+    --gold: #fcc419;
+    --gold-bg: #fff3bf;
+    --gold-text: #5c3c00;
+    --red: #e03131;
+    --cobalt: #2b6cb0;
   }
 
   body.theme-dark {
-    --bg-canvas: radial-gradient(circle at top left, #172038 0%, #0b1120 55%, #090e1a 100%);
-    --nav-bg: rgba(15, 23, 42, 0.84);
-    --card-bg: #151e32;
-    --card-surface: #1e293b;
-    --card-border: #2a3954;
-    --text-main: #f1f5f9;
-    --text-muted: #94a3b8;
-    --accent: #6366f1;
-    --accent-hover: #818cf8;
-    --accent-shadow: #4338ca;
-    --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.45);
+    --px-ink: #4a5578;
+    --px-shadow: #090b10;
+    --bg-color: #161925;
+    --bg-dot: #262c42;
+    --card-bg: #202536;
+    --card-surface: #282f44;
+    --text-main: #f4f1de;
+    --text-muted: #a6adc8;
+    --green: #40c057;
+    --green-hover: #51cf66;
+    --btn-green: #237a33;
+    --btn-green-hover: #1d662a;
+    --amber-kpi: #fbbf24;
+    --gold: #fcc419;
+    --gold-bg: #3b2d0b;
+    --gold-text: #ffe066;
+    --red: #ff6b6b;
   }
 
   * { box-sizing: border-box; }
@@ -40,53 +59,338 @@
     padding: 0;
     min-height: 100%;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background: var(--bg-canvas);
+    background: radial-gradient(circle at top left, #eef2ff 0%, #f4f6fb 48%, #f8fafc 100%);
     color: var(--text-main);
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
+  body.theme-dark {
+    background: radial-gradient(circle at top left, #172038 0%, #0b1120 55%, #090e1a 100%);
+    color: #f1f5f9;
+  }
+
+  /* ===== STUDIO MODE OVERRIDES (DEFAULT) ===== */
+  body.ui-studio {
+    --bg-color: #f4f6fb;
+    --card-bg: #ffffff;
+    --card-surface: #f8fafc;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --green: #10b981;
+    --btn-green: #4f46e5;
+    --btn-green-hover: #4338ca;
+    --amber-kpi: #d97706;
+    --gold: #4f46e5;
+    --gold-bg: rgba(79, 70, 229, 0.1);
+    --gold-text: #4338ca;
+    --red: #ef4444;
+    --px-ink: #e2e8f0;
+    --px-shadow: transparent;
+  }
+  body.ui-studio.theme-dark {
+    --bg-color: #0b1120;
+    --card-bg: #151e32;
+    --card-surface: #1e293b;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --btn-green: #6366f1;
+    --btn-green-hover: #4f46e5;
+    --amber-kpi: #fbbf24;
+    --gold: #818cf8;
+    --gold-bg: rgba(99, 102, 241, 0.18);
+    --gold-text: #c7d2fe;
+    --red: #f87171;
+    --px-ink: #2a3954;
+  }
+  body.ui-studio .px-nav {
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--px-ink);
+    box-shadow: 0 1px 10px rgba(15, 23, 42, 0.05);
+  }
+  body.ui-studio.theme-dark .px-nav { background: rgba(15, 23, 42, 0.86); }
+  body.ui-studio .px-sprite-box { border-radius: 10px; border: 1px solid var(--px-ink); box-shadow: none; }
+  body.ui-studio .px-btn-sm {
+    border-radius: 999px;
+    border: 1px solid var(--px-ink);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+    font-family: inherit;
+    font-weight: 700;
+  }
+  body.ui-studio .px-box,
+  body.ui-studio .quiz-card {
+    border-radius: 22px;
+    border: 1px solid var(--px-ink);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 14px 36px -10px rgba(15, 23, 42, 0.09);
+  }
+  body.ui-studio.theme-dark .px-box,
+  body.ui-studio.theme-dark .quiz-card { box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45); }
+  body.ui-studio .hero-eyebrow {
+    border-radius: 999px;
+    border: 1px solid rgba(79, 70, 229, 0.22);
+    box-shadow: none;
+    font-family: inherit;
+  }
+  body.ui-studio .portal-title,
+  body.ui-studio .overview-label,
+  body.ui-studio .sec-title,
+  body.ui-studio .card-title,
+  body.ui-studio .brand-mark,
+  body.ui-studio .room-feature-title {
+    font-family: inherit;
+    text-shadow: none !important;
+    text-transform: none;
+    letter-spacing: -0.015em;
+  }
+  body.ui-studio .overview-pct {
+    font-family: inherit;
+    font-weight: 800;
+    color: var(--gold);
+  }
+  body.ui-studio .kpi-val { font-family: inherit; font-weight: 800; }
+  body.ui-studio .kpi-box,
+  body.ui-studio .ov-sub-row,
+  body.ui-studio .px-icon-frame,
+  body.ui-studio .card-last-run,
+  body.ui-studio .portal-footer {
+    border-radius: 14px;
+    border: 1px solid var(--px-ink);
+    box-shadow: none;
+  }
+  body.ui-studio .xp-track,
+  body.ui-studio .card-prog-track,
+  body.ui-studio .ov-sub-bar {
+    border-radius: 999px;
+    border: none;
+    padding: 0;
+    height: 10px;
+    overflow: hidden;
+  }
+  body.ui-studio .xp-fill,
+  body.ui-studio .card-prog-fill {
+    background: linear-gradient(90deg, #4f46e5, #06b6d4);
+    border-radius: 999px;
+  }
+  body.ui-studio .room-feature-card {
+    background: linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #0284c7 100%);
+    border-radius: 22px;
+    border: none;
+    box-shadow: 0 18px 40px -12px rgba(79, 70, 229, 0.45);
+  }
+  body.ui-studio .trophy-frame { border-radius: 16px; border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.14); }
+  body.ui-studio .room-feature-pill { border-radius: 999px; border: none; background: rgba(255,255,255,0.2); font-family: inherit; }
+  body.ui-studio .room-feature-title { color: #ffffff; }
+  body.ui-studio .btn-room-primary,
+  body.ui-studio .btn-room-secondary {
+    border-radius: 12px;
+    border: none;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.2);
+    font-family: inherit;
+    text-transform: none;
+  }
+  body.ui-studio .count-pill,
+  body.ui-studio .resume-pill-badge {
+    border-radius: 999px;
+    border: none;
+    font-family: inherit;
+    font-weight: 800;
+  }
+  body.ui-studio .btn-play,
+  body.ui-studio .btn-copy {
+    border-radius: 12px;
+    border: 1px solid var(--px-ink);
+    box-shadow: none;
+    font-family: inherit;
+    text-transform: none;
+  }
+  body.ui-studio .btn-play {
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    border: none;
+    box-shadow: 0 6px 18px -6px rgba(79, 70, 229, 0.5);
+  }
+  body.ui-studio .btn-play:hover { background: linear-gradient(135deg, #4338ca, #4f46e5); }
+  body.ui-studio .ov-sub-list,
+  body.ui-studio .xp-backup-bar { border-top-style: solid; border-top-width: 1px; }
+
+  /* ===== MOONLIGHT / CALM / SAKURA / LIQUID GLASS OVERRIDES ===== */
+  body.ui-moonlight {
+    --bg-color: #0d1326; --card-bg: #151e38; --card-surface: #1d2849; --text-main: #e6edf7; --text-muted: #9fb0d6;
+    --green: #34d399; --btn-green: #6366f1; --btn-green-hover: #818cf8; --amber-kpi: #fbbf24;
+    --gold: #818cf8; --gold-bg: rgba(129, 140, 248, 0.16); --gold-text: #c7d2fe; --red: #f87171; --px-ink: #334470; --px-shadow: transparent;
+    background: radial-gradient(circle at top center, #1e294f 0%, #0d1326 55%, #070b17 100%) !important;
+  }
+  body.ui-calm {
+    --bg-color: #f5f1e6; --card-bg: #fbf9f3; --card-surface: #f0ebe0; --text-main: #26241f; --text-muted: #665f52;
+    --green: #2d6a4f; --btn-green: #2d6a4f; --btn-green-hover: #1b4332; --amber-kpi: #b45309;
+    --gold: #2d6a4f; --gold-bg: #e7efe8; --gold-text: #1b4332; --red: #c92a2a; --px-ink: #dcd4c0; --px-shadow: transparent;
+    background: #f5f1e6 !important;
+  }
+  body.ui-calm.theme-dark {
+    --bg-color: #171b17; --card-bg: #202520; --card-surface: #283028; --text-main: #eae6dc; --text-muted: #a6ad9f;
+    --btn-green: #40916c; --btn-green-hover: #52b788; --gold: #74c69d; --gold-bg: #28382c; --gold-text: #b7e4c7; --px-ink: #3a453a;
+    background: #171b17 !important;
+  }
+  body.ui-sakura {
+    --bg-color: #fff5f8; --card-bg: #ffffff; --card-surface: #fff1f5; --text-main: #3b1628; --text-muted: #8a4b69;
+    --green: #059669; --btn-green: #db2777; --btn-green-hover: #be185d; --amber-kpi: #b45309;
+    --gold: #db2777; --gold-bg: #fce7f3; --gold-text: #9d174d; --red: #e11d48; --px-ink: #fbcfe8; --px-shadow: transparent;
+    background: radial-gradient(circle at top right, #ffe4ee 0%, #fff5f8 48%, #fdf2f8 100%) !important;
+  }
+  body.ui-sakura.theme-dark {
+    --bg-color: #1d1019; --card-bg: #291824; --card-surface: #362030; --text-main: #fdf2f8; --text-muted: #dba9c4;
+    --btn-green: #db2777; --btn-green-hover: #ec4899; --gold: #f472b6; --gold-bg: #4a233d; --gold-text: #fbcfe8; --px-ink: #59334d;
+    background: radial-gradient(circle at top right, #3a1a2e 0%, #1d1019 60%, #140b12 100%) !important;
+  }
+  body.ui-glass {
+    --bg-color: #eff6ff; --card-bg: rgba(255, 255, 255, 0.62); --card-surface: rgba(255, 255, 255, 0.5); --text-main: #0f172a; --text-muted: #334155;
+    --green: #059669; --btn-green: #2563eb; --btn-green-hover: #1d4ed8; --amber-kpi: #b45309;
+    --gold: #2563eb; --gold-bg: rgba(219, 234, 254, 0.85); --gold-text: #1e40af; --red: #dc2626; --px-ink: rgba(255, 255, 255, 0.8); --px-shadow: transparent;
+    background:
+      radial-gradient(circle at 15% 20%, #bfdbfe 0%, transparent 45%),
+      radial-gradient(circle at 85% 15%, #e9d5ff 0%, transparent 45%),
+      radial-gradient(circle at 75% 85%, #a5f3fc 0%, transparent 45%),
+      linear-gradient(135deg, #eff6ff 0%, #f5f3ff 100%) !important;
+  }
+  body.ui-glass.theme-dark {
+    --bg-color: #090e1a; --card-bg: rgba(15, 23, 42, 0.58); --card-surface: rgba(30, 41, 59, 0.58); --text-main: #f8fafc; --text-muted: #cbd5e1;
+    --btn-green: #0284c7; --btn-green-hover: #38bdf8; --gold: #38bdf8; --gold-bg: rgba(56, 189, 248, 0.18); --gold-text: #bae6fd; --px-ink: rgba(148, 163, 184, 0.3);
+    background:
+      radial-gradient(circle at 15% 20%, #1e3a8a 0%, transparent 48%),
+      radial-gradient(circle at 85% 20%, #4c1d95 0%, transparent 48%),
+      radial-gradient(circle at 75% 85%, #0e7490 0%, transparent 45%),
+      #090e1a !important;
+  }
+  body.ui-glass .px-nav, body.ui-glass .px-box, body.ui-glass .quiz-card, body.ui-glass .portal-footer {
+    backdrop-filter: blur(18px) saturate(165%);
+    -webkit-backdrop-filter: blur(18px) saturate(165%);
+  }
+  body.ui-moonlight .px-nav, body.ui-calm .px-nav, body.ui-sakura .px-nav, body.ui-glass .px-nav {
+    background: var(--card-bg); border-bottom: 1px solid var(--px-ink); box-shadow: 0 2px 12px rgba(15, 23, 42, 0.08);
+  }
+  body.ui-moonlight .px-sprite-box, body.ui-calm .px-sprite-box, body.ui-sakura .px-sprite-box, body.ui-glass .px-sprite-box {
+    border-radius: 10px; border: 1px solid var(--px-ink); box-shadow: none;
+  }
+  body.ui-moonlight .px-btn-sm, body.ui-calm .px-btn-sm, body.ui-sakura .px-btn-sm, body.ui-glass .px-btn-sm {
+    border-radius: 999px; border: 1px solid var(--px-ink); box-shadow: none; font-family: inherit; font-weight: 700;
+  }
+  body.ui-moonlight .px-box, body.ui-calm .px-box, body.ui-sakura .px-box, body.ui-glass .px-box,
+  body.ui-moonlight .quiz-card, body.ui-calm .quiz-card, body.ui-sakura .quiz-card, body.ui-glass .quiz-card {
+    border-radius: 22px; border: 1px solid var(--px-ink); box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+  }
+  body.ui-moonlight .hero-eyebrow, body.ui-calm .hero-eyebrow, body.ui-sakura .hero-eyebrow, body.ui-glass .hero-eyebrow,
+  body.ui-moonlight .count-pill, body.ui-calm .count-pill, body.ui-sakura .count-pill, body.ui-glass .count-pill,
+  body.ui-moonlight .resume-pill-badge, body.ui-calm .resume-pill-badge, body.ui-sakura .resume-pill-badge, body.ui-glass .resume-pill-badge {
+    border-radius: 999px; border: none; box-shadow: none; font-family: inherit; font-weight: 800;
+  }
+  body.ui-moonlight .portal-title, body.ui-moonlight .overview-label, body.ui-moonlight .sec-title, body.ui-moonlight .card-title, body.ui-moonlight .brand-mark, body.ui-moonlight .room-feature-title, body.ui-moonlight .overview-pct, body.ui-moonlight .kpi-val,
+  body.ui-calm .portal-title, body.ui-calm .overview-label, body.ui-calm .sec-title, body.ui-calm .card-title, body.ui-calm .brand-mark, body.ui-calm .room-feature-title, body.ui-calm .overview-pct, body.ui-calm .kpi-val,
+  body.ui-sakura .portal-title, body.ui-sakura .overview-label, body.ui-sakura .sec-title, body.ui-sakura .card-title, body.ui-sakura .brand-mark, body.ui-sakura .room-feature-title, body.ui-sakura .overview-pct, body.ui-sakura .kpi-val,
+  body.ui-glass .portal-title, body.ui-glass .overview-label, body.ui-glass .sec-title, body.ui-glass .card-title, body.ui-glass .brand-mark, body.ui-glass .room-feature-title, body.ui-glass .overview-pct, body.ui-glass .kpi-val {
+    font-family: inherit; text-shadow: none !important; text-transform: none; letter-spacing: -0.015em; font-weight: 800;
+  }
+  body.ui-moonlight .kpi-box, body.ui-calm .kpi-box, body.ui-sakura .kpi-box, body.ui-glass .kpi-box,
+  body.ui-moonlight .ov-sub-row, body.ui-calm .ov-sub-row, body.ui-sakura .ov-sub-row, body.ui-glass .ov-sub-row,
+  body.ui-moonlight .px-icon-frame, body.ui-calm .px-icon-frame, body.ui-sakura .px-icon-frame, body.ui-glass .px-icon-frame,
+  body.ui-moonlight .card-last-run, body.ui-calm .card-last-run, body.ui-sakura .card-last-run, body.ui-glass .card-last-run,
+  body.ui-moonlight .portal-footer, body.ui-calm .portal-footer, body.ui-sakura .portal-footer, body.ui-glass .portal-footer {
+    border-radius: 14px; border: 1px solid var(--px-ink); box-shadow: none;
+  }
+  body.ui-moonlight .xp-track, body.ui-calm .xp-track, body.ui-sakura .xp-track, body.ui-glass .xp-track,
+  body.ui-moonlight .card-prog-track, body.ui-calm .card-prog-track, body.ui-sakura .card-prog-track, body.ui-glass .card-prog-track,
+  body.ui-moonlight .ov-sub-bar, body.ui-calm .ov-sub-bar, body.ui-sakura .ov-sub-bar, body.ui-glass .ov-sub-bar {
+    border-radius: 999px; border: none; padding: 0; height: 10px; overflow: hidden;
+  }
+  body.ui-moonlight .xp-fill, body.ui-moonlight .card-prog-fill { background: linear-gradient(90deg, #6366f1, #38bdf8); border-radius: 999px; }
+  body.ui-calm .xp-fill, body.ui-calm .card-prog-fill { background: linear-gradient(90deg, #2d6a4f, #52b788); border-radius: 999px; }
+  body.ui-sakura .xp-fill, body.ui-sakura .card-prog-fill { background: linear-gradient(90deg, #db2777, #f472b6); border-radius: 999px; }
+  body.ui-glass .xp-fill, body.ui-glass .card-prog-fill { background: linear-gradient(90deg, #2563eb, #06b6d4); border-radius: 999px; }
+  body.ui-moonlight .room-feature-card, body.ui-calm .room-feature-card, body.ui-sakura .room-feature-card, body.ui-glass .room-feature-card {
+    border-radius: 22px; border: none; box-shadow: 0 16px 38px rgba(15, 23, 42, 0.2);
+  }
+  body.ui-moonlight .room-feature-card { background: linear-gradient(135deg, #1e1b4b 0%, #312e81 60%, #1d4ed8 100%); }
+  body.ui-calm .room-feature-card { background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 65%, #40916c 100%); }
+  body.ui-sakura .room-feature-card { background: linear-gradient(135deg, #9d174d 0%, #db2777 65%, #f43f5e 100%); }
+  body.ui-glass .room-feature-card { background: linear-gradient(135deg, rgba(37, 99, 235, 0.88), rgba(14, 165, 233, 0.85)); backdrop-filter: blur(18px); }
+  body.ui-moonlight .trophy-frame, body.ui-calm .trophy-frame, body.ui-sakura .trophy-frame, body.ui-glass .trophy-frame {
+    border-radius: 16px; border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.14);
+  }
+  body.ui-moonlight .room-feature-pill, body.ui-calm .room-feature-pill, body.ui-sakura .room-feature-pill, body.ui-glass .room-feature-pill {
+    border-radius: 999px; border: none; background: rgba(255,255,255,0.2); font-family: inherit;
+  }
+  body.ui-moonlight .room-feature-title, body.ui-calm .room-feature-title, body.ui-sakura .room-feature-title, body.ui-glass .room-feature-title { color: #ffffff; }
+  body.ui-moonlight .btn-room-primary, body.ui-moonlight .btn-room-secondary,
+  body.ui-calm .btn-room-primary, body.ui-calm .btn-room-secondary,
+  body.ui-sakura .btn-room-primary, body.ui-sakura .btn-room-secondary,
+  body.ui-glass .btn-room-primary, body.ui-glass .btn-room-secondary {
+    border-radius: 12px; border: none; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.2); font-family: inherit; text-transform: none;
+  }
+  body.ui-moonlight .btn-play, body.ui-moonlight .btn-copy,
+  body.ui-calm .btn-play, body.ui-calm .btn-copy,
+  body.ui-sakura .btn-play, body.ui-sakura .btn-copy,
+  body.ui-glass .btn-play, body.ui-glass .btn-copy {
+    border-radius: 12px; border: 1px solid var(--px-ink); box-shadow: none; font-family: inherit; text-transform: none;
+  }
+  body.ui-moonlight .btn-play, body.ui-calm .btn-play, body.ui-sakura .btn-play, body.ui-glass .btn-play { border: none; }
+  body.ui-moonlight .ov-sub-list, body.ui-calm .ov-sub-list, body.ui-sakura .ov-sub-list, body.ui-glass .ov-sub-list,
+  body.ui-moonlight .xp-backup-bar, body.ui-calm .xp-backup-bar, body.ui-sakura .xp-backup-bar, body.ui-glass .xp-backup-bar {
+    border-top-style: solid; border-top-width: 1px;
+  }
+
+  /* ===== PIXEL MODE OVERRIDES ===== */
+  body.ui-pixel,
+  body.ui-pixel * { border-radius: 0 !important; }
+  body.ui-pixel {
+    font-family: "Chakra Petch", "Segoe UI", Tahoma, Arial, sans-serif;
+    background-color: var(--bg-color);
+    background-image: radial-gradient(var(--bg-dot) 1.5px, transparent 1.5px);
+    background-size: 20px 20px;
+  }
 
   .hidden { display: none !important; }
+  .px-hud { font-family: "Chakra Petch", "Segoe UI", sans-serif; letter-spacing: 0.2px; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 
-  /* Sticky Glass Navbar */
-  .studio-nav {
+  /* Retro Top HUD Bar */
+  .px-nav {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: var(--nav-bg);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--card-border);
+    background: var(--card-bg);
+    border-bottom: 3px solid var(--px-ink);
+    box-shadow: 0 4px 0 var(--px-shadow);
   }
-  .studio-nav-inner {
-    max-width: 1060px;
+  .px-nav-inner {
+    max-width: 1040px;
     margin: 0 auto;
-    padding: 12px 18px;
+    padding: 10px 16px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
     flex-wrap: wrap;
   }
   .brand-mark {
     display: inline-flex;
     align-items: center;
     gap: 9px;
-    font-size: 16px;
-    font-weight: 800;
+    font-family: "Chakra Petch", "Segoe UI", sans-serif;
+    font-size: 16.5px;
+    font-weight: 700;
     color: var(--text-main);
     text-decoration: none;
-    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
   }
-  .brand-dot {
-    width: 32px;
-    height: 32px;
-    border-radius: 10px;
-    background: linear-gradient(135deg, #4f46e5, #0ea5e9);
-    color: #ffffff;
+  .px-sprite-box {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 16px;
+    width: 36px;
+    height: 36px;
+    background: var(--gold-bg);
+    border: 2.5px solid var(--px-ink);
+    box-shadow: 2px 2px 0 var(--px-shadow);
+    flex-shrink: 0;
   }
   .nav-actions {
     display: flex;
@@ -94,48 +398,48 @@
     gap: 8px;
     flex-wrap: wrap;
   }
-  .nav-pill {
+  .px-btn-sm {
     text-decoration: none;
     background: var(--card-surface);
-    border: 1px solid var(--card-border);
     color: var(--text-main);
-    border-radius: 999px;
-    padding: 7px 13px;
-    font-size: 13px;
-    font-weight: 700;
-    font-family: inherit;
+    border: 2.5px solid var(--px-ink);
+    box-shadow: 3px 3px 0 var(--px-shadow);
+    padding: 6px 11px;
+    font-family: "Cascadia Mono", "Consolas", "Courier New", monospace;
+    font-size: 12.5px;
+    font-weight: 800;
     cursor: pointer;
-    transition: border-color 0.15s ease, background 0.15s ease;
+    transition: transform 0.08s steps(2), box-shadow 0.08s steps(2);
   }
-  .nav-pill:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
+  .px-btn-sm:hover { background: var(--gold-bg); color: var(--gold-text); }
+  .px-btn-sm:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--px-shadow); }
 
   .portal-shell {
-    max-width: 1060px;
+    max-width: 1040px;
     margin: 0 auto;
-    padding: 26px 18px 52px;
+    padding: 24px 16px 52px;
   }
 
-  /* 2-Column Dashboard Hero */
+  /* Hero Quest + XP Overview */
   .dash-hero {
     display: grid;
-    grid-template-columns: 0.95fr 1.3fr;
+    grid-template-columns: 0.92fr 1.28fr;
     gap: 18px;
     align-items: stretch;
-    margin-bottom: 20px;
+    margin-bottom: 22px;
   }
   @media (max-width: 860px) {
     .dash-hero { grid-template-columns: 1fr; }
   }
 
-  .hero-left {
+  .px-box {
     background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    border-radius: 22px;
-    padding: 24px 24px;
-    box-shadow: var(--shadow-card);
+    border: 3px solid var(--px-ink);
+    box-shadow: 5px 5px 0 var(--px-shadow);
+    padding: 20px;
+  }
+
+  .hero-left {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -145,35 +449,37 @@
     align-items: center;
     gap: 6px;
     align-self: flex-start;
-    background: rgba(79, 70, 229, 0.1);
-    color: var(--accent);
-    border: 1px solid rgba(79, 70, 229, 0.22);
-    border-radius: 999px;
-    padding: 5px 12px;
+    background: var(--gold-bg);
+    color: var(--gold-text);
+    border: 2px solid var(--px-ink);
+    box-shadow: 2px 2px 0 var(--px-shadow);
+    padding: 4px 10px;
+    font-family: "Cascadia Mono", "Consolas", "Courier New", monospace;
     font-size: 12px;
     font-weight: 800;
     margin-bottom: 12px;
   }
   .portal-title {
-    margin: 0 0 8px;
-    font-size: clamp(24px, 3.6vw, 34px);
-    font-weight: 800;
-    line-height: 1.18;
-    letter-spacing: -0.025em;
+    margin: 0 0 10px;
+    font-family: "Chakra Petch", "Segoe UI", sans-serif;
+    font-size: clamp(24px, 3.6vw, 33px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    text-shadow: 3px 3px 0 rgba(252, 196, 25, 0.5);
   }
+  body.theme-dark .portal-title { text-shadow: 3px 3px 0 #090b10; }
   .portal-subtitle {
     margin: 0;
-    font-size: 14.5px;
+    font-size: 14px;
     line-height: 1.55;
     color: var(--text-muted);
+    font-weight: 600;
   }
 
+  /* Bảng XP Toàn Kỳ */
   .overview-card {
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    border-radius: 22px;
-    padding: 22px;
-    box-shadow: var(--shadow-card);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -185,22 +491,35 @@
     justify-content: space-between;
     gap: 8px;
   }
-  .overview-label { font-size: 13px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; }
-  .overview-pct { font-size: 30px; font-weight: 900; color: var(--accent); letter-spacing: -0.03em; }
-  .overall-track {
-    width: 100%;
-    height: 10px;
-    border-radius: 999px;
-    background: var(--card-surface);
-    border: 1px solid var(--card-border);
-    overflow: hidden;
+  .overview-label {
+    font-family: "Chakra Petch", "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    color: var(--text-muted);
+    text-transform: uppercase;
   }
-  .overall-fill {
+  .overview-pct {
+    font-family: "Tiny5", "Cascadia Mono", monospace;
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--green);
+  }
+  .xp-track {
+    width: 100%;
+    height: 16px;
+    background: var(--card-surface);
+    border: 2.5px solid var(--px-ink);
+    padding: 2px;
+  }
+  .xp-fill {
     height: 100%;
     width: 0%;
-    background: linear-gradient(90deg, #4f46e5, #10b981);
-    transition: width 0.25s ease;
+    background: repeating-linear-gradient(90deg, #2f9e44 0px, #2f9e44 10px, #51cf66 10px, #51cf66 12px);
+    transition: width 0.25s steps(10);
   }
+
   .kpi-row {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -208,19 +527,31 @@
   }
   .kpi-box {
     background: var(--card-surface);
-    border: 1px solid var(--card-border);
-    border-radius: 12px;
-    padding: 8px 10px;
+    border: 2px solid var(--px-ink);
+    box-shadow: 2px 2px 0 var(--px-shadow);
+    padding: 7px 8px;
     text-align: center;
   }
-  .kpi-val { display: block; font-size: 16px; font-weight: 800; }
-  .kpi-cap { font-size: 11px; font-weight: 700; color: var(--text-muted); }
+  .kpi-val {
+    display: block;
+    font-family: "Tiny5", "Cascadia Mono", monospace;
+    font-size: 19px;
+    line-height: 1.15;
+    font-weight: 400;
+  }
+  .kpi-cap {
+    font-family: "Chakra Petch", "Segoe UI", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
 
   .ov-sub-list {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    border-top: 1px solid var(--card-border);
+    border-top: 2px dashed var(--px-ink);
     padding-top: 10px;
   }
   .ov-sub-row {
@@ -228,55 +559,50 @@
     text-decoration: none;
     color: inherit;
     background: var(--card-surface);
-    border: 1px solid var(--card-border);
-    border-radius: 12px;
-    padding: 8px 11px;
-    transition: border-color 0.14s ease, transform 0.12s ease;
+    border: 2px solid var(--px-ink);
+    box-shadow: 2px 2px 0 var(--px-shadow);
+    padding: 8px 10px;
+    transition: transform 0.08s steps(2);
   }
-  .ov-sub-row:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .ov-sub-row:hover {
+    background: var(--gold-bg);
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 var(--px-shadow);
+  }
+  body.theme-dark .ov-sub-row:hover { color: var(--gold-text); }
   .ov-sub-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    font-size: 13px;
+    font-family: "Cascadia Mono", "Consolas", "Courier New", monospace;
+    font-size: 12.5px;
     font-weight: 800;
   }
   .ov-sub-bar {
     width: 100%;
-    height: 5px;
+    height: 8px;
     background: var(--card-bg);
-    border-radius: 999px;
-    overflow: hidden;
+    border: 1.5px solid var(--px-ink);
     margin: 5px 0 4px;
   }
-  .ov-sub-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+  .ov-sub-fill { height: 100%; transition: width 0.25s steps(8); }
   .ov-last-line {
     font-size: 11.5px;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--text-muted);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .card-last-run {
-    margin-top: 7px;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--text-muted);
-    background: var(--card-surface);
-    border: 1px solid var(--card-border);
-    border-radius: 9px;
-    padding: 6px 9px;
-  }
 
-  /* Bento Multiplayer Room Banner */
+  /* 16-bit Arena Multiplayer Banner */
   .room-feature-card {
-    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 52%, #0f766e 100%);
-    color: #ffffff;
-    border-radius: 22px;
-    padding: 22px 24px;
-    box-shadow: 0 18px 42px -12px rgba(49, 46, 129, 0.45);
+    background: #1f2438;
+    color: #f4f1de;
+    border: 3px solid #1b1f2a;
+    box-shadow: 6px 6px 0 #1b1f2a, inset 0 4px 0 #fcc419;
+    padding: 22px 22px 20px;
     margin-bottom: 24px;
     display: flex;
     align-items: center;
@@ -284,68 +610,90 @@
     gap: 18px;
     flex-wrap: wrap;
   }
-  .room-feature-info { flex: 1; min-width: 260px; }
-  .room-feature-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: rgba(255, 255, 255, 0.14);
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    color: #a7f3d0;
-    border-radius: 999px;
-    padding: 4px 12px;
-    font-size: 12px;
-    font-weight: 800;
-    margin-bottom: 8px;
+  body.theme-dark .room-feature-card {
+    border-color: #fcc419;
+    box-shadow: 6px 6px 0 #090b10;
   }
-  .room-feature-title { margin: 0 0 6px; font-size: 21px; font-weight: 800; }
-  .room-feature-desc { margin: 0; font-size: 14px; line-height: 1.5; color: #e0e7ff; }
+  .room-feature-info { flex: 1; min-width: min(260px, 100%); display: flex; gap: 14px; align-items: flex-start; }
+  .trophy-frame {
+    width: 52px;
+    height: 52px;
+    background: #2b324d;
+    border: 2.5px solid #fcc419;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .room-feature-pill {
+    display: inline-block;
+    background: #237a33;
+    color: #ffffff;
+    border: 2px solid #090b10;
+    padding: 3px 9px;
+    font-family: "Cascadia Mono", "Consolas", "Courier New", monospace;
+    font-size: 11.5px;
+    font-weight: 800;
+    margin-bottom: 7px;
+  }
+  .room-feature-title {
+    margin: 0 0 6px;
+    font-family: "Chakra Petch", "Segoe UI", sans-serif;
+    font-size: 20px;
+    line-height: 1.25;
+    letter-spacing: 0.4px;
+    font-weight: 700;
+    color: #fcc419;
+    text-transform: uppercase;
+  }
+  .room-feature-desc { margin: 0; font-size: 13.5px; line-height: 1.5; color: #dbe4ff; }
   .room-feature-actions {
     display: flex;
     gap: 10px;
     flex-wrap: wrap;
-    min-width: 260px;
+    min-width: min(260px, 100%);
   }
-  .btn-room-primary {
-    flex: 1;
-    min-width: 140px;
-    text-align: center;
-    text-decoration: none;
-    background: #ffffff;
-    color: #1e1b4b;
-    border-radius: 12px;
-    padding: 12px 16px;
-    font-size: 14.5px;
-    font-weight: 800;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
-  }
-  .btn-room-primary:hover { background: #eef2ff; }
+  .btn-room-primary,
   .btn-room-secondary {
     flex: 1;
-    min-width: 140px;
+    min-width: 135px;
     text-align: center;
     text-decoration: none;
-    background: rgba(255, 255, 255, 0.14);
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    border-radius: 12px;
-    padding: 12px 16px;
-    font-size: 14.5px;
-    font-weight: 800;
+    border: 3px solid #090b10;
+    box-shadow: 4px 4px 0 #090b10;
+    padding: 11px 14px;
+    font-family: "Cascadia Mono", "Consolas", "Courier New", monospace;
+    font-size: 13.5px;
+    font-weight: 900;
+    text-transform: uppercase;
+    transition: transform 0.08s steps(2), box-shadow 0.08s steps(2);
   }
-  .btn-room-secondary:hover { background: rgba(255, 255, 255, 0.24); }
+  .btn-room-primary { background: #fcc419; color: #1b1f2a; }
+  .btn-room-secondary { background: #fffdf5; color: #1b1f2a; }
+  .btn-room-primary:active, .btn-room-secondary:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 #090b10;
+  }
 
   .sec-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
+    flex-wrap: wrap;
     margin-bottom: 14px;
   }
-  .sec-title { margin: 0; font-size: 18px; font-weight: 800; }
-  .sec-note { font-size: 13px; font-weight: 600; color: var(--text-muted); }
+  .sec-title {
+    margin: 0;
+    font-family: "Chakra Petch", "Segoe UI", sans-serif;
+    font-size: 18.5px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+  }
+  .sec-note { font-size: 13px; font-weight: 700; color: var(--text-muted); }
 
-  /* 2x2 Bento Subject Grid */
+  /* 2x2 Pixel Cartridge Subject Cards */
   .cards-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -358,19 +706,18 @@
   .quiz-card {
     background: var(--card-bg);
     color: var(--text-main);
-    border-radius: 20px;
-    padding: 22px;
-    border: 1px solid var(--card-border);
-    box-shadow: var(--shadow-card);
+    border: 3px solid var(--px-ink);
+    box-shadow: 5px 5px 0 var(--px-shadow);
+    padding: 20px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 16px;
-    transition: transform 0.15s ease, border-color 0.15s ease;
+    transition: transform 0.08s steps(2), box-shadow 0.08s steps(2);
   }
   .quiz-card:hover {
-    transform: translateY(-2px);
-    border-color: var(--accent);
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 var(--px-shadow);
   }
 
   .card-head {
@@ -380,55 +727,44 @@
     gap: 10px;
     margin-bottom: 12px;
   }
-  .subject-icon-wrap {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .subject-icon {
-    width: 42px;
-    height: 42px;
-    border-radius: 12px;
+  .subject-icon-wrap { display: inline-flex; align-items: center; gap: 10px; }
+  .px-icon-frame {
+    width: 46px;
+    height: 46px;
+    background: var(--card-surface);
+    border: 2.5px solid var(--px-ink);
+    box-shadow: 2px 2px 0 var(--px-shadow);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 20px;
-    font-weight: 800;
+    flex-shrink: 0;
   }
-  .ic-math { background: rgba(79, 70, 229, 0.12); color: #4f46e5; }
-  .ic-ps { background: rgba(236, 72, 153, 0.12); color: #db2777; }
-  .ic-law { background: rgba(14, 165, 233, 0.12); color: #0284c7; }
-  .ic-it { background: rgba(16, 185, 129, 0.12); color: #059669; }
-
   .subject-tag {
+    font-family: "Cascadia Mono", "Consolas", "Courier New", monospace;
     font-size: 11.5px;
     font-weight: 800;
     color: var(--text-muted);
     text-transform: uppercase;
-    letter-spacing: 0.4px;
   }
   .count-pill {
-    background: var(--card-surface);
-    border: 1px solid var(--card-border);
-    color: var(--text-muted);
-    padding: 5px 10px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 700;
+    background: var(--gold-bg);
+    color: var(--gold-text);
+    border: 2px solid var(--px-ink);
+    padding: 3px 9px;
+    font-family: "Tiny5", "Cascadia Mono", monospace;
+    font-size: 13px;
+    font-weight: 400;
   }
 
   .card-title {
     margin: 0 0 6px;
-    font-size: 19px;
-    font-weight: 800;
-    line-height: 1.3;
+    font-family: "Chakra Petch", "Segoe UI", sans-serif;
+    font-size: 18.5px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    line-height: 1.28;
   }
-  .card-desc {
-    margin: 0 0 14px;
-    font-size: 13.5px;
-    line-height: 1.5;
-    color: var(--text-muted);
-  }
+  .card-desc { margin: 0 0 12px; font-size: 13.5px; line-height: 1.5; color: var(--text-muted); }
 
   .card-prog-row {
     display: flex;
@@ -436,42 +772,44 @@
     justify-content: space-between;
     gap: 8px;
     flex-wrap: wrap;
-    font-size: 12.5px;
-    font-weight: 700;
+    font-family: "Cascadia Mono", "Consolas", "Courier New", monospace;
+    font-size: 12px;
+    font-weight: 800;
   }
   .resume-pill-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-size: 11.5px;
-    font-weight: 800;
-    background: rgba(245, 158, 11, 0.15);
-    color: #b45309;
-    border-radius: 999px;
-    padding: 3px 9px;
+    background: #fcc419;
+    color: #1b1f2a;
+    border: 2px solid #1b1f2a;
+    padding: 2px 7px;
+    font-family: "Cascadia Mono", "Consolas", "Courier New", monospace;
+    font-size: 11px;
+    font-weight: 900;
   }
-  body.theme-dark .resume-pill-badge { color: #fbbf24; }
   .card-prog-track {
     width: 100%;
-    height: 7px;
+    height: 12px;
     background: var(--card-surface);
-    border: 1px solid var(--card-border);
-    border-radius: 999px;
-    overflow: hidden;
-    margin-top: 7px;
+    border: 2px solid var(--px-ink);
+    padding: 1.5px;
+    margin-top: 6px;
   }
   .card-prog-fill {
     height: 100%;
     width: 0%;
-    background: linear-gradient(90deg, #4f46e5, #10b981);
-    transition: width 0.25s ease;
+    background: repeating-linear-gradient(90deg, #2f9e44 0px, #2f9e44 8px, #51cf66 8px, #51cf66 10px);
+    transition: width 0.25s steps(8);
+  }
+  .card-last-run {
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    background: var(--card-surface);
+    border: 2px solid var(--px-ink);
+    padding: 6px 9px;
   }
 
-  .card-actions {
-    display: flex;
-    gap: 9px;
-    align-items: center;
-  }
+  .card-actions { display: flex; gap: 9px; align-items: center; }
   .btn-play {
     flex: 1;
     display: inline-flex;
@@ -479,105 +817,159 @@
     justify-content: center;
     gap: 6px;
     text-decoration: none;
-    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    background: var(--btn-green);
     color: #ffffff;
-    border-radius: 12px;
-    padding: 12px 14px;
+    border: 2.5px solid #1b1f2a;
+    box-shadow: inset 2px 2px 0 rgba(255,255,255,0.3), 3px 3px 0 var(--px-shadow);
+    padding: 10px 12px;
+    font-family: "Chakra Petch", "Segoe UI", sans-serif;
     font-size: 14px;
-    font-weight: 800;
-    box-shadow: 0 3px 0 #3730a3;
-    transition: transform 0.12s ease;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    transition: transform 0.08s steps(2), box-shadow 0.08s steps(2);
   }
-  .btn-play:hover { transform: translateY(-1px); }
+  .btn-play:hover { background: var(--btn-green-hover); }
+  .xp-backup-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    border-top: 2px dashed var(--px-ink);
+    padding-top: 10px;
+  }
+  .xp-backup-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .xp-backup-msg { font-size: 11.5px; font-weight: 700; color: var(--text-muted); }
+  .btn-play:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--px-shadow); }
   .btn-copy {
     background: var(--card-surface);
     color: var(--text-main);
-    border: 1px solid var(--card-border);
-    border-radius: 12px;
-    padding: 12px 13px;
+    border: 2.5px solid var(--px-ink);
+    box-shadow: 3px 3px 0 var(--px-shadow);
+    padding: 10px 12px;
+    font-family: "Chakra Petch", "Segoe UI", sans-serif;
     font-size: 13px;
     font-weight: 700;
-    font-family: inherit;
     cursor: pointer;
     white-space: nowrap;
   }
-  .btn-copy:hover { border-color: var(--accent); color: var(--accent); }
-  .btn-copy.copied { color: var(--green); border-color: var(--green); }
+  .btn-copy:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--px-shadow); }
+  .btn-copy.copied { background: #d3f9d8; color: #1b1f2a; }
 
   .portal-footer {
-    margin-top: 28px;
+    margin-top: 26px;
     text-align: center;
     font-size: 13px;
     line-height: 1.55;
     color: var(--text-muted);
     background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    border-radius: 14px;
-    padding: 14px 18px;
+    border: 2.5px solid var(--px-ink);
+    box-shadow: 4px 4px 0 var(--px-shadow);
+    padding: 13px 16px;
+    font-weight: 600;
   }
 </style>
 </head>
 <body>
-<nav class="studio-nav">
-  <div class="studio-nav-inner">
+<script>try{if(localStorage.getItem("ontap_portal_theme_v1")==="dark")document.body.classList.add("theme-dark");var _rawUs=localStorage.getItem("ontap_ui_style_v1");var _us=["studio","moonlight","calm","sakura","glass","pixel"].includes(_rawUs)?_rawUs:"studio";document.body.classList.add("ui-"+_us);}catch(_){document.body.classList.add("ui-studio");}</script>
+<nav class="px-nav">
+  <div class="px-nav-inner">
     <a class="brand-mark" href="./">
-      <span class="brand-dot">🎓</span>
-      <span>Ôn Thi Cuối Kỳ 1</span>
+      <span class="px-sprite-box">
+        <!-- 16x16 Pixel Star Book -->
+        <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 16 16" shape-rendering="crispEdges">
+          <rect x="2" y="2" width="12" height="12" fill="#2f9e44"/>
+          <rect x="2" y="2" width="2" height="12" fill="#1b1f2a"/>
+          <rect x="13" y="2" width="1" height="12" fill="#1b1f2a"/>
+          <rect x="3" y="2" width="10" height="1" fill="#1b1f2a"/>
+          <rect x="3" y="13" width="10" height="1" fill="#1b1f2a"/>
+          <rect x="7" y="4" width="2" height="2" fill="#fcc419"/>
+          <rect x="5" y="6" width="6" height="2" fill="#fcc419"/>
+          <rect x="7" y="8" width="2" height="2" fill="#fcc419"/>
+          <rect x="6" y="10" width="1" height="2" fill="#fcc419"/>
+          <rect x="9" y="10" width="1" height="2" fill="#fcc419"/>
+        </svg>
+      </span>
+      <span>ÔN THI CUỐI KỲ 1</span>
     </a>
     <div class="nav-actions">
-      <a class="nav-pill" href="#subjects">📚 4 Môn Tự Học</a>
-      <a class="nav-pill" href="./phong-thi/">🏆 Phòng Thi Nhóm</a>
-      <button id="btn-portal-theme" class="nav-pill" type="button">🌙 Giao diện tối</button>
+      <a class="px-btn-sm" href="#subjects">[4 MÔN]</a>
+      <a class="px-btn-sm" href="./phong-thi/">[PHÒNG THI]</a>
+      <button id="btn-ui-style" class="px-btn-sm" type="button" data-ui-style-toggle="1">🎨 Kiểu: Studio</button>
+      <button id="btn-portal-theme" class="px-btn-sm" type="button" aria-label="Đổi giao diện Sáng/Tối" aria-pressed="false">[☾ TỐI]</button>
     </div>
   </div>
 </nav>
 
 <main class="portal-shell">
   <section class="dash-hero">
-    <div class="hero-left">
-      <div class="hero-eyebrow">✨ HỌC KỲ 1 • 835 CÂU HỎI CHUẨN ĐỀ</div>
-      <h1 class="portal-title">Tập Bài Tập Ôn Thi Cuối Kỳ 1</h1>
+    <div class="px-box hero-left">
+      <div class="hero-eyebrow">★ QUEST: CUỐI KỲ 1 • 835 CÂU</div>
+      <h1 class="portal-title">TẬP BÀI TẬP ÔN THI CUỐI KỲ 1</h1>
       <p class="portal-subtitle">
-        Giao diện học tập gọn nhẹ, tự động lưu tiến độ làm dở khi lỡ thoát trang, kèm chế độ ghép phòng thi chung đề tối đa 5 người.
+        Hỗ trợ 6 giao diện học tập tùy chọn (Studio, Đêm Trăng, Êm Dịu, Anh Đào, Liquid Glass, Pixel), tự động lưu bài làm dở và ghép phòng thi nhóm tối đa 5 người.
       </p>
     </div>
 
-    <div class="overview-card">
+    <div class="px-box overview-card">
       <div>
         <div class="overview-head">
-          <span class="overview-label">Tiến độ toàn kỳ</span>
+          <span class="overview-label">BẢNG XP TOÀN KỲ</span>
           <span id="overall-pct" class="overview-pct">0%</span>
         </div>
-        <div class="overall-track" style="margin-top:8px;"><div id="overall-fill" class="overall-fill"></div></div>
-        <div id="overall-text" style="margin-top:8px; font-size:13px; font-weight:700; color:var(--text-muted);">Đã thuộc 0/835 câu (0%)</div>
+        <div class="xp-track" style="margin-top:8px;"><div id="overall-fill" class="xp-fill"></div></div>
+        <div id="overall-text" class="px-hud" style="margin-top:8px; font-size:12.5px; font-weight:800; color:var(--text-muted);">Đã thuộc 0/835 câu (0%)</div>
       </div>
       <div class="kpi-row">
-        <div class="kpi-box"><span id="kpi-mastered" class="kpi-val" style="color:var(--green)">0</span><span class="kpi-cap">Đã thuộc</span></div>
-        <div class="kpi-box"><span id="kpi-mistakes" class="kpi-val" style="color:#ef4444">0</span><span class="kpi-cap">Cần ôn</span></div>
-        <div class="kpi-box"><span id="kpi-drafts" class="kpi-val" style="color:#f59e0b">0</span><span class="kpi-cap">Đang làm dở</span></div>
+        <div class="kpi-box"><span id="kpi-mastered" class="kpi-val" style="color:var(--green)">0</span><span class="kpi-cap">ĐÃ THUỘC</span></div>
+        <div class="kpi-box"><span id="kpi-mistakes" class="kpi-val" style="color:var(--red)">0</span><span class="kpi-cap">CẦN ÔN</span></div>
+        <div class="kpi-box"><span id="kpi-drafts" class="kpi-val" style="color:var(--amber-kpi)">0</span><span class="kpi-cap">ĐANG DỞ</span></div>
       </div>
       <div id="overview-subjects" class="ov-sub-list"></div>
+      <div class="xp-backup-bar">
+        <div class="xp-backup-btns">
+          <button id="btn-export-xp" class="px-btn-sm" type="button">[💾 SAO LƯU XP]</button>
+          <button id="btn-import-xp" class="px-btn-sm" type="button">[📂 KHÔI PHỤC XP]</button>
+          <input id="input-import-xp" class="hidden" type="file" accept="application/json,.json">
+        </div>
+        <span id="xp-backup-msg" class="xp-backup-msg">Lưu cục bộ trên trình duyệt</span>
+      </div>
     </div>
   </section>
 
-  <!-- Dedicated Multiplayer Quiz Room Section -->
+  <!-- 16-bit Multiplayer Arena Banner -->
   <section class="room-feature-card">
     <div class="room-feature-info">
-      <div class="room-feature-pill">● PHÒNG THI NHÓM • TỐI ĐA 5 NGƯỜI</div>
-      <h2 class="room-feature-title">Ghép Thi Chung Đề Theo Mã Phòng</h2>
-      <p class="room-feature-desc">
-        Tạo phòng bằng mã 6 ký tự, chọn môn &amp; phần thi — tất cả cùng làm 1 đề trộn giống hệt nhau và xem thanh tiến độ đúng/sai trực tiếp (phóng to/thu nhỏ tùy ý).
-      </p>
+      <div class="trophy-frame">
+        <!-- 16x16 Pixel Golden Trophy -->
+        <svg aria-hidden="true" focusable="false" width="32" height="32" viewBox="0 0 16 16" shape-rendering="crispEdges">
+          <rect x="4" y="2" width="8" height="6" fill="#fcc419"/>
+          <rect x="2" y="3" width="2" height="3" fill="#e67700"/>
+          <rect x="12" y="3" width="2" height="3" fill="#e67700"/>
+          <rect x="5" y="8" width="6" height="2" fill="#f59f00"/>
+          <rect x="7" y="10" width="2" height="3" fill="#fcc419"/>
+          <rect x="4" y="13" width="8" height="2" fill="#e67700"/>
+          <rect x="5" y="3" width="2" height="3" fill="#fff3bf"/>
+        </svg>
+      </div>
+      <div>
+        <div class="room-feature-pill">● ĐẤU TRƯỜNG 2–5 NGƯỜI</div>
+        <h2 class="room-feature-title">PHÒNG THI NHÓM THEO MÃ</h2>
+        <p class="room-feature-desc">
+          Tạo phòng bằng mã 6 ký tự, chọn môn &amp; số câu/thời gian tùy ý — cả nhóm cùng làm 1 đề trộn giống hệt nhau và xem bảng XP đúng/sai thu gọn.
+        </p>
+      </div>
     </div>
     <div class="room-feature-actions">
-      <a class="btn-room-primary" href="./phong-thi/?tab=create">🏠 Tạo phòng thi</a>
-      <a class="btn-room-secondary" href="./phong-thi/?tab=join">🔑 Nhập mã vào phòng</a>
+      <a class="btn-room-primary" href="./phong-thi/?tab=create">[+ TẠO PHÒNG]</a>
+      <a class="btn-room-secondary" href="./phong-thi/?tab=join">[&gt; NHẬP MÃ]</a>
     </div>
   </section>
 
   <section id="subjects">
     <div class="sec-header">
-      <h2 class="sec-title">📚 Danh sách 4 môn Cuối Kỳ 1</h2>
+      <h2 class="sec-title">▣ BĂNG GAME 4 MÔN CUỐI KỲ 1</h2>
       <span class="sec-note">Nhấn vào từng môn để chọn phần bài muốn học</span>
     </div>
 
@@ -586,25 +978,38 @@
         <div>
           <div class="card-head">
             <div class="subject-icon-wrap">
-              <span class="subject-icon ic-math">📐</span>
+              <span class="px-icon-frame">
+                <!-- 16x16 Pixel Calculator (Toán) -->
+                <svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                  <rect x="2" y="1" width="12" height="14" fill="#3b5bdb"/>
+                  <rect x="3" y="2" width="10" height="4" fill="#d0ebff"/>
+                  <rect x="4" y="7" width="2" height="2" fill="#fffdf5"/>
+                  <rect x="7" y="7" width="2" height="2" fill="#fffdf5"/>
+                  <rect x="10" y="7" width="2" height="2" fill="#fcc419"/>
+                  <rect x="4" y="10" width="2" height="2" fill="#fffdf5"/>
+                  <rect x="7" y="10" width="2" height="2" fill="#fffdf5"/>
+                  <rect x="10" y="10" width="2" height="4" fill="#40c057"/>
+                  <rect x="4" y="13" width="5" height="1" fill="#fffdf5"/>
+                </svg>
+              </span>
               <span class="subject-tag">CUỐI KỲ 1 • TOÁN</span>
             </div>
-            <span class="count-pill">350 câu hỏi</span>
+            <span class="count-pill">[350 CÂU]</span>
           </div>
-          <h3 class="card-title">Môn Toán — Ôn Cuối Kỳ 1 (On-TRR-2026)</h3>
+          <h3 class="card-title">Môn Toán — On-TRR-2026</h3>
           <p class="card-desc">
             Gộp trọn 3 bài: Bài 1 Toán Rời Rạc (100) • Bài 2 Đồ Thị (100) • Bài 3 Đại Số (50) – Giải Tích (50) – XSTK (50).
           </p>
           <div class="card-prog-row">
-            <span class="progress-chip" data-store="on_trr_2026_3bai_qz_progress_v1" data-total="350">✅ Đã thuộc: 0/350</span>
-            <span class="resume-pill-badge hidden" data-resume-store="on_trr_2026_3bai_qz_progress_v1">📌 Đang làm dở</span>
+            <span class="progress-chip" data-store="on_trr_2026_3bai_qz_progress_v1" data-total="350">✓ Thuộc: 0/350</span>
+            <span class="resume-pill-badge hidden" data-resume-store="on_trr_2026_3bai_qz_progress_v1">ĐANG DỞ!</span>
           </div>
           <div class="card-prog-track"><div class="card-prog-fill" data-fill-store="on_trr_2026_3bai_qz_progress_v1" data-total="350"></div></div>
           <div class="card-last-run" data-lastrun-store="on_trr_2026_3bai_qz_progress_v1">Lần cuối: Chưa bắt đầu làm bài</div>
         </div>
         <div class="card-actions">
-          <a class="btn-play" href="./on-trr-2026/">▶ Vào chọn bài</a>
-          <button class="btn-copy" type="button" data-path="./on-trr-2026/">📋 Link</button>
+          <a class="btn-play" href="./on-trr-2026/">▶ VÀO CHỌN BÀI</a>
+          <button class="btn-copy" type="button" data-path="./on-trr-2026/" aria-label="Sao chép link Môn Toán On-TRR-2026">[LINK]</button>
         </div>
       </article>
 
@@ -612,25 +1017,36 @@
         <div>
           <div class="card-head">
             <div class="subject-icon-wrap">
-              <span class="subject-icon ic-ps">🎨</span>
+              <span class="px-icon-frame">
+                <!-- 16x16 Pixel Paint Palette (Photoshop) -->
+                <svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                  <rect x="3" y="3" width="10" height="10" fill="#e6b89c"/>
+                  <rect x="2" y="5" width="12" height="6" fill="#e6b89c"/>
+                  <rect x="4" y="5" width="2" height="2" fill="#e03131"/>
+                  <rect x="7" y="4" width="2" height="2" fill="#fcc419"/>
+                  <rect x="10" y="5" width="2" height="2" fill="#2f9e44"/>
+                  <rect x="10" y="8" width="2" height="2" fill="#2b6cb0"/>
+                  <rect x="5" y="9" width="2" height="2" fill="#1b1f2a"/>
+                </svg>
+              </span>
               <span class="subject-tag">CUỐI KỲ 1 • PHOTOSHOP</span>
             </div>
-            <span class="count-pill">227 câu hỏi</span>
+            <span class="count-pill">[227 CÂU]</span>
           </div>
-          <h3 class="card-title">Môn Photoshop — Ôn Cuối Kỳ 1 (ĐHMT)</h3>
+          <h3 class="card-title">Photoshop — Ôn ĐHMT</h3>
           <p class="card-desc">
             Trọn bộ 227 câu ON TAP DHMT (Nhóm A – B – C) kèm 3 ảnh gốc &amp; 56 sơ đồ giao diện – hiệu ứng Photoshop CS.
           </p>
           <div class="card-prog-row">
-            <span class="progress-chip" data-store="photoshop_cuoi_ky_1_qz_progress_v1" data-total="227">✅ Đã thuộc: 0/227</span>
-            <span class="resume-pill-badge hidden" data-resume-store="photoshop_cuoi_ky_1_qz_progress_v1">📌 Đang làm dở</span>
+            <span class="progress-chip" data-store="photoshop_cuoi_ky_1_qz_progress_v1" data-total="227">✓ Thuộc: 0/227</span>
+            <span class="resume-pill-badge hidden" data-resume-store="photoshop_cuoi_ky_1_qz_progress_v1">ĐANG DỞ!</span>
           </div>
           <div class="card-prog-track"><div class="card-prog-fill" data-fill-store="photoshop_cuoi_ky_1_qz_progress_v1" data-total="227"></div></div>
           <div class="card-last-run" data-lastrun-store="photoshop_cuoi_ky_1_qz_progress_v1">Lần cuối: Chưa bắt đầu làm bài</div>
         </div>
         <div class="card-actions">
-          <a class="btn-play" href="./photoshop-cuoi-ky/">▶ Vào chọn phần</a>
-          <button class="btn-copy" type="button" data-path="./photoshop-cuoi-ky/">📋 Link</button>
+          <a class="btn-play" href="./photoshop-cuoi-ky/">▶ VÀO CHỌN PHẦN</a>
+          <button class="btn-copy" type="button" data-path="./photoshop-cuoi-ky/" aria-label="Sao chép link Môn Photoshop ĐHMT">[LINK]</button>
         </div>
       </article>
 
@@ -638,25 +1054,38 @@
         <div>
           <div class="card-head">
             <div class="subject-icon-wrap">
-              <span class="subject-icon ic-law">⚖️</span>
+              <span class="px-icon-frame">
+                <!-- 16x16 Pixel Justice Scales (Pháp Luật) -->
+                <svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                  <rect x="7" y="2" width="2" height="11" fill="#e67700"/>
+                  <rect x="4" y="13" width="8" height="2" fill="#e67700"/>
+                  <rect x="2" y="4" width="12" height="1" fill="#fcc419"/>
+                  <rect x="2" y="5" width="1" height="4" fill="#a6adc8"/>
+                  <rect x="4" y="5" width="1" height="4" fill="#a6adc8"/>
+                  <rect x="1" y="9" width="5" height="2" fill="#fcc419"/>
+                  <rect x="11" y="5" width="1" height="4" fill="#a6adc8"/>
+                  <rect x="13" y="5" width="1" height="4" fill="#a6adc8"/>
+                  <rect x="10" y="9" width="5" height="2" fill="#fcc419"/>
+                </svg>
+              </span>
               <span class="subject-tag">CUỐI KỲ 1 • PHÁP LUẬT</span>
             </div>
-            <span class="count-pill">150 câu hỏi</span>
+            <span class="count-pill">[150 CÂU]</span>
           </div>
-          <h3 class="card-title">Pháp Luật Đại Cương — Ôn Cuối Kỳ 1 (K31)</h3>
+          <h3 class="card-title">Pháp Luật Đại Cương (K31)</h3>
           <p class="card-desc">
             5 phần trọng tâm: Lý luận Nhà nước, Pháp luật, Các ngành luật cơ bản, Phòng chống tham nhũng &amp; Quyền con người.
           </p>
           <div class="card-prog-row">
-            <span class="progress-chip" data-store="phap_luat_dai_cuong_k31_qz_progress_v1" data-total="150">✅ Đã thuộc: 0/150</span>
-            <span class="resume-pill-badge hidden" data-resume-store="phap_luat_dai_cuong_k31_qz_progress_v1">📌 Đang làm dở</span>
+            <span class="progress-chip" data-store="phap_luat_dai_cuong_k31_qz_progress_v1" data-total="150">✓ Thuộc: 0/150</span>
+            <span class="resume-pill-badge hidden" data-resume-store="phap_luat_dai_cuong_k31_qz_progress_v1">ĐANG DỞ!</span>
           </div>
           <div class="card-prog-track"><div class="card-prog-fill" data-fill-store="phap_luat_dai_cuong_k31_qz_progress_v1" data-total="150"></div></div>
           <div class="card-last-run" data-lastrun-store="phap_luat_dai_cuong_k31_qz_progress_v1">Lần cuối: Chưa bắt đầu làm bài</div>
         </div>
         <div class="card-actions">
-          <a class="btn-play" href="./phap-luat-dai-cuong/">▶ Vào chọn phần</a>
-          <button class="btn-copy" type="button" data-path="./phap-luat-dai-cuong/">📋 Link</button>
+          <a class="btn-play" href="./phap-luat-dai-cuong/">▶ VÀO CHỌN PHẦN</a>
+          <button class="btn-copy" type="button" data-path="./phap-luat-dai-cuong/" aria-label="Sao chép link Pháp Luật Đại Cương K31">[LINK]</button>
         </div>
       </article>
 
@@ -664,25 +1093,35 @@
         <div>
           <div class="card-head">
             <div class="subject-icon-wrap">
-              <span class="subject-icon ic-it">💻</span>
+              <span class="px-icon-frame">
+                <!-- 16x16 Pixel Retro PC (Tin Học 1) -->
+                <svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                  <rect x="2" y="2" width="12" height="9" fill="#adb5bd"/>
+                  <rect x="3" y="3" width="10" height="7" fill="#1b1f2a"/>
+                  <rect x="4" y="4" width="4" height="1" fill="#40c057"/>
+                  <rect x="4" y="6" width="6" height="1" fill="#40c057"/>
+                  <rect x="6" y="11" width="4" height="2" fill="#868e96"/>
+                  <rect x="2" y="13" width="12" height="2" fill="#ced4da"/>
+                </svg>
+              </span>
               <span class="subject-tag">CUỐI KỲ 1 • TIN HỌC 1</span>
             </div>
-            <span class="count-pill">108 câu hỏi</span>
+            <span class="count-pill">[108 CÂU]</span>
           </div>
-          <h3 class="card-title">Tin Học 1 — Ôn Cuối Kỳ 1 (Windows &amp; Word)</h3>
+          <h3 class="card-title">Tin Học 1 (Windows &amp; Word)</h3>
           <p class="card-desc">
             108 câu chuẩn đề thi kèm 15 hình minh họa (8 chủ đề): Hệ đếm, Phần cứng – Windows, Bảng mã Font &amp; Microsoft Word.
           </p>
           <div class="card-prog-row">
-            <span class="progress-chip" data-store="tin_hoc_1_qz_progress_v1" data-total="108">✅ Đã thuộc: 0/108</span>
-            <span class="resume-pill-badge hidden" data-resume-store="tin_hoc_1_qz_progress_v1">📌 Đang làm dở</span>
+            <span class="progress-chip" data-store="tin_hoc_1_qz_progress_v1" data-total="108">✓ Thuộc: 0/108</span>
+            <span class="resume-pill-badge hidden" data-resume-store="tin_hoc_1_qz_progress_v1">ĐANG DỞ!</span>
           </div>
           <div class="card-prog-track"><div class="card-prog-fill" data-fill-store="tin_hoc_1_qz_progress_v1" data-total="108"></div></div>
           <div class="card-last-run" data-lastrun-store="tin_hoc_1_qz_progress_v1">Lần cuối: Chưa bắt đầu làm bài</div>
         </div>
         <div class="card-actions">
-          <a class="btn-play" href="./tin-hoc-1/">▶ Vào chọn phần</a>
-          <button class="btn-copy" type="button" data-path="./tin-hoc-1/">📋 Link</button>
+          <a class="btn-play" href="./tin-hoc-1/">▶ VÀO CHỌN PHẦN</a>
+          <button class="btn-copy" type="button" data-path="./tin-hoc-1/" aria-label="Sao chép link Tin Học 1">[LINK]</button>
         </div>
       </article>
     </div>
@@ -700,10 +1139,18 @@
   const btnTheme = document.getElementById("btn-portal-theme");
   function applyTheme(dark) {
     document.body.classList.toggle("theme-dark", !!dark);
-    btnTheme.textContent = dark ? "☀️ Giao diện sáng" : "🌙 Giao diện tối";
+    btnTheme.textContent = dark ? "[☀ SÁNG]" : "[☾ TỐI]";
+    btnTheme.setAttribute("aria-pressed", dark ? "true" : "false");
     try { localStorage.setItem("ontap_portal_theme_v1", dark ? "dark" : "light"); } catch (_) {}
   }
-  applyTheme(localStorage.getItem("ontap_portal_theme_v1") === "dark");
+  function syncThemeFromStorage() {
+    let dark = false;
+    try { dark = localStorage.getItem("ontap_portal_theme_v1") === "dark"; } catch (_) {}
+    document.body.classList.toggle("theme-dark", dark);
+    btnTheme.textContent = dark ? "[☀ SÁNG]" : "[☾ TỐI]";
+    btnTheme.setAttribute("aria-pressed", dark ? "true" : "false");
+  }
+  syncThemeFromStorage();
   btnTheme.addEventListener("click", () => applyTheme(!document.body.classList.contains("theme-dark")));
 
   function escHtml(s) {
@@ -713,6 +1160,7 @@
   function fmtStamp(ts) {
     if (!ts) return "";
     const d = new Date(ts);
+    if (Number.isNaN(d.getTime())) return "";
     const hh = String(d.getHours()).padStart(2, "0");
     const mm = String(d.getMinutes()).padStart(2, "0");
     const dd = String(d.getDate()).padStart(2, "0");
@@ -721,83 +1169,183 @@
   }
 
   const SUBJECT_META = [
-    { key: "on_trr_2026_3bai_qz_progress_v1", total: 350, name: "📐 Toán (On-TRR-2026)", href: "./on-trr-2026/", color: "#4f46e5" },
-    { key: "photoshop_cuoi_ky_1_qz_progress_v1", total: 227, name: "🎨 Photoshop (ĐHMT)", href: "./photoshop-cuoi-ky/", color: "#db2777" },
-    { key: "phap_luat_dai_cuong_k31_qz_progress_v1", total: 150, name: "⚖️ Pháp Luật ĐC (K31)", href: "./phap-luat-dai-cuong/", color: "#0284c7" },
-    { key: "tin_hoc_1_qz_progress_v1", total: 108, name: "💻 Tin Học 1", href: "./tin-hoc-1/", color: "#059669" }
+    { key: "on_trr_2026_3bai_qz_progress_v1", total: 350, name: "Toán (On-TRR-2026)", href: "./on-trr-2026/", color: "#2b6cb0" },
+    { key: "photoshop_cuoi_ky_1_qz_progress_v1", total: 227, name: "Photoshop (ĐHMT)", href: "./photoshop-cuoi-ky/", color: "#d6336c" },
+    { key: "phap_luat_dai_cuong_k31_qz_progress_v1", total: 150, name: "Pháp Luật ĐC (K31)", href: "./phap-luat-dai-cuong/", color: "#e67700" },
+    { key: "tin_hoc_1_qz_progress_v1", total: 108, name: "Tin Học 1", href: "./tin-hoc-1/", color: "#2f9e44" }
   ];
 
-  let totalMastered = 0;
-  let totalMistakes = 0;
-  let totalDrafts = 0;
-  let totalQuestions = 0;
-  const ovRowsHtml = [];
+  function renderDashboard() {
+    let totalMastered = 0;
+    let totalMistakes = 0;
+    let totalDrafts = 0;
+    let totalQuestions = 0;
+    const ovRowsHtml = [];
 
-  SUBJECT_META.forEach((sub) => {
-    totalQuestions += sub.total;
-    let mastered = 0, mistakes = 0, lastRun = null;
-    try {
-      const raw = localStorage.getItem(sub.key);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        mastered = parsed && parsed.mastered ? Object.keys(parsed.mastered).length : 0;
-        mistakes = parsed && parsed.mistakes ? Object.keys(parsed.mistakes).length : 0;
-        lastRun = parsed && parsed.lastRun ? parsed.lastRun : null;
-      }
-    } catch (_) {}
-    totalMastered += mastered;
-    totalMistakes += mistakes;
+    SUBJECT_META.forEach((sub) => {
+      totalQuestions += sub.total;
+      let mastered = 0, mistakes = 0, lastRun = null;
+      try {
+        const raw = localStorage.getItem(sub.key);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          mastered = parsed && parsed.mastered ? Object.keys(parsed.mastered).length : 0;
+          mistakes = parsed && parsed.mistakes ? Object.keys(parsed.mistakes).length : 0;
+          lastRun = parsed && parsed.lastRun ? parsed.lastRun : null;
+        }
+      } catch (_) {}
+      totalMastered += mastered;
+      totalMistakes += mistakes;
 
-    let draft = null;
-    try {
-      const activeRaw = localStorage.getItem(sub.key + "_active_session_v1");
-      if (activeRaw) draft = JSON.parse(activeRaw);
-    } catch (_) {}
+      let draft = null;
+      try {
+        const activeRaw = localStorage.getItem(sub.key + "_active_session_v1");
+        if (activeRaw) draft = JSON.parse(activeRaw);
+      } catch (_) {}
 
-    let lastLineText = "Chưa bắt đầu làm bài";
-    if (draft && Array.isArray(draft.items) && draft.items.length > 0 && (!lastRun || (draft.savedAt || 0) >= (lastRun.at || 0))) {
-      totalDrafts += 1;
-      let ans = 0;
-      draft.items.forEach((it) => { if (it.sel !== null && it.sel !== undefined) ans += 1; });
-      const curQ = Math.min((draft.index || 0) + 1, draft.items.length);
-      lastLineText = `📌 Đang dở Câu ${curQ}/${draft.items.length} (đã làm ${ans}/${draft.items.length}) • ${fmtStamp(draft.savedAt)}`;
       const badge = document.querySelector(`[data-resume-store="${sub.key}"]`);
-      if (badge) badge.classList.remove("hidden");
-    } else if (lastRun) {
-      lastLineText = `🏁 Lần cuối: ${lastRun.score}đ (✓ ${lastRun.right} • ✕ ${lastRun.wrong} / ${lastRun.total} câu) • ${fmtStamp(lastRun.at)}`;
-    } else if (mastered > 0 || mistakes > 0) {
-      lastLineText = `📝 Đã ôn: ✓ ${mastered} thuộc • ✕ ${mistakes} cần ôn`;
-    }
+      if (badge) badge.classList.add("hidden");
 
-    const chip = document.querySelector(`.progress-chip[data-store="${sub.key}"]`);
-    if (chip && (mastered > 0 || mistakes > 0)) {
-      chip.textContent = `✅ Đã thuộc: ${mastered}/${sub.total} • 🔁 Cần ôn: ${mistakes}`;
-    }
-    const pct = sub.total > 0 ? Math.min(100, Math.round((mastered / sub.total) * 100)) : 0;
-    const fill = document.querySelector(`.card-prog-fill[data-fill-store="${sub.key}"]`);
-    if (fill) fill.style.width = `${pct}%`;
+      let ans = 0;
+      if (draft && Array.isArray(draft.items)) {
+        draft.items.forEach((it) => { if (it.sel !== null && it.sel !== undefined) ans += 1; });
+      }
+      const hasActiveDraft = !!(
+        draft && Array.isArray(draft.items) && draft.items.length > 0 &&
+        !draft.submitted && (ans > 0 || (draft.index || 0) > 0) &&
+        (!lastRun || (draft.savedAt || 0) >= (lastRun.at || 0))
+      );
 
-    const cardLast = document.querySelector(`[data-lastrun-store="${sub.key}"]`);
-    if (cardLast) cardLast.textContent = lastLineText;
+      let lastLineText = "Chưa bắt đầu làm bài";
+      if (hasActiveDraft) {
+        totalDrafts += 1;
+        const curQ = Math.min((draft.index || 0) + 1, draft.items.length);
+        const st = fmtStamp(draft.savedAt);
+        lastLineText = `📌 Đang dở Câu ${curQ}/${draft.items.length} (đã làm ${ans}/${draft.items.length})${st ? " • " + st : ""}`;
+        if (badge) badge.classList.remove("hidden");
+      } else if (lastRun) {
+        const st = fmtStamp(lastRun.at);
+        lastLineText = `🏁 Lần cuối: ${lastRun.score}đ (✓ ${lastRun.right} • ✕ ${lastRun.wrong} / ${lastRun.total} câu)${st ? " • " + st : ""}`;
+      } else if (mastered > 0 || mistakes > 0) {
+        lastLineText = `📝 Đã ôn: ✓ ${mastered} thuộc • ✕ ${mistakes} cần ôn`;
+      }
 
-    ovRowsHtml.push(
-      `<a class="ov-sub-row" href="${sub.href}">` +
-      `<div class="ov-sub-top"><span>${escHtml(sub.name)}</span><span>${mastered}/${sub.total} (${pct}%)</span></div>` +
-      `<div class="ov-sub-bar"><div class="ov-sub-fill" style="width:${pct}%; background:${sub.color};"></div></div>` +
-      `<div class="ov-last-line">${escHtml(lastLineText)}</div>` +
-      `</a>`
-    );
+      const chip = document.querySelector(`.progress-chip[data-store="${sub.key}"]`);
+      if (chip) {
+        chip.textContent = (mastered > 0 || mistakes > 0)
+          ? `✓ Thuộc: ${mastered}/${sub.total} • ✕ Ôn: ${mistakes}`
+          : `✓ Thuộc: 0/${sub.total}`;
+      }
+      const pct = sub.total > 0 ? Math.min(100, Math.round((mastered / sub.total) * 100)) : 0;
+      const fill = document.querySelector(`.card-prog-fill[data-fill-store="${sub.key}"]`);
+      if (fill) fill.style.width = `${pct}%`;
+
+      const cardLast = document.querySelector(`[data-lastrun-store="${sub.key}"]`);
+      if (cardLast) cardLast.textContent = lastLineText;
+
+      ovRowsHtml.push(
+        `<a class="ov-sub-row" href="${sub.href}">` +
+        `<div class="ov-sub-top"><span>▸ ${escHtml(sub.name)}</span><span>${mastered}/${sub.total} (${pct}%)</span></div>` +
+        `<div class="ov-sub-bar"><div class="ov-sub-fill" style="width:${pct}%; background:${sub.color};"></div></div>` +
+        `<div class="ov-last-line">${escHtml(lastLineText)}</div>` +
+        `</a>`
+      );
+    });
+
+    document.getElementById("overview-subjects").innerHTML = ovRowsHtml.join("");
+
+    const overallPct = totalQuestions > 0 ? Math.min(100, Math.round((totalMastered / totalQuestions) * 100)) : 0;
+    document.getElementById("overall-pct").textContent = `${overallPct}%`;
+    document.getElementById("overall-text").textContent = `Đã thuộc ${totalMastered}/${totalQuestions} câu (${overallPct}%)`;
+    document.getElementById("overall-fill").style.width = `${overallPct}%`;
+    document.getElementById("kpi-mastered").textContent = String(totalMastered);
+    document.getElementById("kpi-mistakes").textContent = String(totalMistakes);
+    document.getElementById("kpi-drafts").textContent = String(totalDrafts);
+  }
+
+  renderDashboard();
+  window.addEventListener("pageshow", () => { syncThemeFromStorage(); renderDashboard(); });
+  window.addEventListener("storage", () => { syncThemeFromStorage(); renderDashboard(); });
+
+  // Export / Import XP Backup (JSON)
+  const xpMsg = document.getElementById("xp-backup-msg");
+  const importInput = document.getElementById("input-import-xp");
+  document.getElementById("btn-export-xp").addEventListener("click", () => {
+    const subjects = {};
+    const drafts = {};
+    SUBJECT_META.forEach((sub) => {
+      try {
+        const raw = localStorage.getItem(sub.key);
+        if (raw) subjects[sub.key] = JSON.parse(raw);
+      } catch (_) {}
+      try {
+        const dRaw = localStorage.getItem(sub.key + "_active_session_v1");
+        if (dRaw) drafts[sub.key + "_active_session_v1"] = JSON.parse(dRaw);
+      } catch (_) {}
+    });
+    const payload = {
+      version: 1,
+      exportedAt: Date.now(),
+      theme: localStorage.getItem("ontap_portal_theme_v1") || "light",
+      uiStyle: localStorage.getItem("ontap_ui_style_v1") || "studio",
+      subjects,
+      drafts
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "ontap-cuoiky1-xp-backup.json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    xpMsg.textContent = "✓ Đã tải xuống file sao lưu XP!";
   });
 
-  document.getElementById("overview-subjects").innerHTML = ovRowsHtml.join("");
-
-  const overallPct = totalQuestions > 0 ? Math.round((totalMastered / totalQuestions) * 100) : 0;
-  document.getElementById("overall-pct").textContent = `${overallPct}%`;
-  document.getElementById("overall-text").textContent = `Đã thuộc ${totalMastered}/${totalQuestions} câu (${overallPct}%)`;
-  document.getElementById("overall-fill").style.width = `${overallPct}%`;
-  document.getElementById("kpi-mastered").textContent = String(totalMastered);
-  document.getElementById("kpi-mistakes").textContent = String(totalMistakes);
-  document.getElementById("kpi-drafts").textContent = String(totalDrafts);
+  document.getElementById("btn-import-xp").addEventListener("click", () => importInput.click());
+  importInput.addEventListener("change", async (e) => {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = "";
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const data = JSON.parse(text);
+      if (!data || typeof data !== "object" || typeof data.subjects !== "object") {
+        xpMsg.textContent = "✕ File JSON không đúng định dạng sao lưu.";
+        return;
+      }
+      if (!confirm("Khôi phục tiến độ từ file này? Dữ liệu tiến độ hiện tại trên trình duyệt sẽ được thay thế.")) return;
+      const validKeys = new Set(SUBJECT_META.map((s) => s.key));
+      SUBJECT_META.forEach((s) => {
+        localStorage.removeItem(s.key);
+        localStorage.removeItem(s.key + "_active_session_v1");
+      });
+      Object.entries(data.subjects || {}).forEach(([k, v]) => {
+        if (validKeys.has(k) && v && typeof v === "object") {
+          localStorage.setItem(k, JSON.stringify(v));
+        }
+      });
+      Object.entries(data.drafts || {}).forEach(([k, v]) => {
+        const baseKey = k.replace(/_active_session_v1$/, "");
+        if (k.endsWith("_active_session_v1") && validKeys.has(baseKey) && v && typeof v === "object") {
+          localStorage.setItem(k, JSON.stringify(v));
+        }
+      });
+      if (data.theme === "dark" || data.theme === "light") {
+        localStorage.setItem("ontap_portal_theme_v1", data.theme);
+      }
+      if (["studio", "moonlight", "calm", "sakura", "glass", "pixel"].includes(data.uiStyle)) {
+        localStorage.setItem("ontap_ui_style_v1", data.uiStyle);
+        if (window.ontapUiStyle) window.ontapUiStyle.set(data.uiStyle);
+      }
+      syncThemeFromStorage();
+      renderDashboard();
+      xpMsg.textContent = "✓ Đã khôi phục tiến độ thành công!";
+    } catch (_) {
+      xpMsg.textContent = "✕ Không đọc được file JSON.";
+    }
+  });
 
   document.querySelectorAll(".btn-copy").forEach((btn) => {
     const origText = btn.textContent;
@@ -814,7 +1362,7 @@
         ta.remove();
       }
       btn.classList.add("copied");
-      btn.textContent = "✓ Đã chép";
+      btn.textContent = "[✓ OK]";
       setTimeout(() => {
         btn.classList.remove("copied");
         btn.textContent = origText;
@@ -823,5 +1371,6 @@
   });
 })();
 </script>
+<script src="./assets/ui-switcher.js"></script>
 </body>
 </html>

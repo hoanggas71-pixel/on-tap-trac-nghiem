@@ -2,6 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%231b1f2a'/%3E%3Crect x='2' y='2' width='12' height='12' fill='%232f9e44'/%3E%3Crect x='7' y='4' width='2' height='2' fill='%23fcc419'/%3E%3Crect x='5' y='6' width='6' height='2' fill='%23fcc419'/%3E%3Crect x='7' y='8' width='2' height='2' fill='%23fcc419'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <title>Ôn Cuối Kỳ 1 — Môn Toán (On-TRR-2026 • 350 Câu)</title>
 <style>
@@ -1077,6 +1078,7 @@
 <link rel="stylesheet" href="../assets/quiz-modern.css">
 </head>
 <body>
+<script>try{var _r=localStorage.getItem('ontap_ui_style_v1');var _us=['studio','moonlight','calm','sakura','glass','pixel'].includes(_r)?_r:'studio';document.body.classList.add('ui-'+_us);}catch(_){document.body.classList.add('ui-studio');}</script>
 
 <section id="screen-start" class="screen">
   <div class="cover-container">
@@ -1134,6 +1136,7 @@
 
       <p class="section-label">Hoặc chọn phạm vi chi tiết</p>
       <select id="scope-select" class="scope-select"></select>
+      <label class="toggle-pill unmastered-filter-pill"><span>🎯 Chỉ lấy câu chưa thuộc trong phần đã chọn</span><input type="checkbox" id="opt-only-unmastered"></label>
 
       <div class="toggles-grid">
         <label class="toggle-item">
@@ -1285,7 +1288,7 @@
 
   <div class="browse-container">
     <div class="browse-controls">
-      <input id="browse-search" class="input-box" type="search" placeholder="Tìm theo số câu (vd: 64) hoặc từ khóa (vd: Layer, Ctrl+J, Vector)...">
+      <input id="browse-search" class="input-box" type="search" placeholder="Tìm theo số câu (vd: 64) hoặc từ khóa (vd: đồ thị, ma trận, xác suất)...">
       <select id="browse-topic" class="input-box"></select>
     </div>
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
@@ -1314,12 +1317,15 @@
 
   <div class="flashcard-wrap">
     <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+      <label class="toggle-pill" style="display:inline-flex;align-items:center;gap:6px;padding:7px 11px;font-size:12.5px;cursor:pointer;"><input type="checkbox" id="fc-only-unmastered"><span>Chưa thuộc</span></label>
       <select id="fc-topic" class="input-box" style="flex:1; min-width:220px;"></select>
       <button id="btn-fc-opts-toggle" class="icon-btn" type="button">Ẩn lựa chọn A–D</button>
     </div>
 
+    <div id="fc-empty-notice" class="fc-empty-notice hidden"></div>
+    <div id="fc-toast" class="fc-toast hidden"></div>
     <div class="flashcard-scene">
-      <div id="flashcard-inner" class="flashcard-inner">
+      <div id="flashcard-inner" class="flashcard-inner" role="button" tabindex="0" aria-label="Lật thẻ ghi nhớ">
         <div class="flashcard-face flashcard-front">
           <div>
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
@@ -1346,6 +1352,7 @@
             <div class="q-counter" style="margin-bottom:10px;">✓ ĐÁP ÁN ĐÚNG</div>
             <div id="fc-back-answer" style="font-size:18px; font-weight:800; color:var(--green); line-height:1.45; margin-bottom:14px;"></div>
             <div id="fc-back-warning" class="warning-box hidden"></div>
+            <div id="fc-back-fig" class="figure-box hidden" style="margin-bottom:10px;"><img id="fc-back-img" src="" alt=""><div id="fc-back-cap" class="figure-caption"></div></div>
             <div id="fc-back-exp" class="explanation-box" style="margin-top:0;"></div>
           </div>
           <div style="text-align:center; font-size:12.5px; color:var(--text-muted); font-weight:600; margin-top:12px;">
@@ -1368,7 +1375,7 @@
   </div>
 </section>
 
-<div id="palette-modal" class="modal-backdrop hidden">
+<div id="palette-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
   <div class="palette-panel">
     <div style="display:flex; justify-content:space-between; align-items:center;">
       <h3 style="margin:0; font-size:17px;">🗺️ Danh sách câu hỏi</h3>
@@ -1381,7 +1388,7 @@
   </div>
 </div>
 
-<div id="lightbox-modal" class="modal-backdrop hidden">
+<div id="lightbox-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
   <div class="lightbox-panel">
     <img id="lightbox-img" src="" alt="Phóng to hình">
     <div style="display:flex; align-items:center; gap:12px;">
@@ -1391,7 +1398,7 @@
   </div>
 </div>
 
-<div id="share-modal" class="modal-backdrop hidden">
+<div id="share-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
   <div class="palette-panel" style="max-width:520px;">
     <div style="display:flex; justify-content:space-between; align-items:center;">
       <h3 style="margin:0; font-size:17px;">🔗 Chia sẻ Bộ Đề Ôn TRR 2026</h3>
@@ -1445,6 +1452,7 @@
         elapsedSec: quizSession.elapsedSec || 0,
         shuffleQ: !!quizSession.shuffleQ,
         shuffleOpt: !!quizSession.shuffleOpt,
+        submitted: false,
         lastScope: quizSession.lastScope || "all",
         scopeLabel: quizSession.scopeLabel || (optEl ? optEl.textContent : "Bài ôn tập"),
         items: quizSession.items.map((it) => ({
@@ -1477,7 +1485,7 @@
           else wrong += 1;
         }
       });
-      if (answered >= saved.items.length) return null;
+      if (saved.submitted || (answered === 0 && (saved.index || 0) === 0)) return null;
       return { saved, total: saved.items.length, answered, right, wrong };
     } catch (_) {
       return null;
@@ -1634,7 +1642,8 @@
     starred: {},
     darkCard: false,
     autoNext: true,
-    soundOn: true
+    soundOn: true,
+    lastRun: null
   };
 
   function loadStore() {
@@ -1649,7 +1658,8 @@
             starred: parsed.starred || {},
             darkCard: !!parsed.darkCard,
             autoNext: parsed.autoNext !== undefined ? !!parsed.autoNext : true,
-            soundOn: parsed.soundOn !== undefined ? !!parsed.soundOn : true
+            soundOn: parsed.soundOn !== undefined ? !!parsed.soundOn : true,
+            lastRun: parsed.lastRun || null
           };
         }
       }
@@ -1711,6 +1721,28 @@
       [a[i], a[j]] = [a[j], a[i]];
     }
     return a;
+  }
+
+  function foldVi(str) {
+    return String(str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐ]/g, "d").toLowerCase();
+  }
+  function highlightFoldedHtml(rawText, rawQuery) {
+    const s = String(rawText || "");
+    const qf = foldVi(rawQuery).trim();
+    if (!qf) return escHtml(s);
+    const sf = foldVi(s);
+    if (sf.length !== s.length) {
+      const idx = sf.indexOf(qf);
+      if (idx === -1) return escHtml(s);
+      return escHtml(s.slice(0, idx)) + '<mark class="hl-match">' + escHtml(s.slice(idx, idx + qf.length)) + '</mark>' + escHtml(s.slice(idx + qf.length));
+    }
+    let out = "", pos = 0, hit = sf.indexOf(qf, pos);
+    while (hit !== -1) {
+      out += escHtml(s.slice(pos, hit)) + '<mark class="hl-match">' + escHtml(s.slice(hit, hit + qf.length)) + '</mark>';
+      pos = hit + qf.length;
+      hit = sf.indexOf(qf, pos);
+    }
+    return out + escHtml(s.slice(pos));
   }
 
   function formatTime(sec) {
@@ -1901,7 +1933,7 @@
     });
   }
 
-  function startQuizWithPool(pool, shuffleQ, shuffleOpt, scopeTag) {
+  function startQuizWithPool(pool, shuffleQ, shuffleOpt, scopeTag, customScopeLabel) {
     clearQuizTimers();
     quizSession = {
       items: buildSessionItems(pool, shuffleQ, shuffleOpt),
@@ -1914,7 +1946,7 @@
       shuffleQ,
       shuffleOpt,
       lastScope: scopeTag,
-      scopeLabel: (document.getElementById("scope-select") && document.getElementById("scope-select").selectedOptions[0]) ? document.getElementById("scope-select").selectedOptions[0].textContent : "Bài ôn tập"
+      scopeLabel: customScopeLabel || ((document.getElementById("scope-select") && document.getElementById("scope-select").selectedOptions[0]) ? document.getElementById("scope-select").selectedOptions[0].textContent : "Bài ôn tập")
     };
     document.getElementById("quiz-timer").textContent = "00:00";
     quizSession.timerId = setInterval(() => {
@@ -1924,6 +1956,7 @@
     updateQuizTopBarToggles();
     showScreen("quiz");
     renderCurrentQuizQuestion();
+    saveActiveSession();
   }
 
   function updateQuizTopBarToggles() {
@@ -2063,6 +2096,7 @@
     } else {
       quizSession.streak = 0;
       store.mistakes[item.q.num] = true;
+      delete store.mastered[item.q.num];
     }
     saveStore();
     saveActiveSession();
@@ -2210,13 +2244,15 @@
       if (it.selectedDisplayIdx !== null && !isRight) {
         const wrongLine = document.createElement("div");
         wrongLine.style.cssText = "font-size:13.5px; color:var(--red); font-weight:600; margin-bottom:4px;";
-        wrongLine.textContent = `✕ Bạn chọn: ${LABELS[it.selectedDisplayIdx]}. ${it.displayOptions[it.selectedDisplayIdx]}`;
+        if (it.displayOptionsHtml && it.displayOptionsHtml[it.selectedDisplayIdx]) wrongLine.innerHTML = `✕ Bạn chọn: ${LABELS[it.selectedDisplayIdx]}. ` + it.displayOptionsHtml[it.selectedDisplayIdx];
+        else wrongLine.textContent = `✕ Bạn chọn: ${LABELS[it.selectedDisplayIdx]}. ${it.displayOptions[it.selectedDisplayIdx]}`;
         box.appendChild(wrongLine);
       }
 
       const rightLine = document.createElement("div");
       rightLine.style.cssText = "font-size:13.5px; color:var(--green); font-weight:700; margin-bottom:6px;";
-      rightLine.textContent = `✓ Đáp án đúng: ${LABELS[it.displayAnswer]}. ${it.displayOptions[it.displayAnswer]}`;
+      if (it.displayOptionsHtml && it.displayOptionsHtml[it.displayAnswer]) rightLine.innerHTML = `✓ Đáp án đúng: ${LABELS[it.displayAnswer]}. ` + it.displayOptionsHtml[it.displayAnswer];
+      else rightLine.textContent = `✓ Đáp án đúng: ${LABELS[it.displayAnswer]}. ${it.displayOptions[it.displayAnswer]}`;
       box.appendChild(rightLine);
 
       const expLine = document.createElement("div");
@@ -2252,6 +2288,7 @@
         quizSession.index = idx;
         closePalette();
         renderCurrentQuizQuestion();
+        saveActiveSession();
       });
       grid.appendChild(cell);
     });
@@ -2271,7 +2308,8 @@
   }
 
   function renderBrowseList() {
-    const query = document.getElementById("browse-search").value.trim().toLowerCase();
+    const rawQuery = document.getElementById("browse-search").value.trim();
+    const query = foldVi(rawQuery);
     const topicVal = document.getElementById("browse-topic").value;
 
     const list = QUESTIONS.filter((q) => {
@@ -2279,8 +2317,8 @@
       if (browseFilter === "mistakes" && !store.mistakes[q.num]) return false;
       if (browseFilter === "starred" && !store.starred[q.num]) return false;
       if (query) {
-        const cleanQuery = query.replace(/^câu\s*#?/, "").trim();
-        const hay = `${q.num} ${q.question} ${q.options.join(" ")} ${q.explanation}`.toLowerCase();
+        const cleanQuery = query.replace(/^cau\s*#?/, "").trim();
+        const hay = foldVi(`${q.num} ${q.orig || ""} ${q.origId || ""} ${TOPICS[q.topic]} ${q.question} ${q.options.join(" ")} ${q.explanation || ""} ${q.warning || ""}`);
         if (String(q.num) === cleanQuery) return true;
         return hay.includes(query);
       }
@@ -2322,7 +2360,7 @@
 
       const qTitle = document.createElement("div");
       qTitle.style.cssText = "font-weight:700; font-size:15.5px; line-height:1.45; margin-bottom:8px;";
-      qTitle.textContent = q.question;
+      qTitle.innerHTML = highlightFoldedHtml(q.question, rawQuery);
       card.appendChild(qTitle);
 
       if (q.warning) {
@@ -2354,7 +2392,7 @@
         if (q.optionsHtml && q.optionsHtml[idx]) {
           oDiv.innerHTML = `${LABELS[idx]}. ${q.optionsHtml[idx]}${browseShowAns && isAns ? "  ✓" : ""}`;
         } else {
-          oDiv.textContent = `${LABELS[idx]}. ${opt}${browseShowAns && isAns ? "  ✓" : ""}`;
+          oDiv.innerHTML = escHtml(LABELS[idx] + ". ") + highlightFoldedHtml(opt, rawQuery) + (browseShowAns && isAns ? "  ✓" : "");
         }
         card.appendChild(oDiv);
       });
@@ -2381,20 +2419,47 @@
     const sel = document.getElementById("fc-topic");
     sel.innerHTML =
       `<option value="all">Tất cả ${QUESTIONS.length} thẻ</option>` +
+      `<option value="unmastered">Chỉ câu chưa thuộc</option>` +
       `<option value="mistakes">Chỉ câu từng làm sai</option>` +
       `<option value="starred">Chỉ câu gắn sao ⭐</option>` +
       TOPICS.map((t, i) => `<option value="topic:${i}">Chủ đề ${i + 1}: ${escHtml(t)}</option>`).join("");
   }
 
+  function showFcToast(msg) {
+    const el = document.getElementById("fc-toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.remove("hidden");
+    clearTimeout(el._tid);
+    el._tid = setTimeout(() => el.classList.add("hidden"), 3000);
+  }
+
   function applyFlashcardFilter(doShuffle) {
     const val = document.getElementById("fc-topic").value;
+    const onlyUnm = document.getElementById("fc-only-unmastered") && document.getElementById("fc-only-unmastered").checked;
     let pool = QUESTIONS.filter((q) => {
-      if (val === "mistakes") return !!store.mistakes[q.num];
-      if (val === "starred") return !!store.starred[q.num];
-      if (val.startsWith("topic:")) return q.topic === Number(val.split(":")[1]);
+      if (val === "unmastered" && store.mastered[q.num]) return false;
+      if (val === "mistakes" && !store.mistakes[q.num]) return false;
+      if (val === "starred" && !store.starred[q.num]) return false;
+      if (val.startsWith("topic:") && q.topic !== Number(val.split(":")[1])) return false;
+      if (onlyUnm && store.mastered[q.num]) return false;
       return true;
     });
-    if (pool.length === 0) pool = QUESTIONS.slice();
+    const emptyEl = document.getElementById("fc-empty-notice");
+    const sceneEl = document.querySelector(".flashcard-scene");
+    if (pool.length === 0) {
+      if (emptyEl) {
+        emptyEl.textContent = "Không có thẻ nào trong mục lọc này. Hãy đổi chủ đề hoặc bỏ chọn \"Chưa thuộc\".";
+        emptyEl.classList.remove("hidden");
+      }
+      if (sceneEl) sceneEl.classList.add("hidden");
+      fcState.deck = [];
+      fcState.idx = 0;
+      document.getElementById("fc-counter-pill").textContent = "🃏 0/0";
+      return;
+    }
+    if (emptyEl) emptyEl.classList.add("hidden");
+    if (sceneEl) sceneEl.classList.remove("hidden");
     if (doShuffle) pool = shuffleArray(pool);
     fcState.deck = pool;
     fcState.idx = 0;
@@ -2403,6 +2468,7 @@
   }
 
   function renderFlashcard() {
+    if (!fcState.deck || fcState.deck.length === 0) return;
     const total = fcState.deck.length;
     const q = fcState.deck[fcState.idx];
     const inner = document.getElementById("flashcard-inner");
@@ -2451,6 +2517,18 @@
       warnEl.classList.add("hidden");
     }
     document.getElementById("fc-back-exp").textContent = q.explanation;
+    const bFigWrap = document.getElementById("fc-back-fig");
+    const bFigImg = document.getElementById("fc-back-img");
+    if (bFigWrap && bFigImg) {
+      if (typeof IMAGES !== "undefined" && q.figure && IMAGES[q.figure]) {
+        bFigImg.src = IMAGES[q.figure];
+        bFigImg.alt = q.figure;
+        document.getElementById("fc-back-cap").textContent = `${q.figure} — Nhấp ảnh để phóng to`;
+        bFigWrap.classList.remove("hidden");
+      } else {
+        bFigWrap.classList.add("hidden");
+      }
+    }
 
     document.getElementById("btn-fc-prev").disabled = fcState.idx === 0;
     document.getElementById("btn-fc-next").disabled = fcState.idx === total - 1;
@@ -2510,6 +2588,14 @@
       pool = QUESTIONS.filter((q) => q.topic === idx);
     }
 
+    const onlyUnmastered = document.getElementById("opt-only-unmastered") && document.getElementById("opt-only-unmastered").checked;
+    if (onlyUnmastered && scope !== "unmastered" && scope !== "mistakes" && scope !== "starred") {
+      pool = pool.filter((q) => !store.mastered[q.num]);
+      if (pool.length === 0) {
+        alert("Tuyệt vời! Bạn đã thuộc hết câu hỏi trong phần đã chọn.");
+        return;
+      }
+    }
     startQuizWithPool(pool, forceShuffleQ, shuffleOpt, scope);
   });
 
@@ -2571,7 +2657,7 @@
       .filter((it) => it.selectedDisplayIdx !== it.displayAnswer)
       .map((it) => it.q);
     if (wrongPool.length > 0) {
-      startQuizWithPool(wrongPool, quizSession.shuffleQ, quizSession.shuffleOpt, "retry-wrong");
+      startQuizWithPool(wrongPool, quizSession.shuffleQ, quizSession.shuffleOpt, "retry-wrong", "Làm lại " + wrongPool.length + " câu sai");
     }
   });
   document.getElementById("btn-restart-same").addEventListener("click", () => {
@@ -2587,7 +2673,11 @@
     renderBrowseList();
     showScreen("browse");
   });
-  document.getElementById("browse-search").addEventListener("input", renderBrowseList);
+  let browseDebounceTimer = null;
+  document.getElementById("browse-search").addEventListener("input", () => {
+    clearTimeout(browseDebounceTimer);
+    browseDebounceTimer = setTimeout(renderBrowseList, 150);
+  });
   document.getElementById("browse-topic").addEventListener("change", renderBrowseList);
   document.querySelectorAll("[data-bfilter]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -2609,6 +2699,15 @@
     showScreen("flashcard");
   });
   document.getElementById("fc-topic").addEventListener("change", () => applyFlashcardFilter(false));
+  if (document.getElementById("fc-only-unmastered")) {
+    document.getElementById("fc-only-unmastered").addEventListener("change", () => applyFlashcardFilter(false));
+  }
+  if (document.getElementById("fc-back-img")) {
+    document.getElementById("fc-back-img").addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (fcState.deck[fcState.idx]) openLightbox(fcState.deck[fcState.idx].figure);
+    });
+  }
   document.getElementById("btn-fc-shuffle").addEventListener("click", () => applyFlashcardFilter(true));
   document.getElementById("btn-fc-opts-toggle").addEventListener("click", (e) => {
     fcState.showFrontOpts = !fcState.showFrontOpts;
@@ -2644,13 +2743,16 @@
     delete store.mastered[qNum];
     saveStore();
     if (fcState.idx < fcState.deck.length - 1) { fcState.idx += 1; fcState.flipped = false; renderFlashcard(); }
+    else { showFcToast("✓ Đã đánh dấu Chưa nhớ cho thẻ cuối cùng!"); }
   });
   document.getElementById("btn-fc-known").addEventListener("click", () => {
+    if (!fcState.deck[fcState.idx]) return;
     const qNum = fcState.deck[fcState.idx].num;
     store.mastered[qNum] = true;
     delete store.mistakes[qNum];
     saveStore();
     if (fcState.idx < fcState.deck.length - 1) { fcState.idx += 1; fcState.flipped = false; renderFlashcard(); }
+    else { showFcToast("✓ Đã lưu Đã thuộc cho thẻ cuối cùng!"); }
   });
 
   document.getElementById("btn-reset-progress").addEventListener("click", () => {
@@ -2658,6 +2760,8 @@
       store.mastered = {};
       store.mistakes = {};
       store.starred = {};
+      store.lastRun = null;
+      clearSavedSession();
       saveStore();
       refreshStartScreen();
   syncPartPickerUI();
@@ -2677,7 +2781,8 @@
       if (e.key === "Escape") closePalette();
       return;
     }
-    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "SELECT")) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.target.tagName === "TEXTAREA")) return;
 
     if (activeScreen === "quiz") {
       const k = e.key.toUpperCase();
@@ -2690,6 +2795,7 @@
         const item = quizSession.items[quizSession.index];
         if (item && idx < item.displayOptions.length) handleSelectOption(idx);
       } else if (e.key === "ArrowRight" || e.key === "Enter") {
+        if (e.key === "Enter" && e.target && e.target.tagName === "BUTTON") return;
         goNextQuizQuestion();
       } else if (e.key === "ArrowLeft") {
         goPrevQuizQuestion();
@@ -2705,6 +2811,12 @@
         document.getElementById("btn-fc-next").click();
       } else if (e.key === "ArrowLeft") {
         document.getElementById("btn-fc-prev").click();
+      } else if (e.key.toUpperCase() === "S") {
+        document.getElementById("btn-fc-star").click();
+      } else if (e.key === "1") {
+        document.getElementById("btn-fc-learning").click();
+      } else if (e.key === "2") {
+        document.getElementById("btn-fc-known").click();
       }
     }
   });
@@ -2735,6 +2847,24 @@
     const sel = document.getElementById("scope-select");
     if (Array.from(sel.options).some((o) => o.value === urlScope)) {
       sel.value = urlScope;
+      document.querySelectorAll("#part-picker-grid [data-pick-scope], .subpart-picker-row [data-pick-scope]").forEach((btn) => {
+      const sc = btn.getAttribute("data-pick-scope");
+      const subPool = QUESTIONS.filter((q) => {
+        if (sc === "all") return true;
+        if (sc && sc.startsWith("part:")) return q.part === Number(sc.split(":")[1]);
+        if (sc && sc.startsWith("topic:")) return q.topic === Number(sc.split(":")[1]);
+        return true;
+      });
+      const mCount = subPool.filter((q) => !!store.mastered[q.num]).length;
+      let statEl = btn.querySelector(".part-card-stat");
+      if (!statEl) {
+        statEl = document.createElement("span");
+        statEl.className = "part-card-stat";
+        btn.appendChild(statEl);
+      }
+      statEl.textContent = "✓ Đã thuộc " + mCount + "/" + subPool.length + " câu";
+    });
+    if (typeof syncPartPickerUI === "function") syncPartPickerUI();
     }
   }
   if (params.get("autostart") === "1") {
@@ -2746,5 +2876,6 @@
 })();
 </script>
 
+<script src='../assets/ui-switcher.js'></script>
 </body>
 </html>

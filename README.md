@@ -1,10 +1,10 @@
-# Tập Bài Tập Ôn Thi Cuối Kỳ 1 (Studio Edition)
+# Tập Bài Tập Ôn Thi Cuối Kỳ 1
 
 Kho tổng hợp các bộ đề ôn tập trắc nghiệm Cuối Kỳ 1 (chạy trực tiếp trên trình duyệt, không cần đăng nhập hay cài đặt thêm).
 
 ## Truy cập làm bài ngay (GitHub Pages)
 
-- **Trang chủ Studio Dashboard:** https://hoanggas71-pixel.github.io/on-tap-trac-nghiem/
+- **Trang chủ:** https://hoanggas71-pixel.github.io/on-tap-trac-nghiem/
 - **🏆 Phòng Thi Nhóm (Tối đa 5 người):** https://hoanggas71-pixel.github.io/on-tap-trac-nghiem/phong-thi/
 
 ### 🎯 Tập Bài Tập Cuối Kỳ 1 (4 môn • 835 câu)
@@ -14,8 +14,8 @@ Kho tổng hợp các bộ đề ôn tập trắc nghiệm Cuối Kỳ 1 (chạy
 - **Tin học 1 — Ôn Cuối Kỳ 1 (Windows & Microsoft Word, 108 câu):** https://hoanggas71-pixel.github.io/on-tap-trac-nghiem/tin-hoc-1/
 
 ## Tính năng nổi bật
-- **Giao diện Studio Sáng/Tối đồng bộ** trên trang chủ, phòng thi nhóm và cả 4 môn tự học.
-- **Tiến độ toàn kỳ chi tiết theo từng môn** ngay trên trang chủ, hiển thị đúng bài đang làm dở hoặc kết quả thực tế lần làm gần nhất.
+- **6 giao diện học tập tùy chọn:** Studio Sáng (mặc định), Đêm Trăng (học khuya dịu mắt), Êm Dịu (giấy ấm), Anh Đào, Liquid Glass (kính lỏng) và Pixel Quest — kết hợp chế độ Sáng/Tối đồng bộ xuyên suốt cả 6 trang.
+- **Tiến độ toàn kỳ chi tiết & Sao lưu XP (JSON):** Theo dõi tiến độ từng môn, lần làm gần nhất, và xuất/nhập file JSON sao lưu tiến độ ngay trên trang chủ.
 - **Tự động lưu & Hỏi học tiếp:** Khi đang tự học mà lỡ thoát hoặc tải lại trang, hệ thống hỏi muốn **Học tiếp tiến độ cũ** hay **Làm mới**.
-- **Phòng Thi Nhóm (2–5 người):** Tạo/vào phòng bằng mã 6 ký tự hoặc link mời; chọn môn, phạm vi, số câu & thời gian tùy ý; chọn ngẫu nhiên câu & xáo trộn đáp án dùng chung cho cả phòng; có bảng tiến độ đúng/sai thu gọn & phóng to/thu nhỏ (`S/M/L`).
-- Hỗ trợ lọc **Chỉ câu chưa thuộc**, Làm lại câu sai, Ôn nhanh (Tra cứu & In PDF) và Thẻ ghi nhớ 3D (Flashcard).
+- **Phòng Thi Nhóm (2–5 người):** Tạo/vào phòng bằng mã 6 ký tự hoặc link mời; chọn môn, phạm vi, số câu & thời gian tùy ý; chọn ngẫu nhiên câu & xáo trộn đáp án dùng chung cho cả phòng; ẩn đúng/sai trong chế độ Thi thử; thống kê câu cả nhóm hay sai nhất; bảng tiến độ thu gọn & phóng to/thu nhỏ (`S/M/L`).
+- Hỗ trợ lọc **Chỉ câu chưa thuộc** kết hợp theo phần bài, Làm lại câu sai, Ôn nhanh (Tra cứu không dấu & In PDF) và Thẻ ghi nhớ 3D (Flashcard).

@@ -4,8 +4,90 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <title>Phòng Thi Nhóm (Tối đa 5 người) — Ôn Thi Cuối Kỳ 1</title>
+<meta name="description" content="Phòng thi trắc nghiệm nhóm 2–5 người theo mã 6 ký tự, dùng chung bộ đề xáo trộn và bảng tiến độ trực tiếp.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Phòng Thi Nhóm — Ôn Thi Cuối Kỳ 1">
+<meta property="og:description" content="Tạo phòng thi bằng mã 6 ký tự, chọn môn & số câu/thời gian tùy ý, thi chung tối đa 5 người.">
+<meta property="og:image" content="../assets/og-preview.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%231b1f2a'/%3E%3Crect x='2' y='2' width='12' height='12' fill='%232f9e44'/%3E%3Crect x='7' y='4' width='2' height='2' fill='%23fcc419'/%3E%3Crect x='5' y='6' width='6' height='2' fill='%23fcc419'/%3E%3Crect x='7' y='8' width='2' height='2' fill='%23fcc419'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/pixel-fonts.css">
 <style>
   :root {
+    --px-ink: #1b1f2a;
+    --px-shadow: #1b1f2a;
+    --qz-bg: #ede6d6;
+    --qz-bg-dark: #cfc3aa;
+    --qz-accent: #2f9e44;
+    --qz-accent-hover: #2b8a3e;
+    --qz-accent-shadow: #1b1f2a;
+    --card-bg: #fffdf5;
+    --card-surface: #f4efe1;
+    --card-border: #1b1f2a;
+    --text-main: #1b1f2a;
+    --text-muted: #5a5343;
+    --opt-bg: #fffdf5;
+    --opt-border: #1b1f2a;
+    --opt-hover-bg: #fff3bf;
+    --opt-hover-border: #1b1f2a;
+    --green: #2f9e44;
+    --green-soft: #d3f9d8;
+    --green-border: #2b8a3e;
+    --red: #e03131;
+    --red-soft: #ffe3e3;
+    --red-border: #c92a2a;
+    --amber-bg: #fff3bf;
+    --amber-border: #e67700;
+    --amber-text: #5c3c00;
+    --shadow-card: 5px 5px 0 #1b1f2a;
+  }
+
+  body.theme-dark {
+    --px-ink: #4a5578;
+    --px-shadow: #090b10;
+    --qz-bg: #161925;
+    --qz-bg-dark: #262c42;
+    --qz-accent: #40c057;
+    --qz-accent-hover: #51cf66;
+    --qz-accent-shadow: #090b10;
+    --card-bg: #202536;
+    --card-surface: #282f44;
+    --card-border: #4a5578;
+    --text-main: #f4f1de;
+    --text-muted: #a6adc8;
+    --opt-bg: #282f44;
+    --opt-border: #4a5578;
+    --opt-hover-bg: #323b57;
+    --opt-hover-border: #fcc419;
+    --green-soft: #1b4332;
+    --green-border: #40c057;
+    --red-soft: #4a151b;
+    --red-border: #ff6b6b;
+    --amber-bg: #3b2d0b;
+    --amber-border: #fcc419;
+    --amber-text: #ffe066;
+    --shadow-card: 5px 5px 0 #090b10;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: radial-gradient(circle at top left, #eef2ff 0%, #f4f6fb 52%, #f8fafc 100%);
+    color: var(--text-main);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  body.theme-dark {
+    background: radial-gradient(circle at top left, #172038 0%, #0b1120 55%, #090e1a 100%);
+    color: #f1f5f9;
+  }
+
+  /* ===== STUDIO MODE OVERRIDES (DEFAULT) ===== */
+  body.ui-studio {
+    --px-ink: #e2e8f0;
+    --px-shadow: transparent;
     --qz-bg: #eef2ff;
     --qz-bg-dark: #f4f6fb;
     --qz-accent: #4f46e5;
@@ -31,13 +113,12 @@
     --amber-text: #92400e;
     --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 14px 36px -10px rgba(15, 23, 42, 0.1);
   }
-
-  body.theme-dark {
+  body.ui-studio.theme-dark {
+    --px-ink: #2a3954;
     --qz-bg: #172038;
     --qz-bg-dark: #0b1120;
     --qz-accent: #6366f1;
     --qz-accent-hover: #818cf8;
-    --qz-accent-shadow: #4338ca;
     --card-bg: #151e32;
     --card-surface: #1e293b;
     --card-border: #2a3954;
@@ -56,24 +137,182 @@
     --amber-text: #fde68a;
     --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.45);
   }
-
-  * { box-sizing: border-box; }
-  html, body {
-    margin: 0;
-    padding: 0;
-    min-height: 100%;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background: radial-gradient(circle at top left, var(--qz-bg) 0%, var(--qz-bg-dark) 52%, #f8fafc 100%);
-    color: var(--text-main);
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+  body.ui-studio .pill-btn {
+    border-radius: 999px;
+    border: 1px solid var(--card-border);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+    font-family: inherit;
   }
-  body.theme-dark {
-    background: radial-gradient(circle at top left, #172038 0%, #0b1120 55%, #090e1a 100%);
-    color: #f1f5f9;
+  body.ui-studio .hero h1 {
+    font-family: inherit;
+    text-shadow: none !important;
+    text-transform: none;
+    letter-spacing: -0.02em;
+  }
+  body.ui-studio .panel-card { border-radius: 20px; border: 1px solid var(--card-border); }
+  body.ui-studio .guide-toggle {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    color: var(--text-main);
+    border-radius: 14px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    font-family: inherit;
+  }
+  body.ui-studio .btn-main {
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    border: none;
+    border-radius: 14px;
+    box-shadow: 0 4px 0 #3730a3;
+    font-family: inherit;
+    text-transform: none;
+  }
+  body.ui-studio .btn-main:hover { background: linear-gradient(135deg, #4338ca, #4f46e5); }
+  body.ui-studio .btn-sub {
+    border-radius: 10px;
+    border: 1px solid var(--card-border);
+    box-shadow: none;
+    font-family: inherit;
+  }
+  body.ui-studio .lobby-code-big { font-family: inherit; font-weight: 900; }
+  body.ui-studio .progress-track { height: 8px; border-radius: 999px; border: none; padding: 0; overflow: hidden; }
+  body.ui-studio .progress-fill { background: linear-gradient(90deg, #4f46e5, #06b6d4); border-radius: 999px; }
+  body.ui-studio .live-board-pill {
+    background: linear-gradient(135deg, #4f46e5, #0284c7);
+    color: #ffffff;
+    border: none;
+    border-radius: 999px;
+    box-shadow: 0 12px 28px rgba(79, 70, 229, 0.38);
+    font-family: inherit;
+  }
+  body.ui-studio .live-board-panel {
+    border-radius: 18px;
+    border: 1px solid var(--card-border);
+    box-shadow: 0 18px 42px rgba(15, 23, 42, 0.25);
+  }
+
+  /* ===== MOONLIGHT / CALM / SAKURA / LIQUID GLASS OVERRIDES ===== */
+  body.ui-moonlight, body.ui-calm, body.ui-sakura, body.ui-glass {
+    --px-shadow: transparent;
+  }
+  body.ui-moonlight {
+    --qz-accent: #818cf8; --qz-accent-hover: #a5b4fc; --card-bg: #151e38; --card-surface: #1d2849;
+    --card-border: #334470; --text-main: #e6edf7; --text-muted: #9fb0d6; --opt-bg: #1d2849;
+    --opt-border: #334470; --opt-hover-bg: #273663; --opt-hover-border: #a5b4fc;
+    --shadow-card: 0 20px 50px rgba(3, 7, 18, 0.58);
+    background: radial-gradient(circle at top center, #1e294f 0%, #0d1326 55%, #070b17 100%) !important;
+    color: #e6edf7 !important;
+  }
+  body.ui-calm {
+    --qz-accent: #2d6a4f; --qz-accent-hover: #1b4332; --card-bg: #fbf9f3; --card-surface: #f0ebe0;
+    --card-border: #dcd4c0; --text-main: #26241f; --text-muted: #665f52; --opt-bg: #fbf9f3;
+    --opt-border: #dcd4c0; --opt-hover-bg: #e7efe8; --opt-hover-border: #2d6a4f;
+    --shadow-card: 0 8px 24px rgba(38, 36, 31, 0.06);
+    background: #f5f1e6 !important;
+    color: #26241f !important;
+  }
+  body.ui-calm.theme-dark {
+    --qz-accent: #52b788; --qz-accent-hover: #74c69d; --card-bg: #202520; --card-surface: #283028;
+    --card-border: #3a453a; --text-main: #eae6dc; --text-muted: #a6ad9f; --opt-bg: #283028;
+    --opt-border: #3a453a; --opt-hover-bg: #323d32; --opt-hover-border: #74c69d;
+    background: #171b17 !important;
+    color: #eae6dc !important;
+  }
+  body.ui-sakura {
+    --qz-accent: #db2777; --qz-accent-hover: #be185d; --card-bg: #ffffff; --card-surface: #fff1f5;
+    --card-border: #fbcfe8; --text-main: #3b1628; --text-muted: #8a4b69; --opt-bg: #ffffff;
+    --opt-border: #fbcfe8; --opt-hover-bg: #fce7f3; --opt-hover-border: #db2777;
+    --shadow-card: 0 12px 32px rgba(219, 39, 119, 0.09);
+    background: radial-gradient(circle at top right, #ffe4ee 0%, #fff5f8 48%, #fdf2f8 100%) !important;
+    color: #3b1628 !important;
+  }
+  body.ui-sakura.theme-dark {
+    --qz-accent: #f472b6; --qz-accent-hover: #f9a8d4; --card-bg: #291824; --card-surface: #362030;
+    --card-border: #59334d; --text-main: #fdf2f8; --text-muted: #dba9c4; --opt-bg: #362030;
+    --opt-border: #59334d; --opt-hover-bg: #46293d; --opt-hover-border: #f472b6;
+    background: radial-gradient(circle at top right, #3a1a2e 0%, #1d1019 60%, #140b12 100%) !important;
+    color: #fdf2f8 !important;
+  }
+  body.ui-glass {
+    --qz-accent: #2563eb; --qz-accent-hover: #1d4ed8; --card-bg: rgba(255, 255, 255, 0.62);
+    --card-surface: rgba(255, 255, 255, 0.5); --card-border: rgba(255, 255, 255, 0.78);
+    --text-main: #0f172a; --text-muted: #334155; --opt-bg: rgba(255, 255, 255, 0.62);
+    --opt-border: rgba(255, 255, 255, 0.8); --opt-hover-bg: rgba(219, 234, 254, 0.75); --opt-hover-border: #2563eb;
+    --shadow-card: inset 0 1px 0 rgba(255,255,255,0.85), 0 14px 36px rgba(30, 58, 138, 0.12);
+    background:
+      radial-gradient(circle at 15% 20%, #bfdbfe 0%, transparent 45%),
+      radial-gradient(circle at 85% 15%, #e9d5ff 0%, transparent 45%),
+      radial-gradient(circle at 75% 85%, #a5f3fc 0%, transparent 45%),
+      linear-gradient(135deg, #eff6ff 0%, #f5f3ff 100%) !important;
+    color: #0f172a !important;
+  }
+  body.ui-glass.theme-dark {
+    --qz-accent: #38bdf8; --qz-accent-hover: #7dd3fc; --card-bg: rgba(15, 23, 42, 0.58);
+    --card-surface: rgba(30, 41, 59, 0.58); --card-border: rgba(148, 163, 184, 0.28);
+    --text-main: #f8fafc; --text-muted: #cbd5e1; --opt-bg: rgba(30, 41, 59, 0.6);
+    --opt-border: rgba(148, 163, 184, 0.28); --opt-hover-bg: rgba(56, 189, 248, 0.2); --opt-hover-border: #38bdf8;
+    --shadow-card: inset 0 1px 0 rgba(255,255,255,0.12), 0 18px 44px rgba(2, 6, 23, 0.55);
+    background:
+      radial-gradient(circle at 15% 20%, #1e3a8a 0%, transparent 48%),
+      radial-gradient(circle at 85% 20%, #4c1d95 0%, transparent 48%),
+      radial-gradient(circle at 75% 85%, #0e7490 0%, transparent 45%),
+      #090e1a !important;
+    color: #f8fafc !important;
+  }
+  body.ui-glass .panel-card, body.ui-glass .live-board-panel {
+    backdrop-filter: blur(18px) saturate(165%);
+    -webkit-backdrop-filter: blur(18px) saturate(165%);
+  }
+  body.ui-moonlight .pill-btn, body.ui-calm .pill-btn, body.ui-sakura .pill-btn, body.ui-glass .pill-btn {
+    border-radius: 999px; border: 1px solid var(--card-border); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05); font-family: inherit;
+  }
+  body.ui-moonlight .hero h1, body.ui-calm .hero h1, body.ui-sakura .hero h1, body.ui-glass .hero h1 {
+    font-family: inherit; text-shadow: none !important; text-transform: none; letter-spacing: -0.02em;
+  }
+  body.ui-moonlight .panel-card, body.ui-calm .panel-card, body.ui-sakura .panel-card, body.ui-glass .panel-card {
+    border-radius: 20px; border: 1px solid var(--card-border);
+  }
+  body.ui-moonlight .guide-toggle, body.ui-calm .guide-toggle, body.ui-sakura .guide-toggle, body.ui-glass .guide-toggle {
+    background: var(--card-bg); border: 1px solid var(--card-border); color: var(--text-main); border-radius: 14px; box-shadow: none; font-family: inherit;
+  }
+  body.ui-moonlight .btn-main, body.ui-calm .btn-main, body.ui-sakura .btn-main, body.ui-glass .btn-main {
+    background: var(--qz-accent); border: none; border-radius: 14px; box-shadow: 0 6px 18px rgba(15,23,42,0.18); font-family: inherit; text-transform: none;
+  }
+  body.ui-sakura .btn-main { background: linear-gradient(135deg, #db2777, #ec4899); }
+  body.ui-glass .btn-main { background: linear-gradient(135deg, #2563eb, #06b6d4); }
+  body.ui-moonlight .btn-sub, body.ui-calm .btn-sub, body.ui-sakura .btn-sub, body.ui-glass .btn-sub {
+    border-radius: 10px; border: 1px solid var(--card-border); box-shadow: none; font-family: inherit;
+  }
+  body.ui-moonlight .lobby-code-big, body.ui-calm .lobby-code-big, body.ui-sakura .lobby-code-big, body.ui-glass .lobby-code-big {
+    font-family: inherit; font-weight: 900;
+  }
+  body.ui-moonlight .progress-track, body.ui-calm .progress-track, body.ui-sakura .progress-track, body.ui-glass .progress-track {
+    height: 8px; border-radius: 999px; border: none; padding: 0; overflow: hidden;
+  }
+  body.ui-moonlight .progress-fill, body.ui-calm .progress-fill, body.ui-sakura .progress-fill, body.ui-glass .progress-fill {
+    background: var(--qz-accent); border-radius: 999px;
+  }
+  body.ui-moonlight .live-board-pill, body.ui-calm .live-board-pill, body.ui-sakura .live-board-pill, body.ui-glass .live-board-pill {
+    background: var(--qz-accent); color: #ffffff; border: none; border-radius: 999px; box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25); font-family: inherit;
+  }
+  body.ui-moonlight .live-board-panel, body.ui-calm .live-board-panel, body.ui-sakura .live-board-panel, body.ui-glass .live-board-panel {
+    border-radius: 18px; border: 1px solid var(--card-border); box-shadow: 0 18px 42px rgba(15, 23, 42, 0.22);
+  }
+
+  /* ===== PIXEL MODE OVERRIDES ===== */
+  body.ui-pixel,
+  body.ui-pixel * { border-radius: 0 !important; }
+  body.ui-pixel {
+    font-family: "Chakra Petch", "Segoe UI", Tahoma, Arial, sans-serif;
+    background-color: var(--qz-bg);
+    background-image: radial-gradient(var(--qz-bg-dark) 1.5px, transparent 1.5px);
+    background-size: 20px 20px;
   }
 
   .hidden { display: none !important; }
+  :focus-visible { outline: 3px solid #fcc419; outline-offset: 2px; }
+  @media (max-width: 520px) {
+    .shell { padding-bottom: 120px; }
+  }
 
   .shell {
     max-width: 920px;
@@ -96,17 +335,19 @@
     gap: 6px;
     text-decoration: none;
     background: var(--card-bg);
-    border: 1px solid var(--card-border);
+    border: 2.5px solid var(--px-ink);
+    box-shadow: 3px 3px 0 var(--px-shadow);
     color: var(--text-main);
-    border-radius: 999px;
     padding: 7px 13px;
+    font-family: "Chakra Petch", "Segoe UI", sans-serif;
     font-size: 13px;
     font-weight: 700;
-    font-family: inherit;
+    letter-spacing: 0.3px;
     cursor: pointer;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+    transition: transform 0.08s steps(2), box-shadow 0.08s steps(2);
   }
-  .pill-btn:hover { background: var(--opt-hover-bg); border-color: var(--qz-accent); color: var(--qz-accent); }
+  .pill-btn:hover { background: var(--opt-hover-bg); }
+  .pill-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--px-shadow); }
 
   .hero {
     text-align: center;
@@ -114,25 +355,30 @@
   }
   .hero h1 {
     margin: 0;
-    font-size: clamp(22px, 4vw, 32px);
-    font-weight: 800;
-    letter-spacing: -0.02em;
+    font-family: "Chakra Petch", "Segoe UI", sans-serif;
+    font-size: clamp(23px, 3.8vw, 32px);
+    font-weight: 700;
+    line-height: 1.2;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
     color: var(--text-main);
+    text-shadow: 3px 3px 0 rgba(252, 196, 25, 0.55);
   }
+  body.theme-dark .hero h1 { text-shadow: 3px 3px 0 #090b10; }
   .hero p {
     margin: 8px auto 0;
     max-width: 660px;
-    font-size: 14.5px;
+    font-size: 14px;
     line-height: 1.5;
     color: var(--text-muted);
+    font-weight: 600;
   }
 
   .panel-card {
     background: var(--card-bg);
     color: var(--text-main);
-    border: 1px solid var(--card-border);
-    border-radius: 20px;
-    padding: 22px 20px;
+    border: 3px solid var(--px-ink);
+    padding: 20px;
     box-shadow: var(--shadow-card);
     margin-bottom: 16px;
   }
@@ -140,20 +386,19 @@
   /* 3-step guide */
   .guide-toggle {
     width: 100%;
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    color: var(--text-main);
-    border-radius: 14px;
-    padding: 11px 15px;
-    font-size: 14px;
-    font-weight: 700;
-    font-family: inherit;
+    background: var(--amber-bg);
+    border: 2.5px solid var(--px-ink);
+    color: var(--amber-text);
+    padding: 10px 14px;
+    font-family: "Cascadia Mono", "Consolas", "Courier New", monospace;
+    font-size: 13.5px;
+    font-weight: 800;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: space-between;
     margin-bottom: 12px;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    box-shadow: 3px 3px 0 var(--px-shadow);
   }
   .guide-grid {
     display: grid;
@@ -256,26 +501,28 @@
     margin-top: 14px;
     background: var(--qz-accent);
     color: #ffffff;
-    border: none;
-    border-radius: 12px;
+    border: 3px solid #1b1f2a;
     padding: 13px 16px;
+    font-family: "Chakra Petch", "Segoe UI", sans-serif;
     font-size: 15.5px;
-    font-weight: 800;
-    font-family: inherit;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
     cursor: pointer;
-    box-shadow: 0 4px 0 var(--qz-accent-shadow);
+    box-shadow: inset 2px 2px 0 rgba(255,255,255,0.3), 4px 4px 0 var(--px-shadow);
   }
   .btn-main:hover { background: var(--qz-accent-hover); }
+  .btn-main:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--px-shadow); }
   .btn-main:disabled { opacity: 0.55; cursor: not-allowed; }
   .btn-sub {
     background: var(--card-surface);
     color: var(--text-main);
-    border: 1px solid var(--card-border);
-    border-radius: 10px;
+    border: 2px solid var(--px-ink);
+    box-shadow: 2px 2px 0 var(--px-shadow);
     padding: 9px 13px;
-    font-size: 13.5px;
-    font-weight: 700;
-    font-family: inherit;
+    font-family: "Cascadia Mono", "Consolas", "Courier New", monospace;
+    font-size: 13px;
+    font-weight: 800;
     cursor: pointer;
   }
 
@@ -305,8 +552,10 @@
     margin-bottom: 14px;
   }
   .lobby-code-big {
-    font-size: 28px;
-    font-weight: 900;
+    font-family: "Tiny5", "Cascadia Mono", monospace;
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 1.1;
     letter-spacing: 5px;
     color: var(--qz-accent);
   }
@@ -349,17 +598,17 @@
   }
   .progress-track {
     width: 100%;
-    height: 8px;
+    height: 14px;
     background: var(--card-surface);
-    border-radius: 999px;
-    overflow: hidden;
+    border: 2.5px solid var(--px-ink);
+    padding: 2px;
     margin-bottom: 14px;
   }
   .progress-fill {
     height: 100%;
     width: 0%;
-    background: linear-gradient(90deg, #8854c0, #22c55e);
-    transition: width 0.2s ease;
+    background: repeating-linear-gradient(90deg, #2f9e44 0px, #2f9e44 10px, #51cf66 10px, #51cf66 12px);
+    transition: width 0.2s steps(8);
   }
   .q-text {
     font-size: 17.5px;
@@ -476,27 +725,26 @@
     max-width: calc(100vw - 24px);
   }
   .live-board-pill {
-    background: var(--qz-accent);
-    color: #ffffff;
-    border: 2px solid rgba(255, 255, 255, 0.35);
-    border-radius: 999px;
+    background: #1f2438;
+    color: #fcc419;
+    border: 3px solid #1b1f2a;
+    box-shadow: 4px 4px 0 #1b1f2a;
     padding: 9px 14px;
+    font-family: "Chakra Petch", "Segoe UI", sans-serif;
     font-size: 13px;
-    font-weight: 800;
-    font-family: inherit;
+    font-weight: 700;
+    letter-spacing: 0.3px;
     cursor: pointer;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
     white-space: nowrap;
   }
   .live-board-panel {
     background: var(--card-bg);
     color: var(--text-main);
-    border: 1.5px solid var(--qz-accent);
-    border-radius: 15px;
-    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42);
+    border: 3px solid var(--px-ink);
+    box-shadow: 5px 5px 0 var(--px-shadow);
     overflow: hidden;
     max-width: calc(100vw - 24px);
-    transition: width 0.16s ease;
+    transition: width 0.12s steps(4);
   }
   .live-board-panel.size-s { width: 255px; }
   .live-board-panel.size-m { width: 325px; }
@@ -571,11 +819,13 @@
 </style>
 </head>
 <body>
+<script>try{if(localStorage.getItem("ontap_portal_theme_v1")==="dark")document.body.classList.add("theme-dark");var _rawUs=localStorage.getItem("ontap_ui_style_v1");var _us=["studio","moonlight","calm","sakura","glass","pixel"].includes(_rawUs)?_rawUs:"studio";document.body.classList.add("ui-"+_us);}catch(_){document.body.classList.add("ui-studio");}</script>
 <main class="shell">
   <div class="top-bar">
     <a class="pill-btn" href="../">← Trang chủ</a>
     <div class="top-actions">
       <span class="pill-btn" id="net-badge">🟢 Sẵn sàng</span>
+      <button class="pill-btn" id="btn-ui-style" type="button" data-ui-style-toggle="1">🎨 Kiểu: Studio</button>
       <button class="pill-btn" id="btn-theme" type="button">🌙 Giao diện tối</button>
     </div>
   </div>
@@ -587,6 +837,7 @@
 
   <!-- SCREEN 1: ENTRY -->
   <section id="screen-entry">
+    <div id="room-restore-banner" class="status-box is-ok hidden" style="margin-bottom:14px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;"></div>
     <button id="btn-toggle-guide" class="guide-toggle" type="button">
       <span>📖 Hướng dẫn nhanh (3 bước)</span>
       <span id="guide-arrow">▾</span>
@@ -719,7 +970,7 @@
         <button id="btn-close-room" class="btn-sub" style="width:100%; margin-top:8px;" type="button">✕ Đóng phòng</button>
       </div>
       <div id="lobby-guest-actions" class="hidden">
-        <div class="status-box is-ok">⏳ Đã vào phòng thành công! Đang chờ chủ phòng bấm Bắt đầu...</div>
+        <div id="lobby-guest-status" class="status-box is-ok">⏳ Đã vào phòng thành công! Đang chờ chủ phòng bấm Bắt đầu...</div>
         <button id="btn-leave-room" class="btn-sub" style="width:100%; margin-top:10px;" type="button">← Rời phòng</button>
       </div>
     </div>
@@ -770,6 +1021,11 @@
       <h3 style="margin:16px 0 6px; font-size:16px;">🏆 Bảng xếp hạng trực tiếp</h3>
       <div id="result-leaderboard" class="lb-table"></div>
 
+      <div id="result-hardest-wrap" class="hidden" style="margin-top:16px;">
+        <h3 style="margin:0 0 8px; font-size:16px;">🔥 Câu cả nhóm hay sai nhất</h3>
+        <div id="result-hardest-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+
       <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
         <button id="btn-rematch" class="btn-main hidden" style="flex:1; margin-top:0;" type="button">🔄 Chơi ván mới cùng phòng</button>
         <button id="btn-back-entry" class="btn-sub" style="flex:1;" type="button">← Về màn hình Phòng thi</button>
@@ -817,6 +1073,16 @@
   const MAX_PLAYERS = 5;
   const LABELS = ["A", "B", "C", "D", "E"];
   const CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const ICE_SERVERS = [
+    { urls: "stun:stun.l.google.com:19302" },
+    { urls: "stun:stun1.l.google.com:19302" },
+    { urls: "stun:global.stun.twilio.com:3478" },
+    {
+      urls: ["turn:eu-0.turn.peerjs.com:3478", "turn:us-0.turn.peerjs.com:3478"],
+      username: "peerjs",
+      credential: "peerjsp"
+    }
+  ];
 
   function getMyId() {
     let id = sessionStorage.getItem("ontap_room_pid_v1");
@@ -1006,24 +1272,54 @@
     if (room.bc) { try { room.bc.close(); } catch (_) {} }
     if (room.peer) { try { room.peer.destroy(); } catch (_) {} }
     if (room.joinTimeout) clearTimeout(room.joinTimeout);
+    if (room.connectTimeout) clearTimeout(room.connectTimeout);
+    if (room.joinRetryId) clearInterval(room.joinRetryId);
     if (quiz && quiz.timerId) clearInterval(quiz.timerId);
+  }
+
+  let msgSeq = 0;
+  function nextMsgId() {
+    msgSeq += 1;
+    return MY_ID + "_" + msgSeq + "_" + Date.now().toString(36);
+  }
+
+  const MATCH_SNAP_KEY = "ontap_room_active_match_v1";
+  function saveMatchSnapshot() {
+    if (!room || !room.game || !quiz) return;
+    try {
+      const snap = {
+        savedAt: Date.now(),
+        code: room.code,
+        isHost: !!room.isHost,
+        config: room.config,
+        players: room.players,
+        game: room.game,
+        index: quiz.index || 0,
+        answers: quiz.items.map((it) => it.selectedDisplayIdx)
+      };
+      sessionStorage.setItem(MATCH_SNAP_KEY, JSON.stringify(snap));
+    } catch (_) {}
+  }
+  function clearMatchSnapshot() {
+    try { sessionStorage.removeItem(MATCH_SNAP_KEY); } catch (_) {}
   }
 
   function genCode() {
     let c = "";
-    for (let i = 0; i < 6; i += 1) c += CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)];
+    for (let i = 0; i < 6; i += 1) c += CODE_CHARS[randInt(CODE_CHARS.length)];
     return c;
   }
 
   function broadcastFromHost(msg) {
     if (!room || !room.isHost) return;
+    const out = Object.assign({ msgId: nextMsgId() }, msg);
     if (room.bc) {
-      try { room.bc.postMessage(msg); } catch (_) {}
+      try { room.bc.postMessage(out); } catch (_) {}
     }
     if (room.conns) {
       room.conns.forEach((conn) => {
         if (conn && conn.open) {
-          try { conn.send(msg); } catch (_) {}
+          try { conn.send(out); } catch (_) {}
         }
       });
     }
@@ -1031,17 +1327,26 @@
 
   function sendToHost(msg) {
     if (!room || room.isHost) return;
+    const out = Object.assign({ msgId: nextMsgId() }, msg);
     if (room.useBc && room.bc) {
-      try { room.bc.postMessage(msg); } catch (_) {}
+      try { room.bc.postMessage(out); } catch (_) {}
     }
     if (room.hostConn && room.hostConn.open) {
-      try { room.hostConn.send(msg); } catch (_) {}
+      try { room.hostConn.send(out); } catch (_) {}
     }
   }
 
-  function getSortedPlayers() {
+  function isExamScoresHidden() {
+    return !!(quiz && quiz.mode === "exam" && !(room && room.players[MY_ID] && room.players[MY_ID].finished));
+  }
+
+  function getSortedPlayers(hideScores) {
     if (!room) return [];
     return Object.values(room.players).sort((a, b) => {
+      if (hideScores) {
+        if (b.answered !== a.answered) return b.answered - a.answered;
+        return a.name.localeCompare(b.name);
+      }
       if (b.right !== a.right) return b.right - a.right;
       if (a.wrong !== b.wrong) return a.wrong - b.wrong;
       if (b.answered !== a.answered) return b.answered - a.answered;
@@ -1081,29 +1386,79 @@
 
   function renderLiveBoard() {
     if (!room || !quiz) return;
-    const sorted = getSortedPlayers();
+    const hideScores = isExamScoresHidden();
+    const sorted = getSortedPlayers(hideScores);
     const myRank = Math.max(1, sorted.findIndex((p) => p.id === MY_ID) + 1);
     const total = quiz.items.length;
-    document.getElementById("btn-toggle-board").textContent =
-      `👥 Phòng ${room.code} • ${sorted.length}/${MAX_PLAYERS} • Hạng #${myRank} ${boardExpanded ? "▴" : "▾"}`;
+    const myPlayer = room.players[MY_ID] || { answered: 0 };
+    document.getElementById("btn-toggle-board").textContent = hideScores
+      ? `👥 Phòng ${room.code} • ${sorted.length}/${MAX_PLAYERS} • Đã làm ${myPlayer.answered}/${total} ${boardExpanded ? "▴" : "▾"}`
+      : `👥 Phòng ${room.code} • ${sorted.length}/${MAX_PLAYERS} • Hạng #${myRank} ${boardExpanded ? "▴" : "▾"}`;
     document.getElementById("board-head-title").textContent = `📊 Tiến độ (${sorted.length}/${MAX_PLAYERS})`;
 
     document.getElementById("live-board-list").innerHTML = sorted.map((p, idx) => {
       const pct = total ? Math.round((p.answered / total) * 100) : 0;
       const doneTag = p.finished ? " 🏁" : "";
+      const offTag = p.offline ? " (mất kết nối)" : "";
+      const rankPrefix = hideScores ? "" : `#${idx + 1} `;
+      const statsHtml = hideScores
+        ? `<span>📝 Đã làm ${p.answered}/${total}</span><span>${p.finished ? "Đã nộp bài" : "Đang thi..."}</span>`
+        : `<span class="c-ok">✓ ${p.right} đúng</span><span class="c-err">✕ ${p.wrong} sai</span>`;
       return (
         `<div class="board-row ${p.id === MY_ID ? "is-me" : ""}">` +
-        `<div class="board-row-top"><span>#${idx + 1} ${escHtml(p.name)}${p.id === MY_ID ? " (Bạn)" : ""}${doneTag}</span><span>${p.answered}/${total}</span></div>` +
+        `<div class="board-row-top"><span>${rankPrefix}${escHtml(p.name)}${p.id === MY_ID ? " (Bạn)" : ""}${doneTag}${offTag}</span><span>${p.answered}/${total}</span></div>` +
         `<div class="board-mini-bar"><div class="board-mini-fill" style="width:${pct}%"></div></div>` +
-        `<div class="board-row-stats"><span class="c-ok">✓ ${p.right} đúng</span><span class="c-err">✕ ${p.wrong} sai</span></div>` +
+        `<div class="board-row-stats">${statsHtml}</div>` +
         `</div>`
       );
     }).join("");
   }
 
+  function renderHardestQuestions() {
+    const wrap = document.getElementById("result-hardest-wrap");
+    const listEl = document.getElementById("result-hardest-list");
+    if (!wrap || !listEl || !room || !quiz) return;
+    const finishedPlayers = Object.values(room.players).filter((p) => p.finished && Array.isArray(p.wrongNums));
+    if (finishedPlayers.length === 0) {
+      wrap.classList.add("hidden");
+      return;
+    }
+    const counts = new Map();
+    finishedPlayers.forEach((p) => {
+      new Set(p.wrongNums).forEach((num) => {
+        counts.set(num, (counts.get(num) || 0) + 1);
+      });
+    });
+    const ranked = Array.from(counts.entries())
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 5);
+    if (ranked.length === 0) {
+      wrap.classList.add("hidden");
+      return;
+    }
+    const byNum = new Map(quiz.items.map((it, idx) => [it.q.num, { it, idx }]));
+    listEl.innerHTML = ranked.map(([num, missCnt]) => {
+      const found = byNum.get(num);
+      if (!found) return "";
+      const { it, idx } = found;
+      const ansText = `${LABELS[it.displayAnswer]}. ${it.displayOptions[it.displayAnswer]}`;
+      return (
+        `<div class="exp-box err">` +
+        `<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px;">` +
+        `<strong>Câu ${idx + 1} (Gốc #${num})</strong>` +
+        `<span class="c-err" style="font-weight:800;">${missCnt}/${finishedPlayers.length} người làm sai</span>` +
+        `</div>` +
+        `<div>${escHtml(it.q.question)}</div>` +
+        `<div style="margin-top:4px;" class="c-ok">✓ Đáp án đúng: <strong>${escHtml(ansText)}</strong></div>` +
+        `</div>`
+      );
+    }).join("");
+    wrap.classList.remove("hidden");
+  }
+
   function renderResultLeaderboard() {
     if (!room || !quiz) return;
-    const sorted = getSortedPlayers();
+    const sorted = getSortedPlayers(false);
     const total = quiz.items.length;
     document.getElementById("result-leaderboard").innerHTML = sorted.map((p, idx) => {
       const score = total ? ((p.right / total) * 10).toFixed(2) : "0.00";
@@ -1115,19 +1470,41 @@
         `</div>`
       );
     }).join("");
+    renderHardestQuestions();
   }
 
   function handleMessage(msg, replyConn) {
     if (!msg || !msg.type || !room) return;
+    if (msg.msgId) {
+      if (!room.seenMsgs) room.seenMsgs = new Set();
+      if (room.seenMsgs.has(msg.msgId)) return;
+      room.seenMsgs.add(msg.msgId);
+      if (room.seenMsgs.size > 500) {
+        const first = room.seenMsgs.values().next().value;
+        room.seenMsgs.delete(first);
+      }
+    }
 
     if (room.isHost) {
       if (msg.type === "JOIN_REQ") {
         const pid = msg.playerId;
         if (!room.players[pid] && Object.keys(room.players).length >= MAX_PLAYERS) {
-          const reject = { type: "JOIN_REJECT", targetId: pid, reason: `Phòng đã đủ tối đa ${MAX_PLAYERS}/${MAX_PLAYERS} người!` };
-          if (replyConn) { try { replyConn.send(reject); } catch (_) {} }
-          else if (room.bc) { try { room.bc.postMessage(reject); } catch (_) {} }
+          const reject = { msgId: nextMsgId(), type: "JOIN_REJECT", targetId: pid, reason: `Phòng đã đủ tối đa ${MAX_PLAYERS}/${MAX_PLAYERS} người!` };
+          if (replyConn) {
+            const sendReject = () => {
+              try { replyConn.send(reject); } catch (_) {}
+              setTimeout(() => { try { replyConn.close(); } catch (_) {} }, 250);
+            };
+            if (replyConn.open) sendReject();
+            else replyConn.on("open", sendReject);
+          } else if (room.bc) {
+            try { room.bc.postMessage(reject); } catch (_) {}
+          }
           return;
+        }
+        if (replyConn && pid) {
+          replyConn._playerId = pid;
+          room.conns.set(pid, replyConn);
         }
         room.players[pid] = room.players[pid] || {
           id: pid,
@@ -1136,12 +1513,21 @@
           answered: 0,
           right: 0,
           wrong: 0,
+          wrongNums: [],
           finished: false,
           finishedAt: null
         };
-        const ack = { type: "JOIN_ACK", targetId: pid, config: room.config, players: room.players, game: room.game || null };
-        if (replyConn) { try { replyConn.send(ack); } catch (_) {} }
-        else if (room.bc) { try { room.bc.postMessage(ack); } catch (_) {} }
+        room.players[pid].offline = false;
+        const ack = { msgId: nextMsgId(), type: "JOIN_ACK", targetId: pid, config: room.config, players: room.players, game: room.game || null };
+        if (replyConn) {
+          if (replyConn.open) {
+            try { replyConn.send(ack); } catch (_) {}
+          } else {
+            replyConn.on("open", () => { try { replyConn.send(ack); } catch (_) {} });
+          }
+        } else if (room.bc) {
+          try { room.bc.postMessage(ack); } catch (_) {}
+        }
         broadcastFromHost({ type: "STATE_SYNC", players: room.players });
         renderLobby();
         return;
@@ -1151,8 +1537,10 @@
           answered: msg.answered,
           right: msg.right,
           wrong: msg.wrong,
+          wrongNums: Array.isArray(msg.wrongNums) ? msg.wrongNums : [],
           finished: !!msg.finished,
-          finishedAt: msg.finishedAt || null
+          finishedAt: msg.finishedAt || null,
+          offline: false
         });
         broadcastFromHost({ type: "STATE_SYNC", players: room.players });
         if (quiz) {
@@ -1163,6 +1551,7 @@
       }
       if (msg.type === "LEAVE" && room.players[msg.playerId] && !room.players[msg.playerId].isHost) {
         delete room.players[msg.playerId];
+        if (room.conns) room.conns.delete(msg.playerId);
         broadcastFromHost({ type: "STATE_SYNC", players: room.players });
         renderLobby();
         if (quiz) renderLiveBoard();
@@ -1183,9 +1572,16 @@
     if (msg.type === "JOIN_ACK" && msg.targetId === MY_ID && !room.joined) {
       room.joined = true;
       if (room.joinTimeout) clearTimeout(room.joinTimeout);
+      if (room.connectTimeout) clearTimeout(room.connectTimeout);
+      if (room.joinRetryId) { clearInterval(room.joinRetryId); room.joinRetryId = null; }
       room.config = msg.config;
       room.players = msg.players;
       document.getElementById("net-badge").textContent = "🟢 Đã kết nối phòng " + room.code;
+      const gs = document.getElementById("lobby-guest-status");
+      if (gs) {
+        gs.textContent = "⏳ Đã vào phòng thành công! Đang chờ chủ phòng bấm Bắt đầu...";
+        gs.className = "status-box is-ok";
+      }
       if (msg.game) {
         startSharedGame(msg.game);
       } else {
@@ -1211,6 +1607,7 @@
       if (quiz && quiz.timerId) clearInterval(quiz.timerId);
       quiz = null;
       room.game = null;
+      clearMatchSnapshot();
       room.players = msg.players || room.players;
       showScreen("lobby");
       renderLobby();
@@ -1289,24 +1686,59 @@
       room.bc.onmessage = (ev) => handleMessage(ev.data, null);
     }
     if (window.Peer) {
-      try {
-        const peer = new Peer("ontap-ck1-" + code, {
-          config: { iceServers: [{ urls: "stun:stun.l.google.com:19302" }, { urls: "stun:stun1.l.google.com:19302" }] }
-        });
-        room.peer = peer;
-        peer.on("open", () => {
-          document.getElementById("net-badge").textContent = "🟢 Phòng " + code + " đang mở";
-        });
-        peer.on("connection", (conn) => {
-          conn.on("data", (d) => {
-            if (d && d.playerId) room.conns.set(d.playerId, conn);
-            handleMessage(d, conn);
+      const bindHostPeer = (activeCode, retried) => {
+        try {
+          const peer = new Peer("ontap-ck1-" + activeCode, {
+            config: { iceServers: ICE_SERVERS }
           });
-        });
-      } catch (_) {}
+          room.peer = peer;
+          peer.on("open", () => {
+            document.getElementById("net-badge").textContent = "🟢 Phòng " + room.code + " sẵn sàng online";
+          });
+          peer.on("disconnected", () => {
+            if (room && !peer.destroyed) {
+              try { peer.reconnect(); } catch (_) {}
+            }
+          });
+          peer.on("error", (err) => {
+            if (err && err.type === "unavailable-id" && !retried && room && !room.game) {
+              const newCode = genCode();
+              room.code = newCode;
+              if (room.bc) { try { room.bc.close(); } catch (_) {} }
+              if (typeof BroadcastChannel !== "undefined") {
+                room.bc = new BroadcastChannel("ontap_ck1_room_" + newCode);
+                room.bc.onmessage = (ev) => handleMessage(ev.data, null);
+              }
+              try { peer.destroy(); } catch (_) {}
+              renderLobby();
+              bindHostPeer(newCode, true);
+              return;
+            }
+            document.getElementById("net-badge").textContent = "⚠️ Phòng " + room.code + " (chỉ local tab)";
+          });
+          peer.on("connection", (conn) => {
+            conn.on("data", (d) => handleMessage(d, conn));
+            conn.on("close", () => {
+              const pid = conn._playerId;
+              if (!pid || !room) return;
+              if (room.conns) room.conns.delete(pid);
+              if (!room.game) {
+                delete room.players[pid];
+                broadcastFromHost({ type: "STATE_SYNC", players: room.players });
+                renderLobby();
+              } else if (room.players[pid]) {
+                room.players[pid].offline = true;
+                broadcastFromHost({ type: "STATE_SYNC", players: room.players });
+                if (quiz) renderLiveBoard();
+              }
+            });
+          });
+        } catch (_) {}
+      };
+      bindHostPeer(code, false);
     }
 
-    document.getElementById("net-badge").textContent = "🟢 Phòng " + code + " (Chủ phòng)";
+    document.getElementById("net-badge").textContent = "🟡 Đang mở phòng " + code + "...";
     showScreen("lobby");
     renderLobby();
   });
@@ -1341,7 +1773,7 @@
       joinTimeout: null
     };
 
-    const joinPayload = { type: "JOIN_REQ", playerId: MY_ID, name };
+    const joinPayload = { msgId: nextMsgId(), type: "JOIN_REQ", playerId: MY_ID, name };
 
     // 1. Instant local BroadcastChannel attempt (same browser / local demo)
     if (typeof BroadcastChannel !== "undefined") {
@@ -1363,22 +1795,71 @@
         js.className = "status-box is-err";
         return;
       }
+      room.connectTimeout = setTimeout(() => {
+        if (room && !room.joined) {
+          cleanupTransport();
+          room = null;
+          js.textContent = `Hết thời gian kết nối tới phòng ${code} (có thể mạng chặn P2P hoặc chủ phòng đã đóng). Hãy kiểm tra mã và thử lại.`;
+          js.className = "status-box is-err";
+        }
+      }, 15000);
       try {
         const peer = new Peer({
-          config: { iceServers: [{ urls: "stun:stun.l.google.com:19302" }, { urls: "stun:stun1.l.google.com:19302" }] }
+          config: { iceServers: ICE_SERVERS }
         });
         room.peer = peer;
+        peer.on("disconnected", () => {
+          if (room && !peer.destroyed) {
+            try { peer.reconnect(); } catch (_) {}
+          }
+        });
         peer.on("open", () => {
           const conn = peer.connect("ontap-ck1-" + code, { reliable: true });
           room.hostConn = conn;
-          conn.on("open", () => conn.send(joinPayload));
+          conn.on("open", () => {
+            if (room && !room.useBc && room.bc) {
+              try { room.bc.close(); } catch (_) {}
+              room.bc = null;
+            }
+            const sendJoin = () => {
+              if (!room || room.joined || !conn.open) return;
+              try { conn.send(Object.assign({}, joinPayload, { msgId: nextMsgId() })); } catch (_) {}
+            };
+            sendJoin();
+            let retries = 0;
+            room.joinRetryId = setInterval(() => {
+              retries += 1;
+              if (!room || room.joined || !conn.open || retries > 4) {
+                clearInterval(room && room.joinRetryId);
+                return;
+              }
+              sendJoin();
+            }, 2000);
+          });
+          conn.on("error", () => {
+            if (room && !room.joined) {
+              if (room.connectTimeout) clearTimeout(room.connectTimeout);
+              if (room.joinRetryId) clearInterval(room.joinRetryId);
+              js.textContent = `Không thể kết nối tới phòng ${code}. Hãy kiểm tra lại mã hoặc thử lại.`;
+              js.className = "status-box is-err";
+            }
+          });
           conn.on("data", (d) => handleMessage(d, null));
           conn.on("close", () => {
-            if (quiz) document.getElementById("host-disconnect-warn").classList.remove("hidden");
+            if (quiz) {
+              document.getElementById("host-disconnect-warn").classList.remove("hidden");
+            } else if (room && room.joined) {
+              const gs = document.getElementById("lobby-guest-status");
+              if (gs) {
+                gs.textContent = "⚠️ Chủ phòng đã đóng phòng hoặc mất kết nối. Hãy bấm Rời phòng.";
+                gs.className = "status-box is-err";
+              }
+            }
           });
         });
         peer.on("error", () => {
           if (room && !room.joined) {
+            if (room.connectTimeout) clearTimeout(room.connectTimeout);
             js.textContent = `Không tìm thấy phòng ${code} hoặc chủ phòng chưa mở.`;
             js.className = "status-box is-err";
           }
@@ -1406,15 +1887,22 @@
   // Close / Leave room
   document.getElementById("btn-close-room").addEventListener("click", () => {
     broadcastFromHost({ type: "ROOM_CLOSED" });
+    clearMatchSnapshot();
     cleanupTransport();
     room = null;
     showScreen("entry");
   });
   document.getElementById("btn-leave-room").addEventListener("click", () => {
     sendToHost({ type: "LEAVE", playerId: MY_ID });
+    clearMatchSnapshot();
     cleanupTransport();
     room = null;
     showScreen("entry");
+  });
+  window.addEventListener("beforeunload", () => {
+    if (!room) return;
+    if (room.isHost) broadcastFromHost({ type: "ROOM_CLOSED" });
+    else sendToHost({ type: "LEAVE", playerId: MY_ID });
   });
 
   // Host Start Match
@@ -1471,23 +1959,21 @@
     });
 
     if (quiz && quiz.timerId) clearInterval(quiz.timerId);
+    const startedAt = game.startedAt || Date.now();
     quiz = {
       subjectData,
       mode: game.mode,
       timerMin: game.timerMin,
-      elapsedSec: 0,
+      startedAt,
+      elapsedSec: Math.max(0, Math.floor((Date.now() - startedAt) / 1000)),
       index: 0,
       items,
       timerId: null
     };
 
-    document.getElementById("host-disconnect-warn").classList.add("hidden");
-    showScreen("quiz");
-    renderQuizQuestion();
-    renderLiveBoard();
-
-    quiz.timerId = setInterval(() => {
-      quiz.elapsedSec += 1;
+    function updateRoomTimer() {
+      if (!quiz) return;
+      quiz.elapsedSec = Math.max(0, Math.floor((Date.now() - quiz.startedAt) / 1000));
       if (quiz.timerMin > 0) {
         const rem = Math.max(0, quiz.timerMin * 60 - quiz.elapsedSec);
         document.getElementById("room-timer").textContent = "⏱ " + formatTime(rem);
@@ -1495,7 +1981,16 @@
       } else {
         document.getElementById("room-timer").textContent = "⏱ " + formatTime(quiz.elapsedSec);
       }
-    }, 1000);
+    }
+
+    document.getElementById("host-disconnect-warn").classList.add("hidden");
+    showScreen("quiz");
+    renderQuizQuestion();
+    renderLiveBoard();
+    saveMatchSnapshot();
+    updateRoomTimer();
+
+    quiz.timerId = setInterval(updateRoomTimer, 1000);
   }
 
   function renderQuizQuestion() {
@@ -1588,25 +2083,32 @@
       return `<button type="button" class="${cls}" data-jump="${i}">${i + 1}</button>`;
     }).join("");
     document.querySelectorAll("[data-jump]").forEach((b) => {
-      b.addEventListener("click", () => { quiz.index = Number(b.getAttribute("data-jump")); renderQuizQuestion(); });
+      b.addEventListener("click", () => { quiz.index = Number(b.getAttribute("data-jump")); saveMatchSnapshot(); renderQuizQuestion(); });
     });
   }
 
   function syncMyProgress(finished) {
+    if (!quiz || !room) return;
     let answered = 0, right = 0, wrong = 0;
+    const wrongNums = [];
     quiz.items.forEach((it) => {
       if (it.selectedDisplayIdx !== null) {
         answered += 1;
         if (it.selectedDisplayIdx === it.displayAnswer) right += 1;
-        else wrong += 1;
+        else {
+          wrong += 1;
+          wrongNums.push(it.q.num);
+        }
       }
     });
+    const maskScores = quiz.mode === "exam" && !finished;
     const payload = {
       type: "PROGRESS",
       playerId: MY_ID,
       answered,
-      right,
-      wrong,
+      right: maskScores ? 0 : right,
+      wrong: maskScores ? 0 : wrong,
+      wrongNums: maskScores ? [] : wrongNums,
       finished: !!finished,
       finishedAt: finished ? Date.now() : null
     };
@@ -1620,6 +2122,7 @@
   }
 
   function selectOption(idx) {
+    if (!quiz) return;
     const item = quiz.items[quiz.index];
     if (quiz.mode === "practice" && item.selectedDisplayIdx !== null) return;
     if (quiz.mode === "exam" && item.selectedDisplayIdx === idx) {
@@ -1627,6 +2130,7 @@
     } else {
       item.selectedDisplayIdx = idx;
     }
+    saveMatchSnapshot();
     syncMyProgress(false);
     renderQuizQuestion();
   }
@@ -1636,16 +2140,17 @@
     const item = quiz.items[quiz.index];
     if (item.selectedDisplayIdx === null) return;
     item.selectedDisplayIdx = null;
+    saveMatchSnapshot();
     syncMyProgress(false);
     renderQuizQuestion();
   });
 
   document.getElementById("btn-room-prev").addEventListener("click", () => {
-    if (quiz && quiz.index > 0) { quiz.index -= 1; renderQuizQuestion(); }
+    if (quiz && quiz.index > 0) { quiz.index -= 1; saveMatchSnapshot(); renderQuizQuestion(); }
   });
   document.getElementById("btn-room-next").addEventListener("click", () => {
     if (!quiz) return;
-    if (quiz.index < quiz.items.length - 1) { quiz.index += 1; renderQuizQuestion(); }
+    if (quiz.index < quiz.items.length - 1) { quiz.index += 1; saveMatchSnapshot(); renderQuizQuestion(); }
     else submitRoomQuiz();
   });
   document.getElementById("btn-submit-early").addEventListener("click", submitRoomQuiz);
@@ -1653,6 +2158,7 @@
   function submitRoomQuiz() {
     if (!quiz) return;
     if (quiz.timerId) clearInterval(quiz.timerId);
+    clearMatchSnapshot();
     syncMyProgress(true);
     const total = quiz.items.length;
     let right = 0, wrong = 0;
@@ -1680,16 +2186,30 @@
     });
     list.innerHTML = rows.map(({ it, idx }) => {
       const ok = it.selectedDisplayIdx === it.displayAnswer;
-      const myAns = it.selectedDisplayIdx === null ? "Bỏ trống" : `${LABELS[it.selectedDisplayIdx]}. ${it.displayOptions[it.selectedDisplayIdx]}`;
-      const trueAns = `${LABELS[it.displayAnswer]}. ${it.displayOptions[it.displayAnswer]}`;
+      const myAnsHtml = it.selectedDisplayIdx === null
+        ? "Bỏ trống"
+        : (LABELS[it.selectedDisplayIdx] + ". " + ((it.displayOptionsHtml && it.displayOptionsHtml[it.selectedDisplayIdx]) || escHtml(it.displayOptions[it.selectedDisplayIdx])));
+      const trueAnsHtml = LABELS[it.displayAnswer] + ". " + ((it.displayOptionsHtml && it.displayOptionsHtml[it.displayAnswer]) || escHtml(it.displayOptions[it.displayAnswer]));
+      const figHtml = (it.q.figure && quiz.subjectData.images[it.q.figure])
+        ? `<div style="margin:6px 0;"><img src="${quiz.subjectData.images[it.q.figure]}" alt="${escHtml(it.q.figure)}" data-rev-fig="${escHtml(it.q.figure)}" style="max-width:240px;max-height:140px;cursor:zoom-in;border:1px solid var(--card-border);"></div>`
+        : "";
+      const warnHtml = it.q.warning ? `<div class="status-box is-err" style="margin-top:6px;">${escHtml(it.q.warning)}</div>` : "";
       return (
         `<div class="exp-box ${ok ? "ok" : "err"}" style="margin-bottom:10px;">` +
         `<div><strong>Câu ${idx + 1}:</strong> ${escHtml(it.q.question)}</div>` +
-        `<div style="margin-top:4px;">Bạn chọn: <strong>${escHtml(myAns)}</strong> • Đáp án: <strong>${escHtml(trueAns)}</strong></div>` +
+        figHtml +
+        `<div style="margin-top:4px;">Bạn chọn: <strong>${myAnsHtml}</strong> • Đáp án: <strong>${trueAnsHtml}</strong></div>` +
         `<div style="margin-top:4px; opacity:0.9;">${escHtml(it.q.explanation || "")}</div>` +
+        warnHtml +
         `</div>`
       );
     }).join("") || `<div class="status-box">Không có câu nào trong mục lọc này.</div>`;
+    list.querySelectorAll("[data-rev-fig]").forEach((img) => {
+      img.addEventListener("click", () => {
+        document.getElementById("lightbox-img").src = img.src;
+        document.getElementById("lightbox").classList.remove("hidden");
+      });
+    });
   }
   document.querySelectorAll("[data-rev-filter]").forEach((b) => {
     b.addEventListener("click", () => renderReview(b.getAttribute("data-rev-filter")));
@@ -1697,9 +2217,12 @@
 
   document.getElementById("btn-rematch").addEventListener("click", () => {
     if (!room || !room.isHost) return;
+    if (quiz && quiz.timerId) clearInterval(quiz.timerId);
+    quiz = null;
     room.game = null;
+    clearMatchSnapshot();
     Object.values(room.players).forEach((p) => {
-      p.answered = 0; p.right = 0; p.wrong = 0; p.finished = false; p.finishedAt = null;
+      p.answered = 0; p.right = 0; p.wrong = 0; p.wrongNums = []; p.finished = false; p.finishedAt = null;
     });
     broadcastFromHost({ type: "RETURN_LOBBY", players: room.players });
     showScreen("lobby");
@@ -1709,11 +2232,64 @@
   document.getElementById("btn-back-entry").addEventListener("click", () => {
     if (room && room.isHost) broadcastFromHost({ type: "ROOM_CLOSED" });
     else if (room) sendToHost({ type: "LEAVE", playerId: MY_ID });
+    clearMatchSnapshot();
     cleanupTransport();
     room = null;
     quiz = null;
     showScreen("entry");
   });
+
+  // Restore unfinished match after accidental F5
+  function checkMatchRestoreBanner() {
+    const banner = document.getElementById("room-restore-banner");
+    if (!banner) return;
+    let snap = null;
+    try {
+      const raw = sessionStorage.getItem(MATCH_SNAP_KEY);
+      if (raw) snap = JSON.parse(raw);
+    } catch (_) {}
+    if (!snap || !snap.game || !Array.isArray(snap.answers)) {
+      banner.classList.add("hidden");
+      return;
+    }
+    const answered = snap.answers.filter((a) => a !== null && a !== undefined).length;
+    banner.innerHTML =
+      `<span>📌 Phát hiện ván thi phòng <strong>${escHtml(snap.code)}</strong> đang dở (đã làm ${answered}/${snap.answers.length} câu)</span>` +
+      `<div style="display:flex;gap:8px;flex-wrap:wrap;">` +
+      `<button id="btn-restore-match" class="btn-sub" type="button">▶ Tiếp tục làm bài</button>` +
+      `<button id="btn-discard-match" class="btn-sub" type="button">✕ Xóa</button>` +
+      `</div>`;
+    banner.classList.remove("hidden");
+    document.getElementById("btn-discard-match").addEventListener("click", () => {
+      clearMatchSnapshot();
+      banner.classList.add("hidden");
+    });
+    document.getElementById("btn-restore-match").addEventListener("click", async () => {
+      room = {
+        code: snap.code,
+        isHost: !!snap.isHost,
+        joined: true,
+        config: snap.config,
+        players: snap.players || { [MY_ID]: { id: MY_ID, name: "Bạn", isHost: !!snap.isHost, answered: 0, right: 0, wrong: 0, wrongNums: [], finished: false, finishedAt: null } },
+        conns: new Map(),
+        bc: typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("ontap_ck1_room_" + snap.code) : null,
+        peer: null,
+        game: snap.game
+      };
+      if (room.bc) room.bc.onmessage = (ev) => handleMessage(ev.data, null);
+      await startSharedGame(snap.game);
+      if (quiz && Array.isArray(snap.answers)) {
+        quiz.items.forEach((it, idx) => {
+          if (snap.answers[idx] !== undefined) it.selectedDisplayIdx = snap.answers[idx];
+        });
+        quiz.index = Math.max(0, Math.min(snap.index || 0, quiz.items.length - 1));
+        renderQuizQuestion();
+        syncMyProgress(false);
+        saveMatchSnapshot();
+      }
+    });
+  }
+  checkMatchRestoreBanner();
 
   // Lightbox
   document.getElementById("room-fig-img").addEventListener("click", (e) => {
@@ -1738,5 +2314,6 @@
   loadManifest();
 })();
 </script>
+<script src="../assets/ui-switcher.js"></script>
 </body>
 </html>
