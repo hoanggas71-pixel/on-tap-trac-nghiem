@@ -45,6 +45,7 @@
         ".ontap-theme-pop{position:fixed;z-index:99999;width:520px;max-width:calc(100vw - 20px);max-height:78vh;overflow-y:auto;background:#ffffff;color:#0f172a;border:1.5px solid #cbd5e1;border-radius:16px;box-shadow:0 18px 48px rgba(15,23,42,0.22);padding:10px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;}" +
         "body.theme-dark .ontap-theme-pop,body.dark-card .ontap-theme-pop,body.ui-moonlight .ontap-theme-pop,body.ui-aurora .ontap-theme-pop,body.ui-rain .ontap-theme-pop,body.ui-cyber .ontap-theme-pop{background:#111932;color:#f1f5f9;border-color:#3a4c7a;box-shadow:0 20px 52px rgba(0,0,0,0.62);}" +
         "body.ui-sakura .ontap-theme-pop{background:#fff5f9;border-color:#f472b6;color:#4a1530;}" +
+        "body.ui-sakura.theme-dark .ontap-theme-pop,body.ui-sakura.dark-card .ontap-theme-pop{background:#2d1226;border-color:#f472b6;color:#fce7f3;}" +
         "body.ui-ocean .ontap-theme-pop{background:#f0f9ff;border-color:#38bdf8;color:#0c2b48;}" +
         "body.ui-ocean.theme-dark .ontap-theme-pop,body.ui-ocean.dark-card .ontap-theme-pop{background:#082340;border-color:#38bdf8;color:#e0f2fe;}" +
         "body.ui-sunset .ontap-theme-pop{background:#fff7ed;border-color:#fb923c;color:#431407;}" +
@@ -68,6 +69,7 @@
         ".ontap-modal-card{width:min(490px,100%);max-height:86vh;overflow-y:auto;background:#ffffff;color:#0f172a;border:1.5px solid #cbd5e1;border-radius:20px;box-shadow:0 24px 64px rgba(15,23,42,0.34);padding:20px 22px;}" +
         "body.theme-dark .ontap-modal-card,body.dark-card .ontap-modal-card,body.ui-moonlight .ontap-modal-card,body.ui-aurora .ontap-modal-card,body.ui-rain .ontap-modal-card,body.ui-cyber .ontap-modal-card{background:#141d36;color:#f1f5f9;border-color:#3a4c7a;box-shadow:0 24px 64px rgba(0,0,0,0.68);}" +
         "body.ui-sakura .ontap-modal-card{background:#fff5f9;color:#4a1530;border-color:#f472b6;}" +
+        "body.ui-sakura.theme-dark .ontap-modal-card,body.ui-sakura.dark-card .ontap-modal-card{background:#2d1226;color:#fce7f3;border-color:#f472b6;}" +
         "body.ui-ocean .ontap-modal-card{background:#f0f9ff;color:#082f49;border-color:#38bdf8;}" +
         "body.ui-ocean.theme-dark .ontap-modal-card,body.ui-ocean.dark-card .ontap-modal-card{background:#082340;color:#e0f2fe;border-color:#38bdf8;}" +
         "body.ui-sunset .ontap-modal-card{background:#fff7ed;color:#431407;border-color:#fb923c;}" +
@@ -1558,6 +1560,15 @@
         ["📝", "<strong>Ôn tập chấm ngay &amp; Phòng Thi:</strong> Tự học sẽ hiện đúng/sai ngay để ghi nhớ nhanh; muốn <em>Thi thử ẩn đáp án tới khi nộp</em>, hãy tạo bài trong <strong>Phòng Thi Nhóm</strong>."],
         ["🔀", "<strong>Xáo câu & đáp án:</strong> Bật trộn thứ tự để ghi nhớ bản chất thay vì nhớ máy móc vị trí đáp án."],
         ["💾", "<strong>Tự lưu cục bộ:</strong> Tiến độ và bài làm dở được tự động giữ lại trên thiết bị."]
+      ]
+    },
+    "lich-su-dang": {
+      eyebrow: "Hướng dẫn nhanh • Lịch Sử Đảng",
+      title: "🏛️ Lịch Sử Đảng — Cuối Kỳ 1 (120 câu)",
+      items: [
+        ["📚", "<strong>2 nhóm câu hỏi:</strong> Nhóm Trung Bình (70 câu) &amp; Nhóm Khó (50 câu) — có thể lọc chỉ làm câu chưa thuộc."],
+        ["🔍", "<strong>Tra cứu bỏ dấu:</strong> Mục Duyệt đề hỗ trợ tìm kiếm không dấu tiếng Việt và tô sáng từ khóa."],
+        ["💾", "<strong>Tự lưu &amp; xác nhận nộp:</strong> Bài làm dở tự nhớ qua F5; mọi nút nộp bài đều có hộp xác nhận trước khi chốt."]
       ]
     },
     "phong-thi": {

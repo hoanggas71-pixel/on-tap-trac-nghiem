@@ -1239,12 +1239,20 @@ body.ui-cyber:not(.dark-card) {
 }
 body.ui-moonlight:not(.dark-card) .cover-title,
 body.ui-moonlight:not(.dark-card) .cover-subtitle,
+body.ui-moonlight:not(.dark-card) .hero-title,
+body.ui-moonlight:not(.dark-card) .hero-subtitle,
 body.ui-aurora:not(.dark-card) .cover-title,
 body.ui-aurora:not(.dark-card) .cover-subtitle,
+body.ui-aurora:not(.dark-card) .hero-title,
+body.ui-aurora:not(.dark-card) .hero-subtitle,
 body.ui-rain:not(.dark-card) .cover-title,
 body.ui-rain:not(.dark-card) .cover-subtitle,
+body.ui-rain:not(.dark-card) .hero-title,
+body.ui-rain:not(.dark-card) .hero-subtitle,
 body.ui-cyber:not(.dark-card) .cover-title,
-body.ui-cyber:not(.dark-card) .cover-subtitle {
+body.ui-cyber:not(.dark-card) .cover-subtitle,
+body.ui-cyber:not(.dark-card) .hero-title,
+body.ui-cyber:not(.dark-card) .hero-subtitle {
   color: #f8fafc !important;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
 }
