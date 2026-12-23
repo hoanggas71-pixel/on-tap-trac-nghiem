@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-<title>Phòng Thi Nhóm (Tối đa 5 người) — Ôn Thi Cuối Kỳ 1</title>
-<meta name="description" content="Phòng thi trắc nghiệm nhóm 2–5 người theo mã 6 ký tự, dùng chung bộ đề xáo trộn và bảng tiến độ trực tiếp.">
+<title>Phòng Thi Nhóm (Không giới hạn) — Ôn Thi Cuối Kỳ 1</title>
+<meta name="description" content="Phòng thi trắc nghiệm nhóm không giới hạn người theo mã 6 ký tự, dùng chung bộ đề xáo trộn và bảng tiến độ trực tiếp.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Phòng Thi Nhóm — Ôn Thi Cuối Kỳ 1">
-<meta property="og:description" content="Tạo phòng thi bằng mã 6 ký tự, chọn môn & số câu/thời gian tùy ý, thi chung tối đa 5 người.">
+<meta property="og:description" content="Tạo phòng thi bằng mã 6 ký tự, chọn môn & số câu/thời gian tùy ý, thi chung không giới hạn người.">
 <meta property="og:image" content="../assets/og-preview.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%231b1f2a'/%3E%3Crect x='2' y='2' width='12' height='12' fill='%232f9e44'/%3E%3Crect x='7' y='4' width='2' height='2' fill='%23fcc419'/%3E%3Crect x='5' y='6' width='6' height='2' fill='%23fcc419'/%3E%3Crect x='7' y='8' width='2' height='2' fill='%23fcc419'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/pixel-fonts.css?v=2">
@@ -570,6 +570,13 @@
     grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
     gap: 9px;
     margin: 12px 0 16px;
+    max-height: 280px;
+    overflow-y: auto;
+  }
+  .btn-sub.is-active {
+    border-color: var(--qz-accent);
+    color: var(--qz-accent);
+    font-weight: 800;
   }
   .player-slot {
     background: var(--card-surface);
@@ -1795,7 +1802,7 @@
   </div>
 
   <header class="hero">
-    <h1>🏆 Phòng Thi Nhóm (Tối đa 5 người)</h1>
+    <h1>🏆 Phòng Thi Nhóm (Không giới hạn)</h1>
     <p>Tạo phòng bằng mã 6 ký tự để cả nhóm cùng làm chung 1 đề trộn giống hệt nhau và theo dõi tiến độ đúng/sai trực tiếp.</p>
   </header>
 
@@ -1813,7 +1820,7 @@
           Chủ phòng nhập tên, chọn môn học, phần bài, số câu rồi bấm <b>Tạo phòng</b> để lấy mã 6 ký tự hoặc link mời.
         </div>
         <div class="guide-step">
-          <strong>2. Vào phòng (tối đa 5 người)</strong>
+          <strong>2. Vào phòng (không giới hạn)</strong>
           Bạn bè mở mục <b>Vào phòng bằng mã</b> (hoặc nhấn link mời), nhập tên + mã phòng để vào phòng chờ.
         </div>
         <div class="guide-step">
@@ -1916,7 +1923,7 @@
     <div class="panel-card">
       <div class="lobby-code-banner">
         <div>
-          <div style="font-size:12px; font-weight:800; color:var(--text-muted); text-transform:uppercase;">Mã phòng thi (Tối đa 5 người)</div>
+          <div style="font-size:12px; font-weight:800; color:var(--text-muted); text-transform:uppercase;">Mã phòng thi (Không giới hạn người)</div>
           <div id="lobby-code" class="lobby-code-big">------</div>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -1927,7 +1934,7 @@
 
       <div id="lobby-config-summary" class="status-box"></div>
       <div id="lobby-still-playing-banner" class="status-box is-err hidden" style="margin-top:10px;"></div>
-      <div style="margin-top:14px; font-size:14px; font-weight:800;">👥 Thành viên trong phòng (<span id="lobby-count">1</span>/5)</div>
+      <div style="margin-top:14px; font-size:14px; font-weight:800;">👥 Thành viên trong phòng (<span id="lobby-count">1</span> người)</div>
       <div id="lobby-players" class="player-list"></div>
 
       <div id="lobby-host-config" class="hidden" style="margin:14px 0 12px; padding:12px; border-radius:12px; background:var(--card-surface); border:1.5px solid var(--card-border);">
@@ -2010,8 +2017,9 @@
           <span id="room-q-topic" class="stat-chip">Chủ đề</span>
           <span id="room-my-tally" class="stat-chip">✓ 0 • ✕ 0</span>
         </div>
-        <div style="display:flex; gap:7px; align-items:center;">
+        <div style="display:flex; gap:7px; align-items:center; flex-wrap:wrap;">
           <span id="room-timer" class="stat-chip">⏱ 00:00</span>
+          <button id="btn-room-autonext" class="btn-sub is-active" type="button" aria-pressed="true" title="Tự động chuyển sang câu tiếp theo sau khi chọn đáp án">⚡ Tự chuyển: BẬT</button>
           <button id="btn-submit-early" class="btn-sub" type="button">Nộp bài</button>
         </div>
       </div>
@@ -2160,7 +2168,7 @@
 <div id="live-board-widget" class="live-board-widget hidden">
   <div id="live-board-panel" class="live-board-panel size-m hidden">
     <div class="board-head">
-      <span id="board-head-title">📊 Tiến độ (1/5)</span>
+      <span id="board-head-title">📊 Tiến độ (1 người)</span>
       <div class="board-size-btns">
         <button class="sz-btn" type="button" data-board-size="s" title="Thu nhỏ">S</button>
         <button class="sz-btn active" type="button" data-board-size="m" title="Vừa">M</button>
@@ -2170,7 +2178,7 @@
     </div>
     <div id="live-board-list" class="board-list"></div>
   </div>
-  <button id="btn-toggle-board" class="live-board-pill" type="button">👥 Tiến độ 1/5 ▾</button>
+  <button id="btn-toggle-board" class="live-board-pill" type="button">👥 Tiến độ 1 người ▾</button>
 </div>
 
 <div id="lightbox" class="lightbox hidden"><img id="lightbox-img" src="" alt="Phóng to"></div>
@@ -2180,7 +2188,6 @@
 (function () {
   "use strict";
 
-  const MAX_PLAYERS = 5;
   const LABELS = ["A", "B", "C", "D", "E"];
   const CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   const ROOM_WS_URL = "wss://ontap-ck1-backend.ontap-ck1-backend.workers.dev/ws/room";
@@ -3187,8 +3194,8 @@
       }
       slots.push(`<div class="player-slot"><span>${crown}${escHtml(p.name)}${me}</span>${st}</div>`);
     });
-    for (let i = list.length; i < MAX_PLAYERS; i += 1) {
-      slots.push(`<div class="player-slot is-empty"><span>Chỗ trống #${i + 1}</span><span>—</span></div>`);
+    if (!room.game) {
+      slots.push(`<div class="player-slot is-empty"><span>⏳ Chờ thêm bạn bè...</span><span>Không giới hạn</span></div>`);
     }
     document.getElementById("lobby-players").innerHTML = slots.join("");
 
@@ -3241,8 +3248,8 @@
     const doneCnt = sorted.filter((p) => p.finished).length;
     document.getElementById("btn-toggle-board").textContent = hideScores
       ? `👥 ${room.code} • ${myPlayer.answered}/${total}` + (doneCnt > 0 ? ` • 🏁 ${doneCnt} xong` : "") + ` ${boardExpanded ? "▴" : "▾"}`
-      : `👥 Phòng ${room.code} • ${sorted.length}/${MAX_PLAYERS} • Hạng #${myRank} ${boardExpanded ? "▴" : "▾"}`;
-    document.getElementById("board-head-title").textContent = `📊 Tiến độ (${sorted.length}/${MAX_PLAYERS})`;
+      : `👥 Phòng ${room.code} • ${sorted.length} người • Hạng #${myRank} ${boardExpanded ? "▴" : "▾"}`;
+    document.getElementById("board-head-title").textContent = `📊 Tiến độ (${sorted.length} người)`;
 
     document.getElementById("live-board-list").innerHTML = sorted.map((p, idx) => {
       const pct = total ? Math.round((p.answered / total) * 100) : 0;
@@ -3570,20 +3577,6 @@
     if (room.isHost) {
       if (msg.type === "JOIN_REQ") {
         const pid = msg.playerId;
-        if (!room.players[pid] && Object.keys(room.players).length >= MAX_PLAYERS) {
-          const reject = { msgId: nextMsgId(), type: "JOIN_REJECT", targetId: pid, reason: `Phòng đã đủ tối đa ${MAX_PLAYERS}/${MAX_PLAYERS} người!` };
-          if (replyConn) {
-            const sendReject = () => {
-              try { replyConn.send(reject); } catch (_) {}
-              setTimeout(() => { try { replyConn.close(); } catch (_) {} }, 250);
-            };
-            if (replyConn.open) sendReject();
-            else replyConn.on("open", sendReject);
-          } else if (room.bc) {
-            try { room.bc.postMessage(reject); } catch (_) {}
-          }
-          return;
-        }
         if (replyConn && pid) {
           replyConn._playerId = pid;
           room.conns.set(pid, replyConn);
@@ -3764,6 +3757,7 @@
       return;
     }
     if (msg.type === "RETURN_LOBBY") {
+      clearRoomAutoNextTimer();
       if (quiz && quiz.timerId) clearInterval(quiz.timerId);
       quiz = null;
       room.game = null;
@@ -4287,6 +4281,7 @@
     });
 
     if (quiz && quiz.timerId) clearInterval(quiz.timerId);
+    clearRoomAutoNextTimer();
     const startedAt = game.startedAt || Date.now();
     quiz = {
       subjectData,
@@ -4296,8 +4291,10 @@
       elapsedSec: Math.max(0, Math.floor((Date.now() - startedAt) / 1000)),
       index: 0,
       items,
-      timerId: null
+      timerId: null,
+      autoNextTimerId: null
     };
+    updateRoomAutoNextBtn();
 
     function updateRoomTimer() {
       if (!quiz) return;
@@ -4412,6 +4409,7 @@
     }).join("");
     document.querySelectorAll("[data-jump]").forEach((b) => {
       b.addEventListener("click", () => {
+        clearRoomAutoNextTimer();
         quiz.index = Number(b.getAttribute("data-jump"));
         saveMatchSnapshot();
         syncMyProgress(false);
@@ -4458,8 +4456,31 @@
     renderLiveBoard();
   }
 
+  let roomAutoNext = safeGetStorage("ontap_room_autonext_v1") !== "0";
+  function clearRoomAutoNextTimer() {
+    if (quiz && quiz.autoNextTimerId) {
+      clearTimeout(quiz.autoNextTimerId);
+      quiz.autoNextTimerId = null;
+    }
+  }
+  function updateRoomAutoNextBtn() {
+    const btn = document.getElementById("btn-room-autonext");
+    if (!btn) return;
+    btn.textContent = roomAutoNext ? "⚡ Tự chuyển: BẬT" : "⚡ Tự chuyển: TẮT";
+    btn.classList.toggle("is-active", roomAutoNext);
+    btn.setAttribute("aria-pressed", roomAutoNext ? "true" : "false");
+  }
+  updateRoomAutoNextBtn();
+  document.getElementById("btn-room-autonext").addEventListener("click", () => {
+    roomAutoNext = !roomAutoNext;
+    safeSetStorage("ontap_room_autonext_v1", roomAutoNext ? "1" : "0");
+    if (!roomAutoNext) clearRoomAutoNextTimer();
+    updateRoomAutoNextBtn();
+  });
+
   function selectOption(idx) {
     if (!quiz) return;
+    clearRoomAutoNextTimer();
     const item = quiz.items[quiz.index];
     if (quiz.mode === "practice" && item.selectedDisplayIdx !== null) return;
     if (quiz.mode === "exam" && item.selectedDisplayIdx === idx) {
@@ -4470,10 +4491,25 @@
     saveMatchSnapshot();
     syncMyProgress(false);
     renderQuizQuestion();
+    if (roomAutoNext && item.selectedDisplayIdx !== null && quiz.index < quiz.items.length - 1) {
+      const fromIdx = quiz.index;
+      const delay = quiz.mode === "exam" ? 450 : (item.selectedDisplayIdx === item.displayAnswer ? 1050 : 2150);
+      quiz.autoNextTimerId = setTimeout(() => {
+        if (!quiz || quiz.index !== fromIdx) return;
+        const scr = document.getElementById("screen-quiz");
+        if (!scr || scr.classList.contains("hidden")) return;
+        quiz.autoNextTimerId = null;
+        quiz.index += 1;
+        saveMatchSnapshot();
+        syncMyProgress(false);
+        renderQuizQuestion();
+      }, delay);
+    }
   }
 
   document.getElementById("btn-clear-answer").addEventListener("click", () => {
     if (!quiz || quiz.mode !== "exam") return;
+    clearRoomAutoNextTimer();
     const item = quiz.items[quiz.index];
     if (item.selectedDisplayIdx === null) return;
     item.selectedDisplayIdx = null;
@@ -4483,9 +4519,11 @@
   });
 
   document.getElementById("btn-room-prev").addEventListener("click", () => {
+    clearRoomAutoNextTimer();
     if (quiz && quiz.index > 0) { quiz.index -= 1; saveMatchSnapshot(); syncMyProgress(false); renderQuizQuestion(); }
   });
   document.getElementById("btn-room-next").addEventListener("click", () => {
+    clearRoomAutoNextTimer();
     if (!quiz) return;
     if (quiz.index < quiz.items.length - 1) { quiz.index += 1; saveMatchSnapshot(); syncMyProgress(false); renderQuizQuestion(); }
     else submitRoomQuiz();
@@ -4494,6 +4532,7 @@
 
   function submitRoomQuiz() {
     if (!quiz) return;
+    clearRoomAutoNextTimer();
     if (quiz.timerId) clearInterval(quiz.timerId);
     clearMatchSnapshot();
     syncMyProgress(true);
@@ -4724,6 +4763,6 @@
   loadManifest();
 })();
 </script>
-<script src="../assets/ui-switcher.js?v=13"></script>
+<script src="../assets/ui-switcher.js?v=14"></script>
 </body>
 </html>

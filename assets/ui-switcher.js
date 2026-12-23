@@ -1562,7 +1562,7 @@
     },
     "phong-thi": {
       eyebrow: "Hướng dẫn nhanh • Phòng Thi Nhóm",
-      title: "🏆 Phòng Thi Nhóm (2–5 người)",
+      title: "🏆 Phòng Thi Nhóm (Không giới hạn)",
       items: [
         ["🔑", "<strong>Tạo &amp; vào phòng:</strong> Tạo phòng lấy mã 6 ký tự hoặc gửi link mời. Chủ phòng nộp xong có thể về phòng chờ chỉnh ván sau mà không cưỡng chế người đang làm."],
         ["👁️", "<strong>Xem bài trực tiếp:</strong> Nộp xong xem ngay điểm &amp; số câu đúng; bấm xem góc nhìn trực tiếp người đang làm (chỉ xem, không can thiệp) hoặc đổi người xem."],
