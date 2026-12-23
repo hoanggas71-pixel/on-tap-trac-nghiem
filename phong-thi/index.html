@@ -1854,7 +1854,7 @@
     .room-chat-panel.panel-l { width: calc(100vw - 20px); height: 62vh; height: 62dvh; }
   }
   @media print {
-    #ontap-theme-scene, #ontap-live-canvas, .room-chat-widget, .live-board-widget, #qr-modal, .react-float-layer { display: none !important; }
+    #ontap-theme-scene, #ontap-live-canvas, .room-chat-widget, .live-board-widget, #qr-modal, #submit-confirm-modal, .react-float-layer { display: none !important; }
   }
 
   /* ===== LIVE READ-ONLY SPECTATOR POV SCREEN ===== */
@@ -2340,6 +2340,18 @@
     <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
       <a id="btn-qr-download" class="btn-sub" download="ma-qr-phong-thi.png" style="text-decoration:none;">⬇ Tải ảnh QR</a>
       <button id="btn-qr-close" class="btn-sub" style="background:var(--qz-accent); color:#fff; border:none;" type="button">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<div id="submit-confirm-modal" class="qr-modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="submit-confirm-title">
+  <div class="qr-modal-card" style="max-width:400px;">
+    <h3 id="submit-confirm-title" style="margin:0 0 8px; font-size:18px;">🏁 Xác nhận nộp bài?</h3>
+    <p id="submit-confirm-desc" style="margin:0 0 12px; font-size:13.5px; line-height:1.5; color:var(--text-muted);">Bạn có chắc chắn muốn nộp bài ngay bây giờ không? Sau khi nộp sẽ không thể chỉnh sửa đáp án.</p>
+    <div id="submit-confirm-stats" style="background:var(--card-surface); border:1px solid var(--card-border); border-radius:12px; padding:10px 12px; margin-bottom:14px; font-size:13.5px; line-height:1.6; text-align:left;"></div>
+    <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+      <button id="btn-submit-cancel" class="btn-sub" style="flex:1; min-width:130px;" type="button">← Làm tiếp</button>
+      <button id="btn-submit-confirm" class="btn-sub" style="flex:1; min-width:140px; background:var(--qz-accent); color:#fff; border:none; font-weight:800;" type="button">🏁 Xác nhận nộp bài</button>
     </div>
   </div>
 </div>
@@ -5036,6 +5048,11 @@
       closeQrModal();
       return;
     }
+    const subModal = document.getElementById("submit-confirm-modal");
+    if (e.key === "Escape" && subModal && !subModal.classList.contains("hidden")) {
+      closeSubmitConfirmModal();
+      return;
+    }
     const lb = document.getElementById("lightbox");
     if (e.key === "Escape" && lb && !lb.classList.contains("hidden")) {
       lb.classList.add("hidden");
@@ -5045,6 +5062,7 @@
     const scrQuiz = document.getElementById("screen-quiz");
     if (!scrQuiz || scrQuiz.classList.contains("hidden")) return;
     if (qrModal && !qrModal.classList.contains("hidden")) return;
+    if (subModal && !subModal.classList.contains("hidden")) return;
     if (lb && !lb.classList.contains("hidden")) return;
     if (document.querySelector(".ontap-modal-overlay")) return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -5088,18 +5106,45 @@
     }
   });
 
+  function openSubmitConfirmModal() {
+    if (!quiz) return;
+    const total = quiz.items.length;
+    const unanswered = quiz.items.filter((it) => it.selectedDisplayIdx === null).length;
+    const answered = total - unanswered;
+    const skippedLeft = quiz.items.filter((it, idx) => it.selectedDisplayIdx === null && quiz.skipped && quiz.skipped[idx]).length;
+    const statsEl = document.getElementById("submit-confirm-stats");
+    const lines = [
+      `<div>✓ Đã trả lời: <strong>${answered}/${total} câu</strong></div>`,
+      unanswered > 0
+        ? `<div style="color:var(--amber-text);">⚠️ Chưa trả lời: <strong>${unanswered} câu</strong>${skippedLeft > 0 ? ` (${skippedLeft} câu đang tạm bỏ qua)` : ""}</div>`
+        : `<div class="c-ok">🎉 Bạn đã trả lời đủ tất cả ${total} câu!</div>`,
+      `<div>⏱ Thời gian đã làm: <strong>${formatTime(quiz.elapsedSec || 0)}</strong></div>`
+    ];
+    statsEl.innerHTML = lines.join("");
+    document.getElementById("submit-confirm-modal").classList.remove("hidden");
+    const okBtn = document.getElementById("btn-submit-confirm");
+    if (okBtn) setTimeout(() => okBtn.focus(), 40);
+  }
+  function closeSubmitConfirmModal() {
+    const m = document.getElementById("submit-confirm-modal");
+    if (m) m.classList.add("hidden");
+  }
+  document.getElementById("btn-submit-cancel").addEventListener("click", closeSubmitConfirmModal);
+  document.getElementById("btn-submit-confirm").addEventListener("click", () => {
+    closeSubmitConfirmModal();
+    submitRoomQuiz(true);
+  });
+  document.getElementById("submit-confirm-modal").addEventListener("click", (e) => {
+    if (e.target === document.getElementById("submit-confirm-modal")) closeSubmitConfirmModal();
+  });
+
   function submitRoomQuiz(isAutoSubmit) {
     if (!quiz) return;
     if (!isAutoSubmit) {
-      const unanswered = quiz.items.filter((it) => it.selectedDisplayIdx === null).length;
-      const skippedLeft = quiz.items.filter((it, idx) => it.selectedDisplayIdx === null && quiz.skipped && quiz.skipped[idx]).length;
-      if (unanswered > 0) {
-        const extra = skippedLeft > 0 ? ` (trong đó có ${skippedLeft} câu đang tạm bỏ qua)` : "";
-        if (!confirm(`Bạn còn ${unanswered} câu chưa trả lời${extra}. Vẫn nộp bài ngay bây giờ?`)) {
-          return;
-        }
-      }
+      openSubmitConfirmModal();
+      return;
     }
+    closeSubmitConfirmModal();
     clearRoomAutoNextTimer();
     if (quiz.timerId) clearInterval(quiz.timerId);
     clearMatchSnapshot();
