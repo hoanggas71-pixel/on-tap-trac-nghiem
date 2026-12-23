@@ -2132,12 +2132,14 @@
       <div id="lobby-host-actions">
         <div id="lobby-start-warn" class="status-box is-err hidden" style="margin-bottom:10px;"></div>
         <button id="btn-start-match" class="btn-main" type="button">🚀 Bắt đầu làm bài (chung đề xáo trộn)</button>
-        <button id="btn-host-back-match" class="btn-sub hidden" style="width:100%; margin-top:8px;" type="button">📊 Quay lại kết quả / xem ván đang diễn ra</button>
+        <button id="btn-host-watch-live" class="btn-sub hidden" style="width:100%; margin-top:8px; font-weight:800;" type="button">👁 Xem mọi người đang thi</button>
+        <button id="btn-host-back-match" class="btn-sub hidden" style="width:100%; margin-top:8px;" type="button">📊 Quay lại kết quả của tôi</button>
         <button id="btn-close-room" class="btn-sub" style="width:100%; margin-top:8px;" type="button">✕ Đóng phòng</button>
       </div>
       <div id="lobby-guest-actions" class="hidden">
         <div id="lobby-guest-status" class="status-box is-ok">⏳ Đã vào phòng thành công! Đang chờ chủ phòng bấm Bắt đầu...</div>
         <button id="btn-lobby-watch-live" class="btn-sub hidden" style="width:100%; margin-top:10px; font-weight:800;" type="button">👁 Xem mọi người đang thi</button>
+        <button id="btn-guest-back-match" class="btn-sub hidden" style="width:100%; margin-top:8px;" type="button">📊 Xem lại kết quả của tôi</button>
         <button id="btn-guest-ready" class="btn-main" style="margin-top:10px;" type="button">✋ Sẵn sàng</button>
         <button id="btn-leave-room" class="btn-sub" style="width:100%; margin-top:10px;" type="button">← Rời phòng</button>
       </div>
@@ -2248,6 +2250,7 @@
       </div>
 
       <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+        <button id="btn-result-watch-live" class="btn-sub hidden" style="flex:1; font-weight:800;" type="button">👁 Xem các bạn đang thi</button>
         <button id="btn-rematch" class="btn-main hidden" style="flex:1; margin-top:0;" type="button">⚙️ Về phòng chờ (chỉnh ván sau)</button>
         <button id="btn-guest-back-lobby" class="btn-main hidden" style="flex:1; margin-top:0;" type="button">🏠 Về phòng chờ (ván sau)</button>
         <button id="btn-back-entry" class="btn-sub" style="flex:1;" type="button">← Rời phòng thi</button>
@@ -3441,6 +3444,8 @@
         : `🚀 Bắt đầu làm bài${rdyTag}`;
     }
 
+    const hostWatchBtn = document.getElementById("btn-host-watch-live");
+    if (hostWatchBtn) hostWatchBtn.classList.toggle("hidden", !(room.isHost && quiz && stillPlaying.length > 0));
     const backBtn = document.getElementById("btn-host-back-match");
     if (backBtn) backBtn.classList.toggle("hidden", !(room.isHost && quiz));
 
@@ -3450,7 +3455,11 @@
     const amSpectator = !!(mePlayer && mePlayer.isSpectator);
     const watchBtn = document.getElementById("btn-lobby-watch-live");
     if (watchBtn) {
-      watchBtn.classList.toggle("hidden", !(amSpectator && quiz && stillPlaying.length > 0 && !room.isHost));
+      watchBtn.classList.toggle("hidden", !(!room.isHost && quiz && stillPlaying.length > 0));
+    }
+    const guestBackBtn = document.getElementById("btn-guest-back-match");
+    if (guestBackBtn) {
+      guestBackBtn.classList.toggle("hidden", !(!room.isHost && !amSpectator && quiz && mePlayer && mePlayer.finished));
     }
     const readyBtn = document.getElementById("btn-guest-ready");
     if (readyBtn && !room.isHost) {
@@ -3702,7 +3711,10 @@
     const povBackRes = document.getElementById("btn-pov-back-result");
     if (povBackRes) povBackRes.classList.toggle("hidden", amSpectator);
     const povSpecLobby = document.getElementById("btn-pov-spectator-lobby");
-    if (povSpecLobby) povSpecLobby.classList.toggle("hidden", !(amSpectator && !room.isHost));
+    if (povSpecLobby) {
+      povSpecLobby.textContent = amSpectator ? "☕ Chờ ván sau" : "🏠 Về phòng chờ";
+      povSpecLobby.classList.toggle("hidden", !!room.isHost);
+    }
     const povHostLobby = document.getElementById("btn-pov-host-lobby");
     if (povHostLobby) povHostLobby.classList.toggle("hidden", !room.isHost);
     updateSpectateTimer();
@@ -3755,6 +3767,24 @@
     if (!room || !quiz) return;
     const active = Object.values(room.players).find((p) => !p.isSpectator && p.inMatch && !p.finished) || Object.values(room.players).find((p) => !p.isSpectator);
     if (active) selectSpectatePlayer(active.id);
+  });
+  document.getElementById("btn-host-watch-live").addEventListener("click", () => {
+    if (!room || !quiz) return;
+    const active = Object.values(room.players).find((p) => p.id !== MY_ID && !p.isSpectator && p.inMatch && !p.finished);
+    if (active) selectSpectatePlayer(active.id);
+  });
+  document.getElementById("btn-result-watch-live").addEventListener("click", () => {
+    if (!room || !quiz) return;
+    const active = Object.values(room.players).find((p) => p.id !== MY_ID && !p.isSpectator && p.inMatch && !p.finished);
+    if (active) selectSpectatePlayer(active.id);
+  });
+  document.getElementById("btn-guest-back-match").addEventListener("click", () => {
+    if (!room || room.isHost || !quiz) return;
+    viewingPlayerId = MY_ID;
+    showScreen("result");
+    renderResultLeaderboard();
+    renderSpectateBar();
+    renderReview(currentRevFilter);
   });
   document.getElementById("btn-pov-host-lobby").addEventListener("click", () => {
     if (!room || !room.isHost) return;
@@ -3838,6 +3868,12 @@
     document.querySelectorAll("[data-lb-row]").forEach((row) => {
       row.addEventListener("click", () => selectSpectatePlayer(row.getAttribute("data-lb-row")));
     });
+    const resWatchBtn = document.getElementById("btn-result-watch-live");
+    if (resWatchBtn) {
+      const sp = getStillPlayingOthers();
+      resWatchBtn.classList.toggle("hidden", sp.length === 0);
+      if (sp.length > 0) resWatchBtn.textContent = `👁 Xem ${sp.length} bạn đang thi`;
+    }
     renderSpectateBar();
     renderHardestQuestions();
   }
