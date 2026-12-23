@@ -2472,7 +2472,6 @@
 
 <div id="react-float-layer" class="react-float-layer" aria-hidden="true"></div>
 
-<script src="./vendor/peerjs.min.js"></script>
 <script src="./vendor/qrcode-gen.js"></script>
 <script>
 (function () {
@@ -2481,11 +2480,6 @@
   const LABELS = ["A", "B", "C", "D", "E"];
   const CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   const ROOM_WS_URL = "wss://ontap-ck1-backend.ontap-ck1-backend.workers.dev/ws/room";
-  const ICE_SERVERS = [
-    { urls: "stun:stun.l.google.com:19302" },
-    { urls: "stun:stun1.l.google.com:19302" },
-    { urls: "stun:global.stun.twilio.com:3478" }
-  ];
 
   function safeGetStorage(storeObj, key, fallback) {
     try { const v = storeObj.getItem(key); return v === null ? fallback : v; } catch (_) { return fallback; }
@@ -2503,6 +2497,15 @@
     return id;
   }
   const MY_ID = getMyId();
+  function getMyToken() {
+    let tok = safeGetStorage(sessionStorage, "ontap_room_tok_v1", "");
+    if (!tok) {
+      tok = (crypto.randomUUID ? crypto.randomUUID() + crypto.randomUUID() : ("t_" + Math.random().toString(36).slice(2) + Date.now().toString(36))).replace(/-/g, "");
+      safeSetStorage(sessionStorage, "ontap_room_tok_v1", tok);
+    }
+    return tok;
+  }
+  const MY_TOKEN = getMyToken();
 
   function escHtml(s) {
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -3036,7 +3039,12 @@
     const isDm = !!msg.targetId && msg.targetId !== "all";
     if (isDm && msg.targetId !== MY_ID && msg.senderId !== MY_ID) return;
     chatMessages.push(msg);
-    if (chatMessages.length > 150) chatMessages.shift();
+    const pubMsgs = chatMessages.filter((m) => !m.targetId || m.targetId === "all");
+    const dmMsgs = chatMessages.filter((m) => m.targetId && m.targetId !== "all");
+    if (pubMsgs.length > 150 || dmMsgs.length > 150) {
+      const keep = new Set(pubMsgs.slice(-150).concat(dmMsgs.slice(-150)));
+      chatMessages = chatMessages.filter((m) => keep.has(m));
+    }
     const threadKey = isDm ? (msg.senderId === MY_ID ? msg.targetId : msg.senderId) : "all";
     ensureChatHead(threadKey);
     const visibleInCurrent = chatTargetId === "all"
@@ -3221,7 +3229,23 @@
     document.body.classList.remove("board-open");
   });
 
+  let stateSyncTimerId = null;
+  function scheduleStateSync(immediate) {
+    if (!room || !room.isHost) return;
+    if (immediate) {
+      if (stateSyncTimerId) { clearTimeout(stateSyncTimerId); stateSyncTimerId = null; }
+      broadcastFromHost({ type: "STATE_SYNC", players: room.players });
+      return;
+    }
+    if (stateSyncTimerId) return;
+    stateSyncTimerId = setTimeout(() => {
+      stateSyncTimerId = null;
+      if (room && room.isHost) broadcastFromHost({ type: "STATE_SYNC", players: room.players });
+    }, 120);
+  }
+
   function cleanupTransport() {
+    if (stateSyncTimerId) { clearTimeout(stateSyncTimerId); stateSyncTimerId = null; }
     if (!room) return;
     if (room.bc) { try { room.bc.close(); } catch (_) {} }
     if (room.wsPingId) clearInterval(room.wsPingId);
@@ -3526,7 +3550,9 @@
       slots.push(`<div class="player-slot is-empty"><span>⏳ Chờ thêm bạn bè...</span><span>Không giới hạn</span></div>`);
     }
     const lpEl = document.getElementById("lobby-players");
+    const prevScrollTop = lpEl.scrollTop;
     lpEl.innerHTML = slots.join("");
+    lpEl.scrollTop = prevScrollTop;
     lpEl.querySelectorAll("[data-kick]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const pid = btn.getAttribute("data-kick");
@@ -4011,7 +4037,6 @@
       resWatchBtn.classList.toggle("hidden", sp.length === 0);
       if (sp.length > 0) resWatchBtn.textContent = `👁 Xem đang thi (${sp.length})`;
     }
-    renderSpectateBar();
     renderHardestQuestions();
   }
 
@@ -4028,8 +4053,9 @@
     }
 
     if (room.isHost) {
+      const authPid = (replyConn && replyConn._playerId) ? replyConn._playerId : null;
       if (msg.type === "JOIN_REQ") {
-        const pid = msg.playerId;
+        const pid = authPid || msg.playerId;
         if (replyConn && pid) {
           replyConn._playerId = pid;
           room.conns.set(pid, replyConn);
@@ -4087,6 +4113,7 @@
         return;
       }
       if (msg.type === "PROGRESS" && room.players[msg.playerId]) {
+        if (authPid && msg.playerId !== authPid) return;
         const wasFinished = !!room.players[msg.playerId].finished;
         Object.assign(room.players[msg.playerId], {
           answered: msg.answered,
@@ -4109,7 +4136,7 @@
             }
           });
         }
-        broadcastFromHost({ type: "STATE_SYNC", players: room.players });
+        scheduleStateSync(justFinished);
         if (!document.getElementById("screen-lobby").classList.contains("hidden")) renderLobby();
         if (quiz) {
           renderLiveBoard();
@@ -4117,12 +4144,13 @@
             renderLiveSpectateView();
           } else if (!document.getElementById("screen-result").classList.contains("hidden")) {
             renderResultLeaderboard();
-            renderReview(currentRevFilter);
+            if (viewingPlayerId === msg.playerId && viewingPlayerId !== MY_ID) renderReview(currentRevFilter);
           }
         }
         return;
       }
       if (msg.type === "CHAT") {
+        if (authPid && msg.senderId !== authPid) return;
         appendChatMessage(msg);
         if (msg.targetId === "all") {
           broadcastFromHost(msg);
@@ -4134,6 +4162,7 @@
         return;
       }
       if (msg.type === "ENTER_LOBBY" && room.players[msg.playerId]) {
+        if (authPid && msg.playerId !== authPid) return;
         room.players[msg.playerId].inLobby = true;
         room.players[msg.playerId].ready = false;
         broadcastFromHost({ type: "STATE_SYNC", players: room.players });
@@ -4141,29 +4170,32 @@
         return;
       }
       if (msg.type === "READY_SET" && room.players[msg.playerId] && !room.players[msg.playerId].isHost) {
+        if (authPid && msg.playerId !== authPid) return;
         room.players[msg.playerId].ready = !!msg.ready;
         broadcastFromHost({ type: "STATE_SYNC", players: room.players });
         if (!document.getElementById("screen-lobby").classList.contains("hidden")) renderLobby();
         return;
       }
       if (msg.type === "REACT" && ALLOWED_REACTS.includes(msg.emoji)) {
+        if (authPid && msg.senderId !== authPid) return;
         broadcastFromHost(msg);
         handleIncomingReaction(msg);
         return;
       }
       if (msg.type === "LEAVE" && room.players[msg.playerId] && !room.players[msg.playerId].isHost) {
+        if (authPid && msg.playerId !== authPid) return;
         delete room.players[msg.playerId];
         if (room.conns) room.conns.delete(msg.playerId);
         broadcastFromHost({ type: "STATE_SYNC", players: room.players });
         renderLobby();
-        renderChatTargets();
+        if (chatOpen) renderChatTargets();
         if (quiz) {
           renderLiveBoard();
           if (!document.getElementById("screen-spectate").classList.contains("hidden")) {
             renderLiveSpectateView();
           } else if (!document.getElementById("screen-result").classList.contains("hidden")) {
             renderResultLeaderboard();
-            renderReview(currentRevFilter);
+            if (viewingPlayerId === msg.playerId) renderReview(currentRevFilter);
           }
         }
       }
@@ -4223,7 +4255,7 @@
           }
         });
       }
-      renderChatTargets();
+      if (chatOpen) renderChatTargets();
       if (!document.getElementById("screen-lobby").classList.contains("hidden")) renderLobby();
       if (quiz) {
         renderLiveBoard();
@@ -4231,7 +4263,7 @@
           renderLiveSpectateView();
         } else if (!document.getElementById("screen-result").classList.contains("hidden")) {
           renderResultLeaderboard();
-          renderReview(currentRevFilter);
+          if (viewingPlayerId !== MY_ID) renderReview(currentRevFilter);
         }
       }
       return;
@@ -4361,58 +4393,6 @@
     // Primary online relay via Cloudflare WebSocket (works on 4G/5G, Safari, Zalo, cross-network)
     if (typeof WebSocket !== "undefined" && ROOM_WS_URL) {
       connectHostWs(code, false);
-    } else if (window.Peer) {
-      const bindHostPeer = (activeCode, retried) => {
-        try {
-          const peer = new Peer("ontap-ck1-" + activeCode, {
-            config: { iceServers: ICE_SERVERS }
-          });
-          room.peer = peer;
-          peer.on("open", () => {
-            document.getElementById("net-badge").textContent = "🟢 Phòng " + room.code + " sẵn sàng online";
-          });
-          peer.on("disconnected", () => {
-            if (room && !peer.destroyed) {
-              try { peer.reconnect(); } catch (_) {}
-            }
-          });
-          peer.on("error", (err) => {
-            if (err && err.type === "unavailable-id" && !retried && room && !room.game) {
-              const newCode = genCode();
-              room.code = newCode;
-              if (room.bc) { try { room.bc.close(); } catch (_) {} }
-              if (typeof BroadcastChannel !== "undefined") {
-                room.bc = new BroadcastChannel("ontap_ck1_room_" + newCode);
-                room.bc.onmessage = (ev) => handleMessage(ev.data, null);
-              }
-              try { peer.destroy(); } catch (_) {}
-              renderLobby();
-              bindHostPeer(newCode, true);
-              return;
-            }
-            document.getElementById("net-badge").textContent = "⚠️ Phòng " + room.code + " (chỉ local tab)";
-          });
-          peer.on("connection", (conn) => {
-            conn.on("data", (d) => handleMessage(d, conn));
-            conn.on("close", () => {
-              const pid = conn._playerId;
-              if (!pid || !room) return;
-              if (room.conns) room.conns.delete(pid);
-              if (!room.game) {
-                delete room.players[pid];
-                broadcastFromHost({ type: "STATE_SYNC", players: room.players });
-                renderLobby();
-              } else if (room.players[pid]) {
-                room.players[pid].offline = true;
-                broadcastFromHost({ type: "STATE_SYNC", players: room.players });
-                if (!document.getElementById("screen-lobby").classList.contains("hidden")) renderLobby();
-                if (quiz) renderLiveBoard();
-              }
-            });
-          });
-        } catch (_) {}
-      };
-      bindHostPeer(code, false);
     }
 
     document.getElementById("net-badge").textContent = "🟡 Đang mở phòng " + code + "...";
@@ -4422,10 +4402,11 @@
   });
 
   // Reusable Cloudflare WebSocket Relay connectors (fixes reconnect closure bug & F5 restore)
-  function connectHostWs(activeCode, retried) {
+  function connectHostWs(activeCode, retried, handoffSecret) {
     if (!room || !room.isHost || typeof WebSocket === "undefined" || !ROOM_WS_URL) return;
     try {
-      const ws = new WebSocket(`${ROOM_WS_URL}/${activeCode}?role=host&pid=${encodeURIComponent(MY_ID)}`);
+      const hParam = handoffSecret ? `&htok=${encodeURIComponent(handoffSecret)}` : "";
+      const ws = new WebSocket(`${ROOM_WS_URL}/${activeCode}?role=host&pid=${encodeURIComponent(MY_ID)}&tok=${encodeURIComponent(MY_TOKEN)}${hParam}`);
       room.ws = ws;
       ws.onopen = () => {
         if (!room || room.ws !== ws) return;
@@ -4521,7 +4502,7 @@
   function connectGuestWs(code, joinPayload, statusEl, isReconnect) {
     if (!room || room.isHost || typeof WebSocket === "undefined" || !ROOM_WS_URL) return;
     try {
-      const ws = new WebSocket(`${ROOM_WS_URL}/${code}?role=guest&pid=${encodeURIComponent(MY_ID)}`);
+      const ws = new WebSocket(`${ROOM_WS_URL}/${code}?role=guest&pid=${encodeURIComponent(MY_ID)}&tok=${encodeURIComponent(MY_TOKEN)}`);
       room.ws = ws;
       // Always read the live room.ws socket so auto-reconnect never writes to a stale closed socket (BUG-10)
       if (!room.hostConn || !room.hostConn._isWsDynamic) {
@@ -4596,6 +4577,9 @@
           }
           return;
         }
+        if (data.type === "HOST_TRANSFER" && env._handoffSecret) {
+          data._handoffSecret = env._handoffSecret;
+        }
         handleMessage(data, null);
       };
       ws.onerror = () => {
@@ -4608,7 +4592,7 @@
       ws.onclose = () => {
         if (room && room.ws === ws && room.wsPingId) { clearInterval(room.wsPingId); room.wsPingId = null; }
         if (!room || room.ws !== ws || ws._manualClose) return;
-        if (room.joined && quiz) {
+        if (room.joined) {
           document.getElementById("net-badge").textContent = "🟡 Đang kết nối lại phòng " + code + "...";
           room.wsReconnectTimer = setTimeout(() => {
             if (!room || room.isHost) return;
@@ -4850,8 +4834,9 @@
         if (gbl) gbl.classList.add("hidden");
       }
       showRoomToast("👑 Bạn đã trở thành chủ phòng mới!");
+      const hSecret = msg._handoffSecret || "";
       setTimeout(() => {
-        if (room && room.isHost) connectHostWs(room.code, true);
+        if (room && room.isHost) connectHostWs(room.code, true, hSecret);
       }, 120);
     } else {
       if (!document.getElementById("screen-lobby").classList.contains("hidden")) renderLobby();
@@ -4870,6 +4855,7 @@
     chip.style.right = `${18 + randInt(120)}px`;
     chip.textContent = senderName ? `${emoji} ${senderName}` : emoji;
     layer.appendChild(chip);
+    while (layer.children.length > 10) layer.firstChild.remove();
     setTimeout(() => { if (chip.parentNode) chip.remove(); }, 2250);
   }
   function handleIncomingReaction(msg) {
