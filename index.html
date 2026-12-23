@@ -318,6 +318,32 @@
   }
   .xp-backup-btns { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
   .xp-backup-msg { font-size: 12px; font-weight: 700; color: var(--text-muted); }
+  .site-stats-strip {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .site-stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--card-surface);
+    border: 1px solid var(--border);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  .site-stat-pill strong {
+    color: var(--text);
+    font-weight: 900;
+  }
+  body.ui-pixel .site-stat-pill {
+    border-radius: 0 !important;
+    border: 2px solid var(--px-ink, #1b1f2a) !important;
+  }
 
   .ov-sub-list {
     margin-top: 12px;
@@ -1302,7 +1328,11 @@
         <button id="btn-import-xp" class="nav-btn" type="button">📂 Khôi phục XP</button>
         <input id="input-import-xp" class="hidden" type="file" accept="application/json,.json">
       </div>
-      <span id="xp-backup-msg" class="xp-backup-msg">Lưu cục bộ trên trình duyệt</span>
+      <div class="site-stats-strip" aria-label="Thống kê truy cập">
+        <span class="site-stat-pill" title="Đếm 1 lần cho mỗi địa chỉ IP thiết bị">📱 Thiết bị học: <strong id="stat-devices">—</strong></span>
+        <span class="site-stat-pill" title="Chỉ cộng +1 khi phiên học trên web lớn hơn 5 phút">🕒 Lượt vào (&gt;5p): <strong id="stat-visits">—</strong></span>
+        <span id="xp-backup-msg" class="xp-backup-msg">Lưu cục bộ trên trình duyệt</span>
+      </div>
     </div>
 
     <div id="overview-subjects" class="ov-sub-list hidden"></div>
@@ -1811,6 +1841,6 @@
   });
 })();
 </script>
-<script src="./assets/ui-switcher.js?v=11"></script>
+<script src="./assets/ui-switcher.js?v=12"></script>
 </body>
 </html>

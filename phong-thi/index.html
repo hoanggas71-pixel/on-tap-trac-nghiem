@@ -2096,15 +2096,11 @@
   const MAX_PLAYERS = 5;
   const LABELS = ["A", "B", "C", "D", "E"];
   const CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const ROOM_WS_URL = "wss://ontap-ck1-backend.ontap-ck1-backend.workers.dev/ws/room";
   const ICE_SERVERS = [
     { urls: "stun:stun.l.google.com:19302" },
     { urls: "stun:stun1.l.google.com:19302" },
-    { urls: "stun:global.stun.twilio.com:3478" },
-    {
-      urls: ["turn:eu-0.turn.peerjs.com:3478", "turn:us-0.turn.peerjs.com:3478"],
-      username: "peerjs",
-      credential: "peerjsp"
-    }
+    { urls: "stun:global.stun.twilio.com:3478" }
   ];
 
   function getMyId() {
@@ -2783,6 +2779,13 @@
   function cleanupTransport() {
     if (!room) return;
     if (room.bc) { try { room.bc.close(); } catch (_) {} }
+    if (room.wsPingId) clearInterval(room.wsPingId);
+    if (room.wsReconnectTimer) clearTimeout(room.wsReconnectTimer);
+    if (room.ws) {
+      room.ws._manualClose = true;
+      try { room.ws.close(); } catch (_) {}
+      room.ws = null;
+    }
     if (room.peer) { try { room.peer.destroy(); } catch (_) {} }
     if (room.joinTimeout) clearTimeout(room.joinTimeout);
     if (room.connectTimeout) clearTimeout(room.connectTimeout);
@@ -3680,7 +3683,95 @@
       room.bc = new BroadcastChannel("ontap_ck1_room_" + code);
       room.bc.onmessage = (ev) => handleMessage(ev.data, null);
     }
-    if (window.Peer) {
+
+    // Primary online relay via Cloudflare WebSocket (works on 4G/5G, Safari, Zalo, cross-network)
+    if (typeof WebSocket !== "undefined" && ROOM_WS_URL) {
+      const connectHostWs = (activeCode, retried) => {
+        if (!room || !room.isHost) return;
+        try {
+          const ws = new WebSocket(`${ROOM_WS_URL}/${activeCode}?role=host&pid=${encodeURIComponent(MY_ID)}`);
+          room.ws = ws;
+          ws.onopen = () => {
+            if (!room || room.ws !== ws) return;
+            document.getElementById("net-badge").textContent = "🟢 Phòng " + room.code + " sẵn sàng online";
+            if (room.wsPingId) clearInterval(room.wsPingId);
+            room.wsPingId = setInterval(() => {
+              if (ws.readyState === 1) { try { ws.send(JSON.stringify({ type: "_PING" })); } catch (_) {} }
+            }, 25000);
+          };
+          ws.onmessage = (ev) => {
+            let env;
+            try { env = JSON.parse(ev.data); } catch (_) { return; }
+            if (!env || env.type === "_PONG") return;
+            const fromPid = env._from;
+            const data = env.data;
+            if (!data) return;
+            if (data.type === "_WS_ERROR" && data.code === "HOST_EXISTS" && !retried && room && !room.game) {
+              const newCode = genCode();
+              room.code = newCode;
+              if (room.bc) { try { room.bc.close(); } catch (_) {} }
+              if (typeof BroadcastChannel !== "undefined") {
+                room.bc = new BroadcastChannel("ontap_ck1_room_" + newCode);
+                room.bc.onmessage = (e2) => handleMessage(e2.data, null);
+              }
+              ws._manualClose = true;
+              try { ws.close(); } catch (_) {}
+              renderLobby();
+              connectHostWs(newCode, true);
+              return;
+            }
+            if (data.type === "_WS_PEER_CLOSED") {
+              const pid = data.playerId || fromPid;
+              if (pid && room) {
+                if (room.conns) room.conns.delete(pid);
+                if (!room.game) {
+                  delete room.players[pid];
+                  broadcastFromHost({ type: "STATE_SYNC", players: room.players });
+                  renderLobby();
+                  renderChatTargets();
+                } else if (room.players[pid]) {
+                  room.players[pid].offline = true;
+                  broadcastFromHost({ type: "STATE_SYNC", players: room.players });
+                  if (!document.getElementById("screen-lobby").classList.contains("hidden")) renderLobby();
+                  if (quiz) renderLiveBoard();
+                }
+              }
+              return;
+            }
+            if (!fromPid) return;
+            let conn = room.conns.get(fromPid);
+            if (!conn || !conn._isWs) {
+              conn = {
+                _isWs: true,
+                open: true,
+                _playerId: fromPid,
+                send(payload) {
+                  if (room && room.ws && room.ws.readyState === 1) {
+                    try { room.ws.send(JSON.stringify({ _to: fromPid, data: payload })); } catch (_) {}
+                  }
+                }
+              };
+              room.conns.set(fromPid, conn);
+            }
+            handleMessage(data, conn);
+          };
+          ws.onclose = () => {
+            if (room && room.wsPingId) { clearInterval(room.wsPingId); room.wsPingId = null; }
+            if (!room || !room.isHost || ws._manualClose) return;
+            document.getElementById("net-badge").textContent = "🟡 Đang kết nối lại phòng " + room.code + "...";
+            room.wsReconnectTimer = setTimeout(() => {
+              if (room && room.isHost) connectHostWs(room.code, true);
+            }, 2500);
+          };
+          ws.onerror = () => {
+            if (room && room.isHost && ws.readyState !== 1) {
+              document.getElementById("net-badge").textContent = "⚠️ Phòng " + room.code + " (lỗi kết nối online)";
+            }
+          };
+        } catch (_) {}
+      };
+      connectHostWs(code, false);
+    } else if (window.Peer) {
       const bindHostPeer = (activeCode, retried) => {
         try {
           const peer = new Peer("ontap-ck1-" + activeCode, {
@@ -3784,11 +3875,11 @@
       room.bc.postMessage(joinPayload);
     }
 
-    // 2. Fallback to PeerJS after 350ms if no local ACK
+    // 2. Fallback to Cloudflare WebSocket Relay after 250ms if no local BroadcastChannel ACK
     room.joinTimeout = setTimeout(() => {
       if (!room || room.joined) return;
-      if (!window.Peer) {
-        js.textContent = `Không tìm thấy phòng ${code}. Hãy kiểm tra lại mã phòng.`;
+      if (typeof WebSocket === "undefined" || !ROOM_WS_URL) {
+        js.textContent = `Trình duyệt không hỗ trợ kết nối phòng ${code}.`;
         js.className = "status-box is-err";
         return;
       }
@@ -3796,53 +3887,64 @@
         if (room && !room.joined) {
           cleanupTransport();
           room = null;
-          js.textContent = `Hết thời gian kết nối tới phòng ${code} (có thể mạng chặn P2P hoặc chủ phòng đã đóng). Hãy kiểm tra mã và thử lại.`;
+          js.textContent = `Hết thời gian kết nối tới phòng ${code} (chủ phòng chưa mở hoặc mất mạng). Hãy kiểm tra mã và thử lại.`;
           js.className = "status-box is-err";
         }
       }, 15000);
       try {
-        const peer = new Peer({
-          config: { iceServers: ICE_SERVERS }
-        });
-        room.peer = peer;
-        peer.on("disconnected", () => {
-          if (room && !peer.destroyed) {
-            try { peer.reconnect(); } catch (_) {}
-          }
-        });
-        peer.on("open", () => {
-          const conn = peer.connect("ontap-ck1-" + code, { reliable: true });
-          room.hostConn = conn;
-          conn.on("open", () => {
-            if (room && !room.useBc && room.bc) {
-              try { room.bc.close(); } catch (_) {}
-              room.bc = null;
+        const ws = new WebSocket(`${ROOM_WS_URL}/${code}?role=guest&pid=${encodeURIComponent(MY_ID)}`);
+        room.ws = ws;
+        const connAdapter = {
+          _isWs: true,
+          get open() { return ws.readyState === 1; },
+          send(payload) {
+            if (ws.readyState === 1) {
+              try { ws.send(JSON.stringify({ _to: "host", data: payload })); } catch (_) {}
             }
-            const sendJoin = () => {
-              if (!room || room.joined || !conn.open) return;
-              try { conn.send(Object.assign({}, joinPayload, { msgId: nextMsgId() })); } catch (_) {}
-            };
+          }
+        };
+        room.hostConn = connAdapter;
+        ws.onopen = () => {
+          if (!room || room.ws !== ws) return;
+          if (!room.useBc && room.bc) {
+            try { room.bc.close(); } catch (_) {}
+            room.bc = null;
+          }
+          if (room.wsPingId) clearInterval(room.wsPingId);
+          room.wsPingId = setInterval(() => {
+            if (ws.readyState === 1) { try { ws.send(JSON.stringify({ type: "_PING" })); } catch (_) {} }
+          }, 25000);
+          const sendJoin = () => {
+            if (!room || room.joined || ws.readyState !== 1) return;
+            connAdapter.send(Object.assign({}, joinPayload, { msgId: nextMsgId() }));
+          };
+          sendJoin();
+          let retries = 0;
+          room.joinRetryId = setInterval(() => {
+            retries += 1;
+            if (!room || room.joined || ws.readyState !== 1 || retries > 4) {
+              clearInterval(room && room.joinRetryId);
+              return;
+            }
             sendJoin();
-            let retries = 0;
-            room.joinRetryId = setInterval(() => {
-              retries += 1;
-              if (!room || room.joined || !conn.open || retries > 4) {
-                clearInterval(room && room.joinRetryId);
-                return;
-              }
-              sendJoin();
-            }, 2000);
-          });
-          conn.on("error", () => {
+          }, 1800);
+        };
+        ws.onmessage = (ev) => {
+          let env;
+          try { env = JSON.parse(ev.data); } catch (_) { return; }
+          if (!env || env.type === "_PONG") return;
+          const data = env.data;
+          if (!data) return;
+          if (data.type === "_WS_NO_HOST") {
             if (room && !room.joined) {
               if (room.connectTimeout) clearTimeout(room.connectTimeout);
               if (room.joinRetryId) clearInterval(room.joinRetryId);
-              js.textContent = `Không thể kết nối tới phòng ${code}. Hãy kiểm tra lại mã hoặc thử lại.`;
+              js.textContent = `Phòng ${code} chưa được mở hoặc chủ phòng đã đóng.`;
               js.className = "status-box is-err";
             }
-          });
-          conn.on("data", (d) => handleMessage(d, null));
-          conn.on("close", () => {
+            return;
+          }
+          if (data.type === "_WS_HOST_CLOSED") {
             if (quiz) {
               document.getElementById("host-disconnect-warn").classList.remove("hidden");
             } else if (room && room.joined) {
@@ -3852,17 +3954,36 @@
                 gs.className = "status-box is-err";
               }
             }
-          });
-        });
-        peer.on("error", () => {
+            return;
+          }
+          handleMessage(data, null);
+        };
+        ws.onerror = () => {
           if (room && !room.joined) {
             if (room.connectTimeout) clearTimeout(room.connectTimeout);
-            js.textContent = `Không tìm thấy phòng ${code} hoặc chủ phòng chưa mở.`;
+            js.textContent = `Không thể kết nối tới phòng ${code}. Hãy kiểm tra mạng và thử lại.`;
             js.className = "status-box is-err";
           }
-        });
+        };
+        ws.onclose = () => {
+          if (room && room.wsPingId) { clearInterval(room.wsPingId); room.wsPingId = null; }
+          if (!room || ws._manualClose) return;
+          if (room.joined && quiz) {
+            // Brief mobile sleep/network blip: auto-reconnect to room relay
+            room.wsReconnectTimer = setTimeout(() => {
+              if (!room || room.isHost) return;
+              try {
+                const rws = new WebSocket(`${ROOM_WS_URL}/${room.code}?role=guest&pid=${encodeURIComponent(MY_ID)}`);
+                room.ws = rws;
+                rws.onopen = ws.onopen;
+                rws.onmessage = ws.onmessage;
+                rws.onclose = ws.onclose;
+              } catch (_) {}
+            }, 2500);
+          }
+        };
       } catch (_) {}
-    }, 350);
+    }, 250);
   });
 
   // Copy buttons
@@ -4417,6 +4538,6 @@
   loadManifest();
 })();
 </script>
-<script src="../assets/ui-switcher.js?v=11"></script>
+<script src="../assets/ui-switcher.js?v=12"></script>
 </body>
 </html>

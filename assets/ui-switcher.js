@@ -1692,8 +1692,80 @@
     injectPickerAndSceneCss();
     injectQuizPageSwitchers();
     applyUiStyle(getUiStyle(), false);
+  // ==================== SITE STATS & 5-MIN DWELL TRACKER ====================
+  const SITE_STATS_API = "https://ontap-ck1-backend.ontap-ck1-backend.workers.dev";
+  const DWELL_TARGET_MS = 300000;
+  function renderSiteStats(data) {
+    if (!data || typeof data !== "object") return;
+    const devEl = document.getElementById("stat-devices");
+    const visEl = document.getElementById("stat-visits");
+    if (devEl && typeof data.devices === "number") devEl.textContent = data.devices.toLocaleString("vi-VN");
+    if (visEl && typeof data.visits === "number") visEl.textContent = data.visits.toLocaleString("vi-VN");
+  }
+  function initSiteStatsTracker() {
+    if (typeof fetch !== "function") return;
+    let pinged = false;
+    try { pinged = sessionStorage.getItem("ontap_pinged_v1") === "1"; } catch (_) {}
+    if (!pinged) {
+      try { sessionStorage.setItem("ontap_pinged_v1", "1"); } catch (_) {}
+      fetch(SITE_STATS_API + "/api/stats/ping", { method: "POST" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => renderSiteStats(d))
+        .catch(() => {});
+    } else if (document.getElementById("stat-devices") || document.getElementById("stat-visits")) {
+      fetch(SITE_STATS_API + "/api/stats")
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => renderSiteStats(d))
+        .catch(() => {});
+    }
+
+    let counted = false;
+    try { counted = sessionStorage.getItem("ontap_visit_counted_v1") === "1"; } catch (_) {}
+    if (counted) return;
+
+    let accMs = 0;
+    try { accMs = Math.max(0, Number(sessionStorage.getItem("ontap_dwell_ms_v1")) || 0); } catch (_) {}
+    let lastTick = Date.now();
+    let timerId = null;
+
+    function flushVisitIfReady() {
+      if (counted || accMs < DWELL_TARGET_MS) return;
+      counted = true;
+      try { sessionStorage.setItem("ontap_visit_counted_v1", "1"); } catch (_) {}
+      if (timerId) { clearInterval(timerId); timerId = null; }
+      fetch(SITE_STATS_API + "/api/stats/visit", { method: "POST", keepalive: true })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => renderSiteStats(d))
+        .catch(() => {});
+    }
+
+    function tickDwell() {
+      if (counted) return;
+      const now = Date.now();
+      if (document.visibilityState === "visible") {
+        const delta = Math.min(30000, Math.max(0, now - lastTick));
+        accMs += delta;
+        try { sessionStorage.setItem("ontap_dwell_ms_v1", String(accMs)); } catch (_) {}
+        flushVisitIfReady();
+      }
+      lastTick = now;
+    }
+
+    if (accMs >= DWELL_TARGET_MS) {
+      flushVisitIfReady();
+      return;
+    }
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") lastTick = Date.now();
+      else tickDwell();
+    });
+    window.addEventListener("pagehide", tickDwell);
+    timerId = setInterval(tickDwell, 10000);
+  }
+
     bindAllButtons();
     maybeShowOnboarding();
+    initSiteStatsTracker();
 
     if (document.body && window.MutationObserver) {
       let lastDark = isDark();
