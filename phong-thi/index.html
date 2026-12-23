@@ -938,20 +938,127 @@
   .c-ok { color: var(--green); }
   .c-err { color: var(--red); }
 
-  /* Results leaderboard */
-  .lb-table { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
-  .lb-row {
+  /* Results leaderboard & clean summary layout */
+  .res-head-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
+    margin-bottom: 12px;
+  }
+  .res-head-row h2 { margin: 0; font-size: 20px; }
+  .res-leave-link {
+    background: transparent;
+    border: 1px solid var(--card-border);
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .res-leave-link:hover { border-color: var(--red); color: var(--red); }
+  .res-score-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 16px 18px;
+    border-radius: 14px;
+    border: 1.5px solid var(--green-border);
+    background: var(--green-soft);
+    margin-bottom: 14px;
+  }
+  .res-score-hero.is-mid { border-color: #f59e0b; background: var(--amber-bg); }
+  .res-score-hero.is-low { border-color: var(--red-border); background: var(--red-soft); }
+  .res-score-hero.is-spec { border-color: var(--card-border); background: var(--card-surface); font-size: 13.5px; line-height: 1.5; }
+  .res-score-big {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    font-size: 36px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--text-main);
+  }
+  .res-score-big small { font-size: 16px; font-weight: 700; opacity: 0.7; }
+  .res-stat-pills { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .res-stat-pill {
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .res-action-bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+  .res-action-bar > button {
+    flex: 1 1 180px;
+    min-height: 44px;
+    margin-top: 0 !important;
+    white-space: nowrap;
+  }
+  .rev-seg {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px;
+    border-radius: 10px;
+    background: var(--card-surface);
+    border: 1px solid var(--card-border);
+  }
+  .rev-seg-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    border-radius: 7px;
+    padding: 6px 12px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .rev-seg-btn.active {
+    background: var(--qz-accent);
+    color: #ffffff;
+  }
+  body.ui-pixel .rev-seg, body.ui-pixel .rev-seg-btn { border-radius: 0 !important; }
+  @media (max-width: 560px) {
+    .res-score-hero { padding: 14px; gap: 10px; }
+    .res-score-big { font-size: 30px; }
+    .res-action-bar { flex-direction: column; }
+    .res-action-bar > button { width: 100%; flex: none; }
+    #screen-result { padding-bottom: 84px; }
+  }
+  .lb-table { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+  .lb-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
     flex-wrap: wrap;
     background: var(--card-surface);
     border: 1.5px solid var(--card-border);
     border-radius: 12px;
-    padding: 10px 13px;
-    font-size: 14px;
+    padding: 10px 12px;
+    font-size: 13.5px;
     font-weight: 700;
+  }
+  .lb-row-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
   }
   .lb-row.is-me { border-color: var(--qz-accent); }
   .lightbox {
@@ -2239,34 +2346,36 @@
   <!-- SCREEN 4: RESULT -->
   <section id="screen-result" class="hidden">
     <div class="panel-card">
-      <h2 style="margin:0 0 8px;">🏁 Kết quả Phòng Thi</h2>
-      <div id="result-personal" class="status-box is-ok" style="font-size:15px;"></div>
-      <h3 style="margin:16px 0 6px; font-size:16px;">🏆 Bảng xếp hạng trực tiếp</h3>
+      <div class="res-head-row">
+        <h2>🏁 Kết quả</h2>
+        <button id="btn-back-entry" class="res-leave-link" type="button">← Rời phòng</button>
+      </div>
+      <div id="result-personal" class="res-score-hero"></div>
+      <div class="res-action-bar">
+        <button id="btn-rematch" class="btn-main hidden" type="button">⚙️ Về phòng chờ</button>
+        <button id="btn-guest-back-lobby" class="btn-main hidden" type="button">🏠 Về phòng chờ</button>
+        <button id="btn-result-watch-live" class="btn-sub hidden" style="font-weight:800;" type="button">👁 Xem đang thi</button>
+      </div>
+
+      <h3 style="margin:18px 0 6px; font-size:15px;">🏆 Bảng xếp hạng</h3>
       <div id="result-leaderboard" class="lb-table"></div>
 
       <div id="result-hardest-wrap" class="hidden" style="margin-top:16px;">
-        <h3 style="margin:0 0 8px; font-size:16px;">🔥 Câu cả nhóm hay sai nhất</h3>
+        <h3 style="margin:0 0 8px; font-size:15px;">🔥 Câu hay sai nhất</h3>
         <div id="result-hardest-list" style="display:flex; flex-direction:column; gap:8px;"></div>
-      </div>
-
-      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
-        <button id="btn-result-watch-live" class="btn-sub hidden" style="flex:1; font-weight:800;" type="button">👁 Xem các bạn đang thi</button>
-        <button id="btn-rematch" class="btn-main hidden" style="flex:1; margin-top:0;" type="button">⚙️ Về phòng chờ (chỉnh ván sau)</button>
-        <button id="btn-guest-back-lobby" class="btn-main hidden" style="flex:1; margin-top:0;" type="button">🏠 Về phòng chờ (ván sau)</button>
-        <button id="btn-back-entry" class="btn-sub" style="flex:1;" type="button">← Rời phòng thi</button>
       </div>
     </div>
 
     <div class="panel-card">
       <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-        <h3 id="result-review-title" style="margin:0; font-size:16px;">📖 Chi tiết đáp án</h3>
-        <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button class="btn-sub" type="button" data-rev-filter="all">Tất cả</button>
-          <button class="btn-sub" type="button" data-rev-filter="wrong">Câu sai</button>
-          <button class="btn-sub" type="button" data-rev-filter="right">Câu đúng</button>
+        <h3 id="result-review-title" style="margin:0; font-size:15.5px;">📖 Chi tiết đáp án</h3>
+        <div class="rev-seg" role="tablist" aria-label="Lọc câu hỏi">
+          <button class="rev-seg-btn active" type="button" data-rev-filter="all">Tất cả</button>
+          <button class="rev-seg-btn" type="button" data-rev-filter="wrong">Sai</button>
+          <button class="rev-seg-btn" type="button" data-rev-filter="right">Đúng</button>
         </div>
       </div>
-      <div id="result-spectate-bar" class="spectate-bar hidden"></div>
+      <div id="result-spectate-bar" class="spectate-bar hidden" style="display:none !important;"></div>
       <div id="result-spectate-head" class="spectate-head-card hidden"></div>
       <div id="result-review-list"></div>
     </div>
@@ -3602,7 +3711,9 @@
     if (targetPlayer.finished) {
       showScreen("result");
       if (amSpectator) {
-        document.getElementById("result-personal").innerHTML = "👁 Ván này đã bắt đầu trước khi bạn vào — đang xem kết quả mọi người. Bấm <strong>Về phòng chờ</strong> để tham gia ván sau!";
+        const rp = document.getElementById("result-personal");
+        rp.className = "res-score-hero is-spec";
+        rp.innerHTML = "👁 Bạn chưa tham gia ván này — đang xem kết quả cả nhóm. Bấm <strong>Về phòng chờ</strong> để tham gia ván sau.";
         document.getElementById("btn-rematch").classList.add("hidden");
         const gbl = document.getElementById("btn-guest-back-lobby");
         if (gbl) gbl.classList.remove("hidden");
@@ -3740,7 +3851,9 @@
 
     showScreen("result");
     if (amSpectator) {
-      document.getElementById("result-personal").innerHTML = "👁 Ván này đã bắt đầu trước khi bạn vào — đang xem kết quả mọi người. Bấm <strong>Về phòng chờ</strong> để tham gia ván sau!";
+      const rp = document.getElementById("result-personal");
+      rp.className = "res-score-hero is-spec";
+      rp.innerHTML = "👁 Bạn chưa tham gia ván này — đang xem kết quả cả nhóm. Bấm <strong>Về phòng chờ</strong> để tham gia ván sau.";
       document.getElementById("btn-rematch").classList.add("hidden");
       const gbl = document.getElementById("btn-guest-back-lobby");
       if (gbl) gbl.classList.remove("hidden");
@@ -3837,15 +3950,18 @@
       const score = total ? ((p.right / total) * 10).toFixed(2) : "0.00";
       const medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : `#${idx + 1}`;
       const isViewing = p.id === viewingPlayerId;
-      const viewBtn = `<button type="button" class="lb-act-btn ${isViewing ? "is-active" : ""}" data-lb-view="${escHtml(p.id)}">👁 ${isViewing ? "Đang xem" : "Xem bài"}</button>`;
+      const viewBtn = `<button type="button" class="lb-act-btn ${isViewing ? "is-active" : ""}" data-lb-view="${escHtml(p.id)}">${isViewing ? "Đang xem" : "Xem"}</button>`;
       const chatBtn = p.id !== MY_ID
-        ? `<button type="button" class="lb-act-btn" data-lb-chat="${escHtml(p.id)}">💬 Chat</button>`
+        ? `<button type="button" class="lb-act-btn" data-lb-chat="${escHtml(p.id)}" title="Chat riêng với ${escHtml(p.name)}">💬</button>`
         : "";
+      const metaScore = (quiz.mode === "exam" && !p.finished)
+        ? `<span style="opacity:0.85;">${p.answered}/${total} câu</span>`
+        : `<span><strong style="color:var(--qz-accent)">${score}đ</strong> <small style="opacity:0.78;">(${p.right}/${total})</small></span>`;
       return (
         `<div class="lb-row ${p.id === MY_ID ? "is-me" : ""} ${isViewing ? "is-viewing" : ""}" data-lb-row="${escHtml(p.id)}">` +
-        `<span>${medal} ${escHtml(p.name)}${p.id === MY_ID ? " (Bạn)" : ""} ${p.finished ? "• 🏁 Đã nộp" : "• ⏳ Đang làm"}</span>` +
-        `<span style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;">` +
-        `<span><strong style="color:var(--qz-accent)">${score}đ</strong> • <span class="c-ok">✓${p.right}</span> <span class="c-err">✕${p.wrong}</span> (${p.answered}/${total})</span>` +
+        `<span>${medal} ${escHtml(p.name)}${p.id === MY_ID ? " (Bạn)" : ""} <small style="font-weight:700;opacity:0.7;">${p.finished ? "• Đã nộp" : "• Đang làm"}</small></span>` +
+        `<span class="lb-row-meta">` +
+        metaScore +
         `<span class="lb-row-actions">${viewBtn}${chatBtn}</span>` +
         `</span>` +
         `</div>`
@@ -3872,7 +3988,7 @@
     if (resWatchBtn) {
       const sp = getStillPlayingOthers();
       resWatchBtn.classList.toggle("hidden", sp.length === 0);
-      if (sp.length > 0) resWatchBtn.textContent = `👁 Xem ${sp.length} bạn đang thi`;
+      if (sp.length > 0) resWatchBtn.textContent = `👁 Xem đang thi (${sp.length})`;
     }
     renderSpectateBar();
     renderHardestQuestions();
@@ -5327,9 +5443,17 @@
         else wrong += 1;
       }
     });
-    const score = total ? ((right / total) * 10).toFixed(2) : "0.00";
-    document.getElementById("result-personal").innerHTML =
-      `Điểm của bạn: <strong>${score} / 10</strong> • <span class="c-ok">✓ ${right} đúng</span> • <span class="c-err">✕ ${wrong} sai</span> • ⏱ ${formatTime(quiz.elapsedSec)}`;
+    const scoreNum = total ? (right / total) * 10 : 0;
+    const score = scoreNum.toFixed(2);
+    const rpEl = document.getElementById("result-personal");
+    rpEl.className = "res-score-hero " + (scoreNum >= 7 ? "" : (scoreNum >= 5 ? "is-mid" : "is-low"));
+    rpEl.innerHTML =
+      `<div class="res-score-big">${score}<small>/ 10</small></div>` +
+      `<div class="res-stat-pills">` +
+      `<span class="res-stat-pill c-ok">✓ ${right} đúng</span>` +
+      `<span class="res-stat-pill c-err">✕ ${wrong} sai</span>` +
+      `<span class="res-stat-pill">⏱ ${formatTime(quiz.elapsedSec)}</span>` +
+      `</div>`;
     viewingPlayerId = MY_ID;
     currentRevFilter = "all";
     showScreen("result");
@@ -5342,6 +5466,9 @@
 
   function renderReview(filter) {
     currentRevFilter = filter || "all";
+    document.querySelectorAll("[data-rev-filter]").forEach((btn) => {
+      btn.classList.toggle("active", btn.getAttribute("data-rev-filter") === currentRevFilter);
+    });
     const list = document.getElementById("result-review-list");
     const revTitle = document.getElementById("result-review-title");
     const headCard = document.getElementById("result-spectate-head");
