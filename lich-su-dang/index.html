@@ -2207,6 +2207,18 @@
       renderCurrentQuizQuestion();
       saveActiveSession(false);
     } else {
+      requestFinishQuizSession();
+    }
+  }
+
+  function requestFinishQuizSession() {
+    clearQuizTimers();
+    if (!quizSession || !quizSession.items || !quizSession.items.length) return;
+    const total = quizSession.items.length;
+    const answered = quizSession.items.filter((it) => it.selectedDisplayIdx !== null).length;
+    if (typeof window.ontapConfirmSubmit === "function") {
+      window.ontapConfirmSubmit({ total, answered, onConfirm: finishQuizSession });
+    } else if (confirm(`Bạn đã trả lời ${answered}/${total} câu. Xác nhận nộp bài?`)) {
       finishQuizSession();
     }
   }
@@ -2710,7 +2722,7 @@
     if (e.target === document.getElementById("palette-modal")) closePalette();
   });
 
-  document.getElementById("btn-finish-early").addEventListener("click", finishQuizSession);
+  document.getElementById("btn-finish-early").addEventListener("click", requestFinishQuizSession);
 
   // Result buttons
   document.getElementById("btn-retry-wrong").addEventListener("click", () => {
@@ -2920,6 +2932,6 @@
   checkAndPromptResume(true);
 })();
 </script>
-<script src="../assets/ui-switcher.js?v=13"></script>
+<script src="../assets/ui-switcher.js?v=15"></script>
 </body>
 </html>

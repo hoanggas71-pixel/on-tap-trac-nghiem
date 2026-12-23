@@ -2074,7 +2074,7 @@
       renderCurrentQuizQuestion();
       saveActiveSession();
     } else {
-      finishQuizSession();
+      requestFinishQuizSession();
     }
   }
 
@@ -2083,6 +2083,18 @@
       quizSession.index -= 1;
       renderCurrentQuizQuestion();
       saveActiveSession();
+    }
+  }
+
+  function requestFinishQuizSession() {
+    clearQuizTimers();
+    if (!quizSession || !quizSession.items || !quizSession.items.length) return;
+    const total = quizSession.items.length;
+    const answered = quizSession.items.filter((it) => it.selectedDisplayIdx !== null).length;
+    if (typeof window.ontapConfirmSubmit === "function") {
+      window.ontapConfirmSubmit({ total, answered, onConfirm: finishQuizSession });
+    } else if (confirm(`Bạn đã trả lời ${answered}/${total} câu. Xác nhận nộp bài?`)) {
+      finishQuizSession();
     }
   }
 
@@ -2619,7 +2631,7 @@
   document.getElementById("palette-modal").addEventListener("click", (e) => {
     if (e.target === document.getElementById("palette-modal")) closePalette();
   });
-  document.getElementById("btn-finish-early").addEventListener("click", finishQuizSession);
+  document.getElementById("btn-finish-early").addEventListener("click", requestFinishQuizSession);
 
   document.getElementById("btn-retry-wrong").addEventListener("click", () => {
     const wrongPool = quizSession.items
@@ -2812,6 +2824,6 @@
 })();
 </script>
 
-<script src='../assets/ui-switcher.js?v=13'></script>
+<script src='../assets/ui-switcher.js?v=15'></script>
 </body>
 </html>

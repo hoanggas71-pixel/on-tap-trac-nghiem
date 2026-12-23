@@ -1804,12 +1804,70 @@
     }
   });
 
+  function showConfirmSubmitModal(opts) {
+    closeOnboardingModal();
+    const total = Number(opts && opts.total) || 0;
+    const answered = Math.max(0, Math.min(total, Number(opts && opts.answered) || 0));
+    const unanswered = Math.max(0, total - answered);
+    const onConfirm = opts && typeof opts.onConfirm === "function" ? opts.onConfirm : null;
+
+    const ov = document.createElement("div");
+    ov.className = "ontap-modal-overlay";
+    ov.setAttribute("role", "dialog");
+    ov.setAttribute("aria-modal", "true");
+    ov.setAttribute("aria-label", "Xác nhận nộp bài");
+
+    const statusLine = unanswered > 0
+      ? `<li><span class="ontap-modal-ico">⚠️</span><span>Chưa trả lời: <strong>${unanswered} câu</strong></span></li>`
+      : `<li><span class="ontap-modal-ico">🎉</span><span>Bạn đã trả lời đủ tất cả <strong>${total} câu</strong>!</span></li>`;
+
+    ov.innerHTML =
+      `<div class="ontap-modal-card" style="max-width:420px;">` +
+      `<div class="ontap-modal-head">` +
+      `<div><span class="ontap-modal-eyebrow">Xác nhận trước khi nộp</span><h2 class="ontap-modal-title">🏁 Bạn muốn nộp bài ngay?</h2></div>` +
+      `<button type="button" class="ontap-modal-close" aria-label="Đóng">✕</button>` +
+      `</div>` +
+      `<ul class="ontap-modal-list">` +
+      `<li><span class="ontap-modal-ico">✓</span><span>Đã trả lời: <strong>${answered}/${total} câu</strong></span></li>` +
+      statusLine +
+      `</ul>` +
+      `<div class="ontap-modal-foot" style="gap:8px; flex-wrap:wrap;">` +
+      `<button type="button" class="ontap-modal-btn-sec" style="padding:9px 14px; border-radius:10px; border:1px solid currentColor; background:transparent; color:inherit; font-family:inherit; font-size:13.5px; font-weight:700; opacity:0.85; cursor:pointer;">← Làm tiếp</button>` +
+      `<button type="button" class="ontap-modal-btn">🏁 Xác nhận nộp bài</button>` +
+      `</div>` +
+      `</div>`;
+
+    const onEsc = (e) => {
+      if (e.key === "Escape") cleanup();
+    };
+    const cleanup = () => {
+      document.removeEventListener("keydown", onEsc, true);
+      if (ov.parentNode) ov.remove();
+      if (activeModalOverlay === ov) activeModalOverlay = null;
+    };
+    ov.addEventListener("click", (e) => {
+      if (e.target === ov) cleanup();
+    });
+    ov.querySelector(".ontap-modal-close").addEventListener("click", cleanup);
+    ov.querySelector(".ontap-modal-btn-sec").addEventListener("click", cleanup);
+    ov.querySelector(".ontap-modal-btn").addEventListener("click", () => {
+      cleanup();
+      if (onConfirm) onConfirm();
+    });
+    document.addEventListener("keydown", onEsc, true);
+    document.body.appendChild(ov);
+    activeModalOverlay = ov;
+    const okBtn = ov.querySelector(".ontap-modal-btn");
+    if (okBtn) setTimeout(() => okBtn.focus(), 30);
+  }
+
   window.ontapUiStyle = {
     KEY: UI_STYLE_KEY,
     STYLES: THEMES.map((t) => t.id),
     get: getUiStyle,
     set: function (s) { return applyUiStyle(s, true); },
     openMenu: togglePopover,
+    confirmSubmit: showConfirmSubmitModal,
     showGuide: function (id) {
       const sec = id || detectSectionId();
       if (sec && SECTION_GUIDES[sec]) {
@@ -1818,4 +1876,5 @@
       }
     }
   };
+  window.ontapConfirmSubmit = showConfirmSubmitModal;
 })();
