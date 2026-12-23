@@ -112,6 +112,7 @@
     font-weight: 600;
     cursor: pointer;
     backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     transition: background 0.15s ease, transform 0.12s ease;
     display: inline-flex;
     align-items: center;
@@ -193,6 +194,7 @@
     border-radius: 16px;
     padding: 16px 18px;
     backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     text-align: left;
   }
 
@@ -347,6 +349,7 @@
     top: 0;
     z-index: 30;
     backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
   }
   .top-bar-group {
     display: flex;
@@ -686,6 +689,7 @@
     justify-content: center;
     background: rgba(15, 7, 22, 0.42);
     backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
     z-index: 15;
     opacity: 0;
     pointer-events: none;
@@ -953,6 +957,7 @@
     inset: 0;
     background: rgba(10, 4, 16, 0.78);
     backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1026,7 +1031,7 @@
 
   @media print {
     body { background: #ffffff !important; color: #000000 !important; }
-    .top-bar, .cover-top-actions, .no-print { display: none !important; }
+    .top-bar, .cover-top-actions, .no-print, #ontap-theme-scene, #ontap-live-canvas, .ontap-theme-pop, .ontap-modal-overlay, #lsd-exam-notice, #resume-modal { display: none !important; }
     .browse-container { box-shadow: none !important; border: none !important; max-width: 100% !important; padding: 0 !important; }
     .browse-item { break-inside: avoid; border-color: #cccccc !important; background: #ffffff !important; }
   }
@@ -1099,6 +1104,7 @@
     line-height: 1.45;
     text-align: left;
   }
+  body.dark-card .lsd-start-banner,
   body.theme-dark .lsd-start-banner {
     background: rgba(120, 53, 15, 0.42);
     color: #fde68a;
@@ -1145,6 +1151,7 @@
     font-weight: 800;
     margin-bottom: 10px;
   }
+  body.dark-card .lsd-notice-badge,
   body.theme-dark .lsd-notice-badge {
     background: rgba(146, 64, 14, 0.45);
     color: #fde68a;
@@ -1187,11 +1194,109 @@
     color: var(--text-main, #1f1b2e);
     border: 1.5px solid var(--card-border, #e5e2ee);
   }
+  .resume-cover-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: rgba(136, 84, 192, 0.12);
+    border: 1.5px solid var(--qz-accent);
+    border-radius: 12px;
+    padding: 11px 13px;
+    margin-bottom: 14px;
+    color: var(--text-main);
+  }
+  .resume-cover-text { font-size: 13px; line-height: 1.45; }
+  .resume-cover-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn-resume-sm {
+    background: var(--qz-accent);
+    color: #ffffff;
+    border: none;
+    border-radius: 9px;
+    padding: 7px 12px;
+    font-size: 12.5px;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+    min-height: 36px;
+  }
+  .btn-resume-sm.is-clear {
+    background: var(--card-surface);
+    color: var(--text-muted);
+    border: 1px solid var(--card-border);
+  }
+  .resume-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 9990;
+    background: rgba(15, 4, 24, 0.68);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .resume-modal-card {
+    width: 100%;
+    max-width: 440px;
+    background: var(--card-bg);
+    color: var(--text-main);
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    padding: 22px 20px 18px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  }
+  .resume-modal-title { margin: 0 0 8px; font-size: 19px; font-weight: 800; }
+  .resume-modal-desc { margin: 0 0 12px; font-size: 14px; color: var(--text-muted); line-height: 1.5; }
+  .resume-stats-box {
+    background: var(--card-surface);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 11px 13px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+  .resume-actions { display: flex; flex-direction: column; gap: 8px; }
+  .btn-resume-primary, .btn-resume-secondary, .btn-resume-ghost {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .btn-resume-primary { background: var(--qz-accent); color: #fff; border: none; }
+  .btn-resume-secondary { background: var(--card-surface); color: var(--red); border: 1.5px solid var(--red-border); }
+  .btn-resume-ghost { background: transparent; color: var(--text-muted); border: 1px solid var(--card-border); }
+  mark.hl-match {
+    background: #fef08a;
+    color: #1f1b2e;
+    padding: 0 2px;
+    border-radius: 3px;
+    font-weight: 800;
+  }
+  .fc-empty-notice {
+    text-align: center;
+    padding: 26px 18px;
+    border-radius: 14px;
+    background: var(--card-bg);
+    color: var(--text-muted);
+    border: 1.5px dashed var(--card-border);
+    font-weight: 700;
+    font-size: 14px;
+    margin: 14px 0;
+  }
+  .unmastered-filter-pill { margin-top: 8px; }
 </style>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%231b1f2a'/%3E%3Crect x='2' y='2' width='12' height='12' fill='%232f9e44'/%3E%3Crect x='7' y='4' width='2' height='2' fill='%23fcc419'/%3E%3Crect x='5' y='6' width='6' height='2' fill='%23fcc419'/%3E%3Crect x='7' y='8' width='2' height='2' fill='%23fcc419'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../assets/quiz-modern.css?v=6">
+<link rel="stylesheet" href="../assets/quiz-modern.css?v=7">
 </head>
 <body>
+<script>try{var _r=localStorage.getItem('ontap_ui_style_v1');var _us=['studio','moonlight','calm','sakura','glass','ocean','forest','sunset','aurora','rain','cyber','pixel'].includes(_r)?_r:'studio';document.body.classList.add('ui-'+_us);}catch(_){document.body.classList.add('ui-studio');}</script>
 <div class="app-shell">
 
   <!-- ========== START SCREEN ========== -->
@@ -1212,6 +1317,7 @@
       <button id="btn-start-quiz" class="btn-start-main" type="button">BẮT ĐẦU</button>
 
       <div class="cover-setup">
+        <div id="resume-cover-banner" class="resume-cover-banner hidden"></div>
         <div class="setup-top-row">
           <div id="mastery-summary" class="mastery-summary"></div>
         </div>
@@ -1244,6 +1350,10 @@
             <input id="opt-sound" type="checkbox" checked>
           </label>
         </div>
+        <label class="toggle-pill unmastered-filter-pill">
+          <span>🎯 Chỉ lấy câu chưa thuộc trong phần đã chọn</span>
+          <input id="opt-only-unmastered" type="checkbox">
+        </label>
       </div>
 
       <div class="cover-secondary-actions">
@@ -1418,9 +1528,13 @@
 
     <main class="stage-wrap">
       <div class="flashcard-wrap">
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
           <select id="fc-topic" class="input-box" style="flex:1; min-width:200px;"></select>
+          <label class="toggle-pill" style="display:inline-flex;align-items:center;gap:6px;padding:7px 11px;font-size:12.5px;cursor:pointer;white-space:nowrap;">
+            <input id="fc-only-unmastered" type="checkbox"><span>Chưa thuộc</span>
+          </label>
         </div>
+        <div id="fc-empty-notice" class="fc-empty-notice hidden"></div>
 
         <div class="flashcard-scene">
           <div id="flashcard-inner" class="flashcard-inner">
@@ -1500,6 +1614,33 @@
   </div>
 </div>
 
+<div id="resume-modal" class="resume-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title">
+  <div class="resume-modal-card">
+    <h3 id="resume-modal-title" class="resume-modal-title">📌 Phát hiện bài học đang làm dở</h3>
+    <p class="resume-modal-desc">Bạn có một tiến độ tự học trước đó chưa hoàn thành. Bạn muốn học tiếp ngay từ chỗ đã dừng hay bắt đầu làm mới?</p>
+    <div id="resume-modal-info" class="resume-stats-box"></div>
+    <div class="resume-actions">
+      <button id="btn-resume-continue" class="btn-resume-primary" type="button">▶ Học tiếp tiến độ trước đó</button>
+      <button id="btn-resume-restart" class="btn-resume-secondary" type="button">🔄 Bắt đầu làm mới (xóa bài dở)</button>
+      <button id="btn-resume-later" class="btn-resume-ghost" type="button">Để sau (giữ ở màn hình chính)</button>
+    </div>
+  </div>
+</div>
+
+<div id="lsd-exam-notice" class="lsd-notice-overlay" role="dialog" aria-modal="true" aria-labelledby="lsd-notice-title">
+  <div class="lsd-notice-card">
+    <div class="lsd-notice-badge">⚠️ Lưu ý quan trọng • Lịch Sử Đảng</div>
+    <h2 id="lsd-notice-title" class="lsd-notice-title">Tài liệu từ bài kiểm tra — Chưa có đề ôn cuối kỳ</h2>
+    <p class="lsd-notice-body">
+      Bộ 120 câu hỏi Lịch Sử Đảng này là <strong>tài liệu từ bài kiểm tra</strong>, hiện tại <strong>chưa có tài liệu ôn Lịch Sử Đảng cuối kỳ</strong>. Bạn vẫn có thể ôn tham khảo 120 câu (70 Trung bình + 50 Khó) như bình thường.
+    </p>
+    <div class="lsd-notice-actions">
+      <a class="lsd-notice-btn is-secondary" href="../">← Quay về trang chủ</a>
+      <button id="btn-lsd-notice-ok" class="lsd-notice-btn" type="button">Đã hiểu, tiếp tục ôn tập</button>
+    </div>
+  </div>
+</div>
+
 <script>
 (function () {
   "use strict";
@@ -1518,8 +1659,10 @@
     starred: {},    // { [qNum]: true }
     darkCard: false,
     autoNext: true,
-    soundOn: true
+    soundOn: true,
+    lastRun: null
   };
+  const ACTIVE_SESSION_KEY = STORAGE_KEY + "_active_session_v1";
 
   function loadStore() {
     try {
@@ -1533,7 +1676,8 @@
             starred: parsed.starred || {},
             darkCard: !!parsed.darkCard,
             autoNext: parsed.autoNext !== undefined ? !!parsed.autoNext : true,
-            soundOn: parsed.soundOn !== undefined ? !!parsed.soundOn : true
+            soundOn: parsed.soundOn !== undefined ? !!parsed.soundOn : true,
+            lastRun: parsed.lastRun || null
           };
         }
       }
@@ -1605,7 +1749,30 @@
     return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
   }
 
+  function foldVi(str) {
+    return String(str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐ]/g, "d").toLowerCase();
+  }
+  function highlightFoldedHtml(rawText, rawQuery) {
+    const s = String(rawText || "");
+    const qf = foldVi(rawQuery).trim();
+    if (!qf) return escHtml(s);
+    const sf = foldVi(s);
+    if (sf.length !== s.length) {
+      const idx = sf.indexOf(qf);
+      if (idx === -1) return escHtml(s);
+      return escHtml(s.slice(0, idx)) + '<mark class="hl-match">' + escHtml(s.slice(idx, idx + qf.length)) + '</mark>' + escHtml(s.slice(idx + qf.length));
+    }
+    let out = "", pos = 0, hit = sf.indexOf(qf, pos);
+    while (hit !== -1) {
+      out += escHtml(s.slice(pos, hit)) + '<mark class="hl-match">' + escHtml(s.slice(hit, hit + qf.length)) + '</mark>';
+      pos = hit + qf.length;
+      hit = sf.indexOf(qf, pos);
+    }
+    return out + escHtml(s.slice(pos));
+  }
+
   function applyThemeUI() {
+    try { const pt = localStorage.getItem("ontap_portal_theme_v1"); if (pt === "dark" || pt === "light") store.darkCard = (pt === "dark"); } catch (_) {}
     document.body.classList.toggle("dark-card", !!store.darkCard);
     const labelFull = store.darkCard ? "☀️ Giao diện sáng" : "🌙 Giao diện tối";
     const iconOnly = store.darkCard ? "☀️" : "🌙";
@@ -1618,6 +1785,7 @@
 
   function toggleTheme() {
     store.darkCard = !store.darkCard;
+    try { localStorage.setItem("ontap_portal_theme_v1", store.darkCard ? "dark" : "light"); } catch (_) {}
     saveStore();
     applyThemeUI();
   }
@@ -1676,8 +1844,8 @@
 
     const optionsHtml = [
       `<option value="all">Toàn bộ 120 câu (70 Trung bình + 50 Khó)</option>`,
-      `<option value="30">Thi nhanh 30 câu (ngẫu nhiên)</option>`,
-      `<option value="50">Thi thử 50 câu (ngẫu nhiên)</option>`,
+      `<option value="30">Luyện nhanh 30 câu (ngẫu nhiên)</option>`,
+      `<option value="50">Luyện nhanh 50 câu (ngẫu nhiên)</option>`,
       `<option value="mistakes">Chỉ câu từng làm sai (${mistakeCount} câu)</option>`,
       `<option value="starred">Chỉ câu đã gắn sao ⭐ (${starredCount} câu)</option>`
     ];
@@ -1772,6 +1940,169 @@
     document.getElementById("btn-pause-auto").classList.add("hidden");
   }
 
+  function saveActiveSession(submittedFlag) {
+    if (!quizSession || !quizSession.items || !quizSession.items.length) return;
+    try {
+      const payload = {
+        savedAt: Date.now(),
+        submitted: !!submittedFlag,
+        index: quizSession.index || 0,
+        streak: quizSession.streak || 0,
+        elapsedSec: quizSession.elapsedSec || 0,
+        shuffleQ: !!quizSession.shuffleQ,
+        shuffleOpt: !!quizSession.shuffleOpt,
+        lastScope: quizSession.lastScope || "all",
+        scopeLabel: quizSession.scopeLabel || "Lịch Sử Đảng (120 câu)",
+        items: quizSession.items.map((it) => ({
+          num: it.q.num,
+          order: Array.isArray(it.order) ? it.order : it.q.options.map((_, i) => i),
+          sel: it.selectedDisplayIdx === undefined ? null : it.selectedDisplayIdx
+        }))
+      };
+      localStorage.setItem(ACTIVE_SESSION_KEY, JSON.stringify(payload));
+    } catch (_) {}
+  }
+
+  function loadSavedSession() {
+    try {
+      const raw = localStorage.getItem(ACTIVE_SESSION_KEY);
+      if (!raw) return null;
+      const saved = JSON.parse(raw);
+      if (!saved || !Array.isArray(saved.items) || !saved.items.length) return null;
+      const byNum = new Map(QUESTIONS.map((q) => [q.num, q]));
+      if (!saved.items.every((it) => byNum.has(it.num))) return null;
+      let answered = 0, right = 0, wrong = 0;
+      saved.items.forEach((it) => {
+        const q = byNum.get(it.num);
+        if (it.sel !== null && it.sel !== undefined) {
+          answered += 1;
+          const ord = Array.isArray(it.order) && it.order.length === q.options.length
+            ? it.order
+            : q.options.map((_, i) => i);
+          if (ord.indexOf(q.answer) === it.sel) right += 1;
+          else wrong += 1;
+        }
+      });
+      if (saved.submitted || (answered === 0 && (saved.index || 0) === 0)) return null;
+      return { saved, total: saved.items.length, answered, right, wrong };
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function recordLastRun(status) {
+    if (!quizSession || !quizSession.items || !quizSession.items.length) return;
+    let answered = 0, right = 0, wrong = 0;
+    quizSession.items.forEach((it) => {
+      if (it.selectedDisplayIdx !== null) {
+        answered += 1;
+        if (it.selectedDisplayIdx === it.displayAnswer) right += 1;
+        else wrong += 1;
+      }
+    });
+    const total = quizSession.items.length;
+    store.lastRun = {
+      at: Date.now(),
+      status: status || "done",
+      scopeLabel: quizSession.scopeLabel || "Lịch Sử Đảng",
+      answered,
+      total,
+      right,
+      wrong,
+      score: total ? Number(((right / total) * 10).toFixed(1)) : 0,
+      elapsedSec: quizSession.elapsedSec || 0
+    };
+    saveStore();
+  }
+
+  function clearSavedSession() {
+    try { localStorage.removeItem(ACTIVE_SESSION_KEY); } catch (_) {}
+    const b = document.getElementById("resume-cover-banner");
+    if (b) b.classList.add("hidden");
+  }
+
+  function restoreSavedSession(saved) {
+    clearQuizTimers();
+    const byNum = new Map(QUESTIONS.map((q) => [q.num, q]));
+    const items = saved.items.map((it) => {
+      const q = byNum.get(it.num);
+      const order = Array.isArray(it.order) && it.order.length === q.options.length
+        ? it.order
+        : q.options.map((_, i) => i);
+      return {
+        q,
+        order,
+        displayOptions: order.map((origIdx) => q.options[origIdx]),
+        displayAnswer: order.indexOf(q.answer),
+        selectedDisplayIdx: (it.sel === null || it.sel === undefined) ? null : it.sel
+      };
+    });
+    const safeIdx = Math.max(0, Math.min(saved.index || 0, items.length - 1));
+    quizSession = {
+      items,
+      index: safeIdx,
+      streak: saved.streak || 0,
+      elapsedSec: saved.elapsedSec || 0,
+      timerId: null,
+      autoNextTimerId: null,
+      overlayTimerId: null,
+      shuffleQ: !!saved.shuffleQ,
+      shuffleOpt: !!saved.shuffleOpt,
+      lastScope: saved.lastScope || "all",
+      scopeLabel: saved.scopeLabel || "Lịch Sử Đảng"
+    };
+    document.getElementById("quiz-timer").textContent = formatTime(quizSession.elapsedSec);
+    quizSession.timerId = setInterval(() => {
+      quizSession.elapsedSec += 1;
+      document.getElementById("quiz-timer").textContent = formatTime(quizSession.elapsedSec);
+    }, 1000);
+    updateQuizTopBarToggles();
+    showScreen("quiz");
+    renderCurrentQuizQuestion();
+    saveActiveSession(false);
+  }
+
+  function checkAndPromptResume(showModalOnLoad) {
+    const info = loadSavedSession();
+    const banner = document.getElementById("resume-cover-banner");
+    const modal = document.getElementById("resume-modal");
+    if (!info) {
+      if (banner) banner.classList.add("hidden");
+      if (modal) modal.classList.add("hidden");
+      return;
+    }
+    const curQ = Math.min(info.saved.index + 1, info.total);
+    const summaryHtml =
+      `<div><strong>${escHtml(info.saved.scopeLabel || "Lịch Sử Đảng")}</strong></div>` +
+      `<div>Đang dừng ở: <strong>Câu ${curQ}/${info.total}</strong> • Đã làm: <strong>${info.answered}/${info.total} câu</strong></div>` +
+      `<div>Kết quả tạm: <strong style="color:var(--green)">✓ ${info.right} đúng</strong> • <strong style="color:var(--red)">✕ ${info.wrong} sai</strong> • ⏱ ${formatTime(info.saved.elapsedSec || 0)}</div>`;
+
+    if (banner) {
+      banner.innerHTML =
+        `<div class="resume-cover-text">📌 <strong>Đang làm dở Câu ${curQ}/${info.total}</strong> (${info.answered} đã làm • ✓ ${info.right} / ✕ ${info.wrong})</div>` +
+        `<div class="resume-cover-btns">` +
+        `<button type="button" class="btn-resume-sm" id="btn-banner-resume">▶ Học tiếp</button>` +
+        `<button type="button" class="btn-resume-sm is-clear" id="btn-banner-clear">✕ Xóa</button>` +
+        `</div>`;
+      banner.classList.remove("hidden");
+      document.getElementById("btn-banner-resume").addEventListener("click", () => {
+        const fresh = loadSavedSession();
+        if (fresh) restoreSavedSession(fresh.saved);
+      });
+      document.getElementById("btn-banner-clear").addEventListener("click", clearSavedSession);
+    }
+
+    if (showModalOnLoad && modal) {
+      document.getElementById("resume-modal-info").innerHTML = summaryHtml;
+      const notice = document.getElementById("lsd-exam-notice");
+      if (notice && !notice.classList.contains("hidden")) {
+        window._lsdPendingResumeModal = true;
+      } else {
+        modal.classList.remove("hidden");
+      }
+    }
+  }
+
   function buildSessionItems(questionPool, shuffleQ, shuffleOpt) {
     let pool = shuffleQ ? shuffleArray(questionPool) : questionPool.slice();
     return pool.map((q) => {
@@ -1781,6 +2112,7 @@
       const displayAnswer = order.indexOf(q.answer);
       return {
         q,
+        order,
         displayOptions,
         displayAnswer,
         selectedDisplayIdx: null
@@ -1790,6 +2122,8 @@
 
   function startQuizWithPool(pool, shuffleQ, shuffleOpt, scopeTag) {
     clearQuizTimers();
+    const sel = document.getElementById("scope-select");
+    const scopeLabel = (sel && sel.selectedOptions && sel.selectedOptions[0]) ? sel.selectedOptions[0].textContent : "Lịch Sử Đảng";
     quizSession = {
       items: buildSessionItems(pool, shuffleQ, shuffleOpt),
       index: 0,
@@ -1800,7 +2134,8 @@
       overlayTimerId: null,
       shuffleQ,
       shuffleOpt,
-      lastScope: scopeTag
+      lastScope: scopeTag,
+      scopeLabel
     };
     document.getElementById("quiz-timer").textContent = "00:00";
     quizSession.timerId = setInterval(() => {
@@ -1810,6 +2145,7 @@
     updateQuizTopBarToggles();
     showScreen("quiz");
     renderCurrentQuizQuestion();
+    saveActiveSession(false);
   }
 
   function updateQuizTopBarToggles() {
@@ -1951,9 +2287,11 @@
       delete store.mistakes[item.q.num];
     } else {
       quizSession.streak = 0;
+      delete store.mastered[item.q.num];
       store.mistakes[item.q.num] = true;
     }
     saveStore();
+    saveActiveSession(false);
     playTone(isCorrect);
 
     // Re-render options + explanation cleanly
@@ -1992,6 +2330,7 @@
     if (quizSession.index < quizSession.items.length - 1) {
       quizSession.index += 1;
       renderCurrentQuizQuestion();
+      saveActiveSession(false);
     } else {
       finishQuizSession();
     }
@@ -2001,11 +2340,14 @@
     if (quizSession.index > 0) {
       quizSession.index -= 1;
       renderCurrentQuizQuestion();
+      saveActiveSession(false);
     }
   }
 
   function finishQuizSession() {
     clearQuizTimers();
+    recordLastRun("done");
+    clearSavedSession();
     showScreen("result");
     renderResultScreen("all");
   }
@@ -2168,7 +2510,8 @@
   }
 
   function renderBrowseList() {
-    const query = document.getElementById("browse-search").value.trim().toLowerCase();
+    const rawQuery = document.getElementById("browse-search").value.trim();
+    const query = foldVi(rawQuery);
     const topicVal = document.getElementById("browse-topic").value;
 
     const list = QUESTIONS.filter((q) => {
@@ -2178,8 +2521,8 @@
       if (browseFilter === "mistakes" && !store.mistakes[q.num]) return false;
       if (browseFilter === "starred" && !store.starred[q.num]) return false;
       if (query) {
-        const cleanQuery = query.replace(/^câu\s*#?/, "").trim();
-        const hay = `${q.num} ${q.question} ${q.options.join(" ")} ${q.explanation}`.toLowerCase();
+        const cleanQuery = query.replace(/^cau\s*#?/, "").trim();
+        const hay = foldVi(`${q.num} ${q.question} ${q.options.join(" ")} ${q.explanation}`);
         if (String(q.num) === cleanQuery) return true;
         return hay.includes(query);
       }
@@ -2221,7 +2564,7 @@
 
       const qTitle = document.createElement("div");
       qTitle.style.cssText = "font-weight:700; font-size:15.5px; line-height:1.45; margin-bottom:8px;";
-      qTitle.textContent = q.question;
+      qTitle.innerHTML = highlightFoldedHtml(q.question, rawQuery);
       card.appendChild(qTitle);
 
       if (q.warning) {
@@ -2250,7 +2593,7 @@
         const oDiv = document.createElement("div");
         const isAns = idx === q.answer;
         oDiv.className = "browse-opt" + (browseShowAns && isAns ? " answer-shown" : "");
-        oDiv.textContent = `${LABELS[idx]}. ${opt}${browseShowAns && isAns ? "  ✓" : ""}`;
+        oDiv.innerHTML = escHtml(LABELS[idx] + ". ") + highlightFoldedHtml(opt, rawQuery) + (browseShowAns && isAns ? "  ✓" : "");
         card.appendChild(oDiv);
       });
 
@@ -2285,13 +2628,29 @@
 
   function applyFlashcardFilter(doShuffle) {
     const val = document.getElementById("fc-topic").value;
+    const onlyUnm = document.getElementById("fc-only-unmastered") && document.getElementById("fc-only-unmastered").checked;
     let pool = QUESTIONS.filter((q) => {
-      if (val === "mistakes") return !!store.mistakes[q.num];
-      if (val === "starred") return !!store.starred[q.num];
-      if (val.startsWith("topic:")) return q.topic === Number(val.split(":")[1]);
+      if (val === "mistakes" && !store.mistakes[q.num]) return false;
+      if (val === "starred" && !store.starred[q.num]) return false;
+      if (val.startsWith("topic:") && q.topic !== Number(val.split(":")[1])) return false;
+      if (onlyUnm && store.mastered[q.num]) return false;
       return true;
     });
-    if (pool.length === 0) pool = QUESTIONS.slice();
+    const emptyEl = document.getElementById("fc-empty-notice");
+    const sceneEl = document.querySelector(".flashcard-scene");
+    if (pool.length === 0) {
+      if (emptyEl) {
+        emptyEl.textContent = "Không có thẻ nào trong mục lọc này. Hãy đổi chủ đề hoặc bỏ chọn \"Chưa thuộc\".";
+        emptyEl.classList.remove("hidden");
+      }
+      if (sceneEl) sceneEl.classList.add("hidden");
+      fcState.deck = [];
+      fcState.idx = 0;
+      document.getElementById("fc-counter-pill").textContent = "🃏 0/0";
+      return;
+    }
+    if (emptyEl) emptyEl.classList.add("hidden");
+    if (sceneEl) sceneEl.classList.remove("hidden");
     if (doShuffle) pool = shuffleArray(pool);
     fcState.deck = pool;
     fcState.idx = 0;
@@ -2300,6 +2659,7 @@
   }
 
   function renderFlashcard() {
+    if (!fcState.deck || fcState.deck.length === 0) return;
     const total = fcState.deck.length;
     const q = fcState.deck[fcState.idx];
     const inner = document.getElementById("flashcard-inner");
@@ -2395,13 +2755,23 @@
       pool = QUESTIONS.filter((q) => q.topic === idx);
     }
 
+    const onlyUnmastered = document.getElementById("opt-only-unmastered") && document.getElementById("opt-only-unmastered").checked;
+    if (onlyUnmastered && scope !== "mistakes" && scope !== "starred") {
+      pool = pool.filter((q) => !store.mastered[q.num]);
+      if (pool.length === 0) {
+        alert("Tuyệt vời! Bạn đã thuộc hết câu hỏi trong phần đã chọn.");
+        return;
+      }
+    }
     startQuizWithPool(pool, forceShuffleQ, shuffleOpt, scope);
   });
 
   document.getElementById("btn-quiz-home").addEventListener("click", () => {
+    saveActiveSession(false);
     clearQuizTimers();
     refreshStartScreen();
     showScreen("start");
+    checkAndPromptResume(false);
   });
   document.getElementById("btn-result-home").addEventListener("click", () => {
     refreshStartScreen();
@@ -2513,6 +2883,8 @@
     showScreen("flashcard");
   });
   document.getElementById("fc-topic").addEventListener("change", () => applyFlashcardFilter(false));
+  const fcUnmChk = document.getElementById("fc-only-unmastered");
+  if (fcUnmChk) fcUnmChk.addEventListener("change", () => applyFlashcardFilter(false));
   document.getElementById("btn-fc-shuffle").addEventListener("click", () => applyFlashcardFilter(true));
   document.getElementById("btn-fc-opts-toggle").addEventListener("click", (e) => {
     fcState.showFrontOpts = !fcState.showFrontOpts;
@@ -2526,10 +2898,12 @@
   });
   document.getElementById("fc-front-img").addEventListener("click", (e) => {
     e.stopPropagation();
+    if (!fcState.deck.length) return;
     openLightbox(fcState.deck[fcState.idx].figure);
   });
   document.getElementById("btn-fc-star").addEventListener("click", (e) => {
     e.stopPropagation();
+    if (!fcState.deck.length) return;
     const qNum = fcState.deck[fcState.idx].num;
     if (store.starred[qNum]) delete store.starred[qNum];
     else store.starred[qNum] = true;
@@ -2551,6 +2925,7 @@
     }
   });
   document.getElementById("btn-fc-learning").addEventListener("click", () => {
+    if (!fcState.deck.length) return;
     const qNum = fcState.deck[fcState.idx].num;
     store.mistakes[qNum] = true;
     delete store.mastered[qNum];
@@ -2562,6 +2937,7 @@
     }
   });
   document.getElementById("btn-fc-known").addEventListener("click", () => {
+    if (!fcState.deck.length) return;
     const qNum = fcState.deck[fcState.idx].num;
     store.mastered[qNum] = true;
     delete store.mistakes[qNum];
@@ -2586,6 +2962,11 @@
 
   // Global keyboard shortcuts
   document.addEventListener("keydown", (e) => {
+    const lsdNotice = document.getElementById("lsd-exam-notice");
+    if (lsdNotice && !lsdNotice.classList.contains("hidden")) return;
+    if (document.querySelector(".ontap-modal-overlay")) return;
+    const resumeM = document.getElementById("resume-modal");
+    if (resumeM && !resumeM.classList.contains("hidden")) return;
     if (!lightboxModal.classList.contains("hidden")) {
       if (e.key === "Escape") closeLightbox();
       return;
@@ -2594,7 +2975,8 @@
       if (e.key === "Escape") closePalette();
       return;
     }
-    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "SELECT")) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.target.tagName === "TEXTAREA")) return;
 
     if (activeScreen === "quiz") {
       const k = e.key.toUpperCase();
@@ -2607,6 +2989,7 @@
         const item = quizSession.items[quizSession.index];
         if (item && idx < item.displayOptions.length) handleSelectOption(idx);
       } else if (e.key === "ArrowRight" || e.key === "Enter") {
+        if (e.key === "Enter" && e.target && e.target.tagName === "BUTTON") return;
         goNextQuizQuestion();
       } else if (e.key === "ArrowLeft") {
         goPrevQuizQuestion();
@@ -2622,36 +3005,61 @@
         document.getElementById("btn-fc-next").click();
       } else if (e.key === "ArrowLeft") {
         document.getElementById("btn-fc-prev").click();
+      } else if (e.key.toUpperCase() === "S") {
+        document.getElementById("btn-fc-star").click();
+      } else if (e.key === "1") {
+        document.getElementById("btn-fc-learning").click();
+      } else if (e.key === "2") {
+        document.getElementById("btn-fc-known").click();
       }
     }
   });
+
+  // Bind resume modal & auto-save on tab hide / reload
+  (function bindResumeControls() {
+    const modal = document.getElementById("resume-modal");
+    if (!modal) return;
+    document.getElementById("btn-resume-continue").addEventListener("click", () => {
+      modal.classList.add("hidden");
+      const info = loadSavedSession();
+      if (info) restoreSavedSession(info.saved);
+    });
+    document.getElementById("btn-resume-restart").addEventListener("click", () => {
+      clearSavedSession();
+      modal.classList.add("hidden");
+    });
+    document.getElementById("btn-resume-later").addEventListener("click", () => {
+      modal.classList.add("hidden");
+    });
+    window.addEventListener("pagehide", () => {
+      if (activeScreen === "quiz") saveActiveSession(false);
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden" && activeScreen === "quiz") saveActiveSession(false);
+    });
+  })();
 
   // Init
   loadStore();
   applyThemeUI();
   refreshStartScreen();
   showScreen("start");
+  checkAndPromptResume(true);
 })();
 </script>
-<div id="lsd-exam-notice" class="lsd-notice-overlay" role="dialog" aria-modal="true" aria-labelledby="lsd-notice-title">
-  <div class="lsd-notice-card">
-    <div class="lsd-notice-badge">⚠️ Lưu ý quan trọng • Lịch Sử Đảng</div>
-    <h2 id="lsd-notice-title" class="lsd-notice-title">Tài liệu từ bài kiểm tra — Chưa có đề ôn cuối kỳ</h2>
-    <p class="lsd-notice-body">
-      Bộ 120 câu hỏi Lịch Sử Đảng này là <strong>tài liệu từ bài kiểm tra</strong>, hiện tại <strong>chưa có tài liệu ôn Lịch Sử Đảng cuối kỳ</strong>. Bạn vẫn có thể ôn tham khảo 120 câu (70 Trung bình + 50 Khó) như bình thường.
-    </p>
-    <div class="lsd-notice-actions">
-      <a class="lsd-notice-btn is-secondary" href="../">← Quay về trang chủ</a>
-      <button id="btn-lsd-notice-ok" class="lsd-notice-btn" type="button">Đã hiểu, tiếp tục ôn tập</button>
-    </div>
-  </div>
-</div>
 <script>
 (function () {
   var ov = document.getElementById("lsd-exam-notice");
   var btn = document.getElementById("btn-lsd-notice-ok");
   if (!ov || !btn) return;
-  function closeNotice() { ov.classList.add("hidden"); }
+  function closeNotice() {
+    ov.classList.add("hidden");
+    if (window._lsdPendingResumeModal) {
+      window._lsdPendingResumeModal = false;
+      var rm = document.getElementById("resume-modal");
+      if (rm) rm.classList.remove("hidden");
+    }
+  }
   btn.addEventListener("click", closeNotice);
   ov.addEventListener("click", function (e) { if (e.target === ov) closeNotice(); });
   document.addEventListener("keydown", function (e) {
@@ -2659,6 +3067,6 @@
   });
 })();
 </script>
-<script src="../assets/ui-switcher.js?v=12"></script>
+<script src="../assets/ui-switcher.js?v=13"></script>
 </body>
 </html>

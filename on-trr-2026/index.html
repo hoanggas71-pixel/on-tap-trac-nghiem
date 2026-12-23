@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%231b1f2a'/%3E%3Crect x='2' y='2' width='12' height='12' fill='%232f9e44'/%3E%3Crect x='7' y='4' width='2' height='2' fill='%23fcc419'/%3E%3Crect x='5' y='6' width='6' height='2' fill='%23fcc419'/%3E%3Crect x='7' y='8' width='2' height='2' fill='%23fcc419'/%3E%3C/svg%3E">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
 <title>Ôn Cuối Kỳ 1 — Môn Toán (On-TRR-2026 • 350 Câu)</title>
 <style>
   :root {
@@ -108,6 +108,7 @@
     font-weight: 600;
     color: #f3e8ff;
     backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
   }
   .icon-btn {
     border: 1px solid rgba(255, 255, 255, 0.25);
@@ -220,6 +221,7 @@
     z-index: 9990;
     background: rgba(15, 4, 24, 0.68);
     backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -783,6 +785,7 @@
     justify-content: center;
     background: rgba(15, 7, 22, 0.42);
     backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
     z-index: 15;
     opacity: 0;
     pointer-events: none;
@@ -995,6 +998,7 @@
     inset: 0;
     background: rgba(10, 4, 16, 0.78);
     backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1075,7 +1079,7 @@
     .browse-item { break-inside: avoid; }
   }
 </style>
-<link rel="stylesheet" href="../assets/quiz-modern.css?v=6">
+<link rel="stylesheet" href="../assets/quiz-modern.css?v=7">
 </head>
 <body>
 <script>try{var _r=localStorage.getItem('ontap_ui_style_v1');var _us=['studio','moonlight','calm','sakura','glass','ocean','forest','sunset','aurora','rain','cyber','pixel'].includes(_r)?_r:'studio';document.body.classList.add('ui-'+_us);}catch(_){document.body.classList.add('ui-studio');}</script>
@@ -1873,8 +1877,8 @@
       `<option value="part:1">Bài 1: Ôn Phần 1 — Toán Rời Rạc 1 (100 câu)</option>`,
       `<option value="part:2">Bài 2: Ôn Phần 2 — Lý Thuyết Đồ Thị (100 câu)</option>`,
       `<option value="part:3">Bài 3: Ôn Phần 3 — ĐS, Giải tích &amp; XSTK (150 câu)</option>`,
-      `<option value="30">Thi nhanh 30 câu (ngẫu nhiên toàn bộ)</option>`,
-      `<option value="50">Thi thử 50 câu (ngẫu nhiên toàn bộ)</option>`,
+      `<option value="30">Luyện nhanh 30 câu (ngẫu nhiên toàn bộ)</option>`,
+      `<option value="50">Luyện nhanh 50 câu (ngẫu nhiên toàn bộ)</option>`,
       `<option value="unmastered">Chỉ câu chưa thuộc (${QUESTIONS.filter((q) => !store.mastered[q.num]).length} câu)</option>`,
       `<option value="mistakes">Chỉ câu từng làm sai (${mistakeCount} câu)</option>`,
       `<option value="starred">Chỉ câu đã gắn sao ⭐ (${starredCount} câu)</option>`
@@ -2769,6 +2773,7 @@
   });
 
   document.addEventListener("keydown", (e) => {
+    if (document.querySelector(".ontap-modal-overlay")) return;
     if (!lightboxModal.classList.contains("hidden")) {
       if (e.key === "Escape") closeLightbox();
       return;
@@ -2876,6 +2881,6 @@
 })();
 </script>
 
-<script src='../assets/ui-switcher.js?v=12'></script>
+<script src='../assets/ui-switcher.js?v=13'></script>
 </body>
 </html>

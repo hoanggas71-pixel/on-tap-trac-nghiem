@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
 <title>Phòng Thi Nhóm (Tối đa 5 người) — Ôn Thi Cuối Kỳ 1</title>
 <meta name="description" content="Phòng thi trắc nghiệm nhóm 2–5 người theo mã 6 ký tự, dùng chung bộ đề xáo trộn và bảng tiến độ trực tiếp.">
 <meta property="og:type" content="website">
@@ -1170,6 +1170,9 @@
     align-items: center;
     justify-content: center;
     cursor: pointer;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
     box-shadow: 0 10px 26px rgba(15, 23, 42, 0.34);
     transition: width 0.14s ease, height 0.14s ease, font-size 0.14s ease, transform 0.12s ease;
     padding: 0;
@@ -1206,6 +1209,11 @@
     padding: 0;
     box-shadow: 0 4px 12px rgba(15, 23, 42, 0.28);
     z-index: 2;
+  }
+  .chat-fab-resize::after {
+    content: "";
+    position: absolute;
+    inset: -7px;
   }
   .chat-fab-resize:hover { background: var(--qz-accent); color: #fff; }
   body.ui-pixel .chat-fab-resize {
@@ -1248,6 +1256,7 @@
     -webkit-backdrop-filter: blur(16px) saturate(170%);
     max-width: calc(100vw - 28px);
     max-height: calc(100vh - 110px);
+    max-height: calc(100dvh - 120px);
     transition: width 0.14s ease, height 0.14s ease;
   }
   body.ui-pixel .room-chat-panel {
@@ -1374,6 +1383,9 @@
   }
   .chat-head-item:hover .chat-head-dismiss,
   .chat-head-item:focus-within .chat-head-dismiss { opacity: 1; }
+  @media (hover: none), (pointer: coarse) {
+    .chat-head-dismiss { opacity: 0.92; width: 22px; height: 22px; font-size: 12px; }
+  }
   .chat-head-name {
     max-width: 62px;
     padding: 1px 6px;
@@ -1621,10 +1633,85 @@
     cursor: pointer;
     flex-shrink: 0;
   }
+  @media (max-width: 760px) {
+    body.ui-studio, body.ui-calm, body.ui-moonlight, body.ui-sakura, body.ui-glass,
+    body.ui-ocean, body.ui-forest, body.ui-sunset, body.ui-aurora, body.ui-rain, body.ui-cyber {
+      background-attachment: scroll !important;
+    }
+    input[type="text"], input[type="number"], select, textarea { font-size: 16px !important; }
+    .nav-btn, .pill-btn, .btn-sub, .sz-btn, .lb-act-btn { min-height: 36px; }
+    .room-chat-widget { left: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); }
+    .live-board-widget { right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); }
+    body.has-live-board .room-chat-widget { bottom: calc(64px + env(safe-area-inset-bottom)); }
+    body.has-live-board.board-open .room-chat-widget {
+      left: 10px !important;
+      bottom: calc(10px + env(safe-area-inset-bottom)) !important;
+    }
+    body.has-live-board.board-open .chat-heads-row { display: none; }
+    body.has-live-board.board-open .chat-fab-wrap.size-m .chat-fab-btn,
+    body.has-live-board.board-open .chat-fab-wrap.size-l .chat-fab-btn {
+      width: 42px;
+      height: 42px;
+      font-size: 18px;
+    }
+    body.has-live-board.board-open .chat-fab-resize {
+      width: 18px;
+      height: 18px;
+      font-size: 10px;
+      top: -4px;
+      right: -4px;
+    }
+    body.chat-open-panel .room-chat-widget {
+      left: 10px !important;
+      right: auto !important;
+      max-width: calc(100vw - 20px) !important;
+    }
+    .room-chat-panel.panel-s,
+    .room-chat-panel.panel-m,
+    .room-chat-panel.panel-l {
+      width: min(calc(100vw - 20px), 420px);
+      max-height: calc(100dvh - 150px);
+    }
+    .room-chat-panel.panel-l { height: 62vh; height: 62dvh; }
+    .live-board-panel.size-s,
+    .live-board-panel.size-m,
+    .live-board-panel.size-l {
+      width: min(calc(100vw - 20px), 420px);
+    }
+    .chat-heads-row { max-width: calc(100vw - 88px); }
+    .top-bar { padding-top: max(10px, env(safe-area-inset-top)); }
+  }
   @media (max-width: 520px) {
-    .room-chat-widget { left: 10px; bottom: 10px; }
-    .live-board-widget { right: 10px; bottom: 10px; }
-    .room-chat-panel.panel-l { width: calc(100vw - 24px); height: 62vh; }
+    .room-chat-widget { left: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); }
+    .live-board-widget { right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); }
+    body.has-live-board .room-chat-widget { bottom: calc(64px + env(safe-area-inset-bottom)); }
+    body.has-live-board.board-open .room-chat-widget {
+      left: 10px !important;
+      bottom: calc(10px + env(safe-area-inset-bottom)) !important;
+    }
+    body.has-live-board.board-open .chat-heads-row { display: none; }
+    body.has-live-board.board-open .chat-fab-wrap.size-m .chat-fab-btn,
+    body.has-live-board.board-open .chat-fab-wrap.size-l .chat-fab-btn {
+      width: 42px;
+      height: 42px;
+      font-size: 18px;
+    }
+    body.has-live-board.board-open .chat-fab-resize {
+      width: 18px;
+      height: 18px;
+      font-size: 10px;
+      top: -4px;
+      right: -4px;
+    }
+    body.chat-open-panel .room-chat-widget {
+      left: 10px !important;
+      right: auto !important;
+      max-width: calc(100vw - 20px) !important;
+    }
+    .room-chat-panel.panel-l { width: calc(100vw - 20px); height: 62vh; height: 62dvh; }
+  }
+  @media print {
+    #ontap-theme-scene, #ontap-live-canvas, .room-chat-widget, .live-board-widget { display: none !important; }
   }
 
   /* ===== LIVE READ-ONLY SPECTATOR POV SCREEN ===== */
@@ -2103,11 +2190,18 @@
     { urls: "stun:global.stun.twilio.com:3478" }
   ];
 
+  function safeGetStorage(storeObj, key, fallback) {
+    try { const v = storeObj.getItem(key); return v === null ? fallback : v; } catch (_) { return fallback; }
+  }
+  function safeSetStorage(storeObj, key, val) {
+    try { storeObj.setItem(key, val); } catch (_) {}
+  }
+
   function getMyId() {
-    let id = sessionStorage.getItem("ontap_room_pid_v1");
+    let id = safeGetStorage(sessionStorage, "ontap_room_pid_v1", "");
     if (!id) {
       id = (crypto.randomUUID ? crypto.randomUUID() : ("p_" + Math.random().toString(36).slice(2) + Date.now()));
-      sessionStorage.setItem("ontap_room_pid_v1", id);
+      safeSetStorage(sessionStorage, "ontap_room_pid_v1", id);
     }
     return id;
   }
@@ -2148,13 +2242,13 @@
     btnTheme.textContent = dark ? "☀️ Giao diện sáng" : "🌙 Giao diện tối";
     try { localStorage.setItem("ontap_portal_theme_v1", dark ? "dark" : "light"); } catch (_) {}
   }
-  applyTheme(localStorage.getItem("ontap_portal_theme_v1") === "dark");
+  applyTheme(safeGetStorage(localStorage, "ontap_portal_theme_v1", "light") === "dark");
   btnTheme.addEventListener("click", () => applyTheme(!document.body.classList.contains("theme-dark")));
 
   // Saved nickname
   const hostNameEl = document.getElementById("host-name");
   const guestNameEl = document.getElementById("guest-name");
-  const savedNick = localStorage.getItem("ontap_room_nick_v1") || "";
+  const savedNick = safeGetStorage(localStorage, "ontap_room_nick_v1", "");
   if (savedNick) { hostNameEl.value = savedNick; guestNameEl.value = savedNick; }
 
   // Guide toggle
@@ -2252,6 +2346,8 @@
       document.getElementById("screen-" + s).classList.toggle("hidden", s !== name);
     });
     document.getElementById("live-board-widget").classList.toggle("hidden", name !== "quiz");
+    document.body.classList.toggle("has-live-board", name === "quiz");
+    document.body.classList.toggle("board-open", name === "quiz" && boardExpanded);
     document.getElementById("room-chat-widget").classList.toggle("hidden", name === "entry");
     if (name !== "spectate" && spectateTimerId) {
       clearInterval(spectateTimerId);
@@ -2269,7 +2365,7 @@
   let quiz = null;
   let spectateTimerId = null;
   let boardExpanded = false;
-  let boardSize = localStorage.getItem("ontap_board_size_v1") || "m";
+  let boardSize = safeGetStorage(localStorage, "ontap_board_size_v1", "m");
   let chatOpen = false;
   let chatTargetId = "all";
   let chatUnreadByThread = {};
@@ -2324,8 +2420,8 @@
 
   const CHAT_SIZE_ORDER = ["s", "m", "l"];
   const CHAT_SIZE_LABELS = { s: "⤢ Nhỏ", m: "⤢ Vừa", l: "⤡ Lớn" };
-  let chatBubbleSize = localStorage.getItem("ontap_chat_bubble_size_v1") || "m";
-  let chatPanelSize = localStorage.getItem("ontap_chat_panel_size_v1") || "m";
+  let chatBubbleSize = safeGetStorage(localStorage, "ontap_chat_bubble_size_v1", "m");
+  let chatPanelSize = safeGetStorage(localStorage, "ontap_chat_panel_size_v1", "m");
   if (!CHAT_SIZE_ORDER.includes(chatBubbleSize)) chatBubbleSize = "m";
   if (!CHAT_SIZE_ORDER.includes(chatPanelSize)) chatPanelSize = "m";
 
@@ -2356,6 +2452,7 @@
     panel.classList.add("panel-" + chatPanelSize);
     const btn = document.getElementById("btn-chat-panel-resize");
     if (btn) btn.textContent = CHAT_SIZE_LABELS[chatPanelSize];
+    if (chatOpen && typeof clampChatWidgetToViewport === "function") clampChatWidgetToViewport();
   }
   applyChatBubbleSize(chatBubbleSize);
   applyChatPanelSize(chatPanelSize);
@@ -2473,8 +2570,44 @@
     updateChatUnreadBadge();
   }
 
+  let savedChatFabPos = null;
+  function clampChatWidgetToViewport() {
+    const widget = document.getElementById("room-chat-widget");
+    if (!widget || !chatOpen) return;
+    const rect = widget.getBoundingClientRect();
+    const curBottom = parseFloat(widget.style.bottom) || Math.max(10, window.innerHeight - rect.bottom);
+    const maxBottom = Math.max(10, window.innerHeight - rect.height - 12);
+    if (curBottom > maxBottom) widget.style.bottom = maxBottom + "px";
+    if (window.innerWidth <= 760) {
+      widget.style.left = "10px";
+      widget.style.right = "auto";
+    } else {
+      const curLeft = parseFloat(widget.style.left) || rect.left;
+      const maxLeft = Math.max(10, window.innerWidth - rect.width - 12);
+      const clampedLeft = Math.max(10, Math.min(maxLeft, curLeft));
+      widget.style.left = clampedLeft + "px";
+    }
+  }
+  window.addEventListener("resize", () => { if (chatOpen) clampChatWidgetToViewport(); });
+
   function setChatOpen(open) {
+    const wasOpen = chatOpen;
     chatOpen = !!open;
+    const widget = document.getElementById("room-chat-widget");
+    if (chatOpen && !wasOpen && widget) {
+      savedChatFabPos = {
+        left: widget.style.left || "",
+        bottom: widget.style.bottom || "",
+        alignRight: widget.classList.contains("is-align-right"),
+      };
+    }
+    if (chatOpen && window.innerWidth <= 760 && boardExpanded) {
+      boardExpanded = false;
+      const bp = document.getElementById("live-board-panel");
+      if (bp) bp.classList.add("hidden");
+    }
+    document.body.classList.toggle("board-open", boardExpanded);
+    document.body.classList.toggle("chat-open-panel", chatOpen);
     const panel = document.getElementById("room-chat-panel");
     if (panel) panel.classList.toggle("hidden", !chatOpen);
     if (chatOpen) {
@@ -2482,12 +2615,19 @@
       markCurrentThreadRead();
       renderChatTargets();
       renderChatMessages();
+      clampChatWidgetToViewport();
       const box = document.getElementById("chat-messages");
       if (box) box.scrollTop = box.scrollHeight;
       setTimeout(() => {
+        clampChatWidgetToViewport();
         const inp = document.getElementById("chat-input");
         if (inp) inp.focus();
       }, 60);
+    } else if (wasOpen && widget && savedChatFabPos) {
+      widget.style.left = savedChatFabPos.left;
+      widget.style.bottom = savedChatFabPos.bottom;
+      widget.classList.toggle("is-align-right", savedChatFabPos.alignRight);
+      savedChatFabPos = null;
     }
     updateChatUnreadBadge();
   }
@@ -2669,12 +2809,15 @@
       widget.style.bottom = nextBottom + "px";
       widget.classList.toggle("is-align-right", nextLeft > window.innerWidth * 0.55);
     });
-    window.addEventListener("pointerup", () => {
+    const endDrag = () => {
       if (!dragging) return;
       dragging = false;
       widget.classList.remove("is-dragging");
       if (chatDragMoved) setTimeout(() => { chatDragMoved = false; }, 40);
-    });
+    };
+    window.addEventListener("pointerup", endDrag);
+    window.addEventListener("pointercancel", endDrag);
+    fabBtn.addEventListener("lostpointercapture", endDrag);
   })();
   document.getElementById("btn-chat-close").addEventListener("click", () => setChatOpen(false));
   document.getElementById("btn-chat-fab-resize").addEventListener("click", (e) => {
@@ -2768,12 +2911,17 @@
   });
   document.getElementById("btn-toggle-board").addEventListener("click", () => {
     boardExpanded = !boardExpanded;
+    if (boardExpanded && window.innerWidth <= 760 && chatOpen) {
+      setChatOpen(false);
+    }
     document.getElementById("live-board-panel").classList.toggle("hidden", !boardExpanded);
+    document.body.classList.toggle("board-open", boardExpanded);
     renderLiveBoard();
   });
   document.getElementById("btn-collapse-board").addEventListener("click", () => {
     boardExpanded = false;
     document.getElementById("live-board-panel").classList.add("hidden");
+    document.body.classList.remove("board-open");
   });
 
   function cleanupTransport() {
@@ -2850,7 +2998,21 @@
     const baseMsgId = msg.msgId || nextMsgId();
     const out = Object.assign({}, msg, { msgId: baseMsgId });
     if (room.bc) {
-      try { room.bc.postMessage(out); } catch (_) {}
+      if (msg.type === "STATE_SYNC") {
+        // Send tailored, masked STATE_SYNC per BroadcastChannel peer so exam answers never leak across tabs
+        Object.keys(room.players || {}).forEach((pid) => {
+          if (pid === MY_ID) return;
+          if (room.conns && room.conns.has(pid)) return;
+          const tailoredBc = Object.assign({}, out, {
+            msgId: nextMsgId(),
+            targetId: pid,
+            players: buildSyncPlayersFor(pid)
+          });
+          try { room.bc.postMessage(tailoredBc); } catch (_) {}
+        });
+      } else {
+        try { room.bc.postMessage(out); } catch (_) {}
+      }
     }
     if (room.conns) {
       room.conns.forEach((conn, pid) => {
@@ -3559,6 +3721,7 @@
       return;
     }
     if (msg.type === "STATE_SYNC") {
+      if (msg.targetId && msg.targetId !== MY_ID) return;
       const prevPlayers = room.players || {};
       room.players = msg.players;
       if (quiz) {
@@ -3686,90 +3849,6 @@
 
     // Primary online relay via Cloudflare WebSocket (works on 4G/5G, Safari, Zalo, cross-network)
     if (typeof WebSocket !== "undefined" && ROOM_WS_URL) {
-      const connectHostWs = (activeCode, retried) => {
-        if (!room || !room.isHost) return;
-        try {
-          const ws = new WebSocket(`${ROOM_WS_URL}/${activeCode}?role=host&pid=${encodeURIComponent(MY_ID)}`);
-          room.ws = ws;
-          ws.onopen = () => {
-            if (!room || room.ws !== ws) return;
-            document.getElementById("net-badge").textContent = "🟢 Phòng " + room.code + " sẵn sàng online";
-            if (room.wsPingId) clearInterval(room.wsPingId);
-            room.wsPingId = setInterval(() => {
-              if (ws.readyState === 1) { try { ws.send(JSON.stringify({ type: "_PING" })); } catch (_) {} }
-            }, 25000);
-          };
-          ws.onmessage = (ev) => {
-            let env;
-            try { env = JSON.parse(ev.data); } catch (_) { return; }
-            if (!env || env.type === "_PONG") return;
-            const fromPid = env._from;
-            const data = env.data;
-            if (!data) return;
-            if (data.type === "_WS_ERROR" && data.code === "HOST_EXISTS" && !retried && room && !room.game) {
-              const newCode = genCode();
-              room.code = newCode;
-              if (room.bc) { try { room.bc.close(); } catch (_) {} }
-              if (typeof BroadcastChannel !== "undefined") {
-                room.bc = new BroadcastChannel("ontap_ck1_room_" + newCode);
-                room.bc.onmessage = (e2) => handleMessage(e2.data, null);
-              }
-              ws._manualClose = true;
-              try { ws.close(); } catch (_) {}
-              renderLobby();
-              connectHostWs(newCode, true);
-              return;
-            }
-            if (data.type === "_WS_PEER_CLOSED") {
-              const pid = data.playerId || fromPid;
-              if (pid && room) {
-                if (room.conns) room.conns.delete(pid);
-                if (!room.game) {
-                  delete room.players[pid];
-                  broadcastFromHost({ type: "STATE_SYNC", players: room.players });
-                  renderLobby();
-                  renderChatTargets();
-                } else if (room.players[pid]) {
-                  room.players[pid].offline = true;
-                  broadcastFromHost({ type: "STATE_SYNC", players: room.players });
-                  if (!document.getElementById("screen-lobby").classList.contains("hidden")) renderLobby();
-                  if (quiz) renderLiveBoard();
-                }
-              }
-              return;
-            }
-            if (!fromPid) return;
-            let conn = room.conns.get(fromPid);
-            if (!conn || !conn._isWs) {
-              conn = {
-                _isWs: true,
-                open: true,
-                _playerId: fromPid,
-                send(payload) {
-                  if (room && room.ws && room.ws.readyState === 1) {
-                    try { room.ws.send(JSON.stringify({ _to: fromPid, data: payload })); } catch (_) {}
-                  }
-                }
-              };
-              room.conns.set(fromPid, conn);
-            }
-            handleMessage(data, conn);
-          };
-          ws.onclose = () => {
-            if (room && room.wsPingId) { clearInterval(room.wsPingId); room.wsPingId = null; }
-            if (!room || !room.isHost || ws._manualClose) return;
-            document.getElementById("net-badge").textContent = "🟡 Đang kết nối lại phòng " + room.code + "...";
-            room.wsReconnectTimer = setTimeout(() => {
-              if (room && room.isHost) connectHostWs(room.code, true);
-            }, 2500);
-          };
-          ws.onerror = () => {
-            if (room && room.isHost && ws.readyState !== 1) {
-              document.getElementById("net-badge").textContent = "⚠️ Phòng " + room.code + " (lỗi kết nối online)";
-            }
-          };
-        } catch (_) {}
-      };
       connectHostWs(code, false);
     } else if (window.Peer) {
       const bindHostPeer = (activeCode, retried) => {
@@ -3831,6 +3910,197 @@
     renderLobby();
   });
 
+  // Reusable Cloudflare WebSocket Relay connectors (fixes reconnect closure bug & F5 restore)
+  function connectHostWs(activeCode, retried) {
+    if (!room || !room.isHost || typeof WebSocket === "undefined" || !ROOM_WS_URL) return;
+    try {
+      const ws = new WebSocket(`${ROOM_WS_URL}/${activeCode}?role=host&pid=${encodeURIComponent(MY_ID)}`);
+      room.ws = ws;
+      ws.onopen = () => {
+        if (!room || room.ws !== ws) return;
+        document.getElementById("net-badge").textContent = "🟢 Phòng " + room.code + " sẵn sàng online";
+        if (room.wsPingId) clearInterval(room.wsPingId);
+        room.wsPingId = setInterval(() => {
+          if (room && room.ws === ws && ws.readyState === 1) {
+            try { ws.send(JSON.stringify({ type: "_PING" })); } catch (_) {}
+          }
+        }, 25000);
+        if (quiz) broadcastFromHost({ type: "STATE_SYNC", players: room.players });
+      };
+      ws.onmessage = (ev) => {
+        let env;
+        try { env = JSON.parse(ev.data); } catch (_) { return; }
+        if (!env || env.type === "_PONG") return;
+        const fromPid = env._from;
+        const data = env.data;
+        if (!data) return;
+        if (data.type === "_WS_ERROR" && data.code === "HOST_EXISTS" && !retried && room && !room.game) {
+          const newCode = genCode();
+          room.code = newCode;
+          if (room.bc) { try { room.bc.close(); } catch (_) {} }
+          if (typeof BroadcastChannel !== "undefined") {
+            room.bc = new BroadcastChannel("ontap_ck1_room_" + newCode);
+            room.bc.onmessage = (e2) => handleMessage(e2.data, null);
+          }
+          ws._manualClose = true;
+          try { ws.close(); } catch (_) {}
+          renderLobby();
+          connectHostWs(newCode, true);
+          return;
+        }
+        if (data.type === "_WS_PEER_CLOSED") {
+          const pid = data.playerId || fromPid;
+          if (pid && room) {
+            if (room.conns) room.conns.delete(pid);
+            if (!room.game) {
+              delete room.players[pid];
+              broadcastFromHost({ type: "STATE_SYNC", players: room.players });
+              renderLobby();
+              renderChatTargets();
+            } else if (room.players[pid]) {
+              room.players[pid].offline = true;
+              broadcastFromHost({ type: "STATE_SYNC", players: room.players });
+              if (!document.getElementById("screen-lobby").classList.contains("hidden")) renderLobby();
+              if (quiz) renderLiveBoard();
+            }
+          }
+          return;
+        }
+        if (!fromPid) return;
+        let conn = room.conns.get(fromPid);
+        if (!conn || !conn._isWs) {
+          conn = {
+            _isWs: true,
+            get open() { return !!(room && room.ws && room.ws.readyState === 1); },
+            _playerId: fromPid,
+            send(payload) {
+              if (room && room.ws && room.ws.readyState === 1) {
+                try { room.ws.send(JSON.stringify({ _to: fromPid, data: payload })); } catch (_) {}
+              }
+            }
+          };
+          room.conns.set(fromPid, conn);
+        }
+        handleMessage(data, conn);
+      };
+      ws.onclose = () => {
+        if (room && room.ws === ws && room.wsPingId) { clearInterval(room.wsPingId); room.wsPingId = null; }
+        if (!room || !room.isHost || room.ws !== ws || ws._manualClose) return;
+        document.getElementById("net-badge").textContent = "🟡 Đang kết nối lại phòng " + room.code + "...";
+        room.wsReconnectTimer = setTimeout(() => {
+          if (room && room.isHost) connectHostWs(room.code, true);
+        }, 2500);
+      };
+      ws.onerror = () => {
+        if (room && room.isHost && room.ws === ws && ws.readyState !== 1) {
+          document.getElementById("net-badge").textContent = "⚠️ Phòng " + room.code + " (lỗi kết nối online)";
+        }
+      };
+    } catch (_) {}
+  }
+
+  function connectGuestWs(code, joinPayload, statusEl, isReconnect) {
+    if (!room || room.isHost || typeof WebSocket === "undefined" || !ROOM_WS_URL) return;
+    try {
+      const ws = new WebSocket(`${ROOM_WS_URL}/${code}?role=guest&pid=${encodeURIComponent(MY_ID)}`);
+      room.ws = ws;
+      // Always read the live room.ws socket so auto-reconnect never writes to a stale closed socket (BUG-10)
+      if (!room.hostConn || !room.hostConn._isWsDynamic) {
+        room.hostConn = {
+          _isWs: true,
+          _isWsDynamic: true,
+          get open() { return !!(room && room.ws && room.ws.readyState === 1); },
+          send(payload) {
+            if (room && room.ws && room.ws.readyState === 1) {
+              try { room.ws.send(JSON.stringify({ _to: "host", data: payload })); } catch (_) {}
+            }
+          }
+        };
+      }
+      ws.onopen = () => {
+        if (!room || room.ws !== ws) return;
+        if (!room.useBc && room.bc) {
+          try { room.bc.close(); } catch (_) {}
+          room.bc = null;
+        }
+        if (room.wsPingId) clearInterval(room.wsPingId);
+        room.wsPingId = setInterval(() => {
+          if (room && room.ws === ws && ws.readyState === 1) {
+            try { ws.send(JSON.stringify({ type: "_PING" })); } catch (_) {}
+          }
+        }, 25000);
+        if (isReconnect && quiz) {
+          document.getElementById("net-badge").textContent = "🟢 Đã kết nối lại phòng " + code;
+          if (joinPayload) room.hostConn.send(Object.assign({}, joinPayload, { msgId: nextMsgId() }));
+          syncMyProgress(false);
+          return;
+        }
+        const sendJoin = () => {
+          if (!room || room.joined || !room.hostConn.open) return;
+          room.hostConn.send(Object.assign({}, joinPayload, { msgId: nextMsgId() }));
+        };
+        sendJoin();
+        let retries = 0;
+        room.joinRetryId = setInterval(() => {
+          retries += 1;
+          if (!room || room.joined || !room.hostConn.open || retries > 4) {
+            clearInterval(room && room.joinRetryId);
+            return;
+          }
+          sendJoin();
+        }, 1800);
+      };
+      ws.onmessage = (ev) => {
+        let env;
+        try { env = JSON.parse(ev.data); } catch (_) { return; }
+        if (!env || env.type === "_PONG") return;
+        const data = env.data;
+        if (!data) return;
+        if (data.type === "_WS_NO_HOST") {
+          if (statusEl && room && !room.joined) {
+            if (room.connectTimeout) clearTimeout(room.connectTimeout);
+            if (room.joinRetryId) clearInterval(room.joinRetryId);
+            statusEl.textContent = `Phòng ${code} chưa được mở hoặc chủ phòng đã đóng.`;
+            statusEl.className = "status-box is-err";
+          }
+          return;
+        }
+        if (data.type === "_WS_HOST_CLOSED") {
+          if (quiz) {
+            document.getElementById("host-disconnect-warn").classList.remove("hidden");
+          } else if (room && room.joined) {
+            const gs = document.getElementById("lobby-guest-status");
+            if (gs) {
+              gs.textContent = "⚠️ Chủ phòng đã đóng phòng hoặc mất kết nối. Hãy bấm Rời phòng.";
+              gs.className = "status-box is-err";
+            }
+          }
+          return;
+        }
+        handleMessage(data, null);
+      };
+      ws.onerror = () => {
+        if (statusEl && room && !room.joined && room.ws === ws) {
+          if (room.connectTimeout) clearTimeout(room.connectTimeout);
+          statusEl.textContent = `Không thể kết nối tới phòng ${code}. Hãy kiểm tra mạng và thử lại.`;
+          statusEl.className = "status-box is-err";
+        }
+      };
+      ws.onclose = () => {
+        if (room && room.ws === ws && room.wsPingId) { clearInterval(room.wsPingId); room.wsPingId = null; }
+        if (!room || room.ws !== ws || ws._manualClose) return;
+        if (room.joined && quiz) {
+          document.getElementById("net-badge").textContent = "🟡 Đang kết nối lại phòng " + code + "...";
+          room.wsReconnectTimer = setTimeout(() => {
+            if (!room || room.isHost) return;
+            const rejoinPayload = { msgId: nextMsgId(), type: "JOIN_REQ", playerId: MY_ID, name: (room.players && room.players[MY_ID] && room.players[MY_ID].name) || "Thành viên" };
+            connectGuestWs(room.code, rejoinPayload, null, true);
+          }, 2500);
+        }
+      };
+    } catch (_) {}
+  }
+
   // Join Room (Guest)
   document.getElementById("btn-join-room").addEventListener("click", () => {
     const name = (guestNameEl.value || "").trim() || "Thành viên";
@@ -3891,98 +4161,7 @@
           js.className = "status-box is-err";
         }
       }, 15000);
-      try {
-        const ws = new WebSocket(`${ROOM_WS_URL}/${code}?role=guest&pid=${encodeURIComponent(MY_ID)}`);
-        room.ws = ws;
-        const connAdapter = {
-          _isWs: true,
-          get open() { return ws.readyState === 1; },
-          send(payload) {
-            if (ws.readyState === 1) {
-              try { ws.send(JSON.stringify({ _to: "host", data: payload })); } catch (_) {}
-            }
-          }
-        };
-        room.hostConn = connAdapter;
-        ws.onopen = () => {
-          if (!room || room.ws !== ws) return;
-          if (!room.useBc && room.bc) {
-            try { room.bc.close(); } catch (_) {}
-            room.bc = null;
-          }
-          if (room.wsPingId) clearInterval(room.wsPingId);
-          room.wsPingId = setInterval(() => {
-            if (ws.readyState === 1) { try { ws.send(JSON.stringify({ type: "_PING" })); } catch (_) {} }
-          }, 25000);
-          const sendJoin = () => {
-            if (!room || room.joined || ws.readyState !== 1) return;
-            connAdapter.send(Object.assign({}, joinPayload, { msgId: nextMsgId() }));
-          };
-          sendJoin();
-          let retries = 0;
-          room.joinRetryId = setInterval(() => {
-            retries += 1;
-            if (!room || room.joined || ws.readyState !== 1 || retries > 4) {
-              clearInterval(room && room.joinRetryId);
-              return;
-            }
-            sendJoin();
-          }, 1800);
-        };
-        ws.onmessage = (ev) => {
-          let env;
-          try { env = JSON.parse(ev.data); } catch (_) { return; }
-          if (!env || env.type === "_PONG") return;
-          const data = env.data;
-          if (!data) return;
-          if (data.type === "_WS_NO_HOST") {
-            if (room && !room.joined) {
-              if (room.connectTimeout) clearTimeout(room.connectTimeout);
-              if (room.joinRetryId) clearInterval(room.joinRetryId);
-              js.textContent = `Phòng ${code} chưa được mở hoặc chủ phòng đã đóng.`;
-              js.className = "status-box is-err";
-            }
-            return;
-          }
-          if (data.type === "_WS_HOST_CLOSED") {
-            if (quiz) {
-              document.getElementById("host-disconnect-warn").classList.remove("hidden");
-            } else if (room && room.joined) {
-              const gs = document.getElementById("lobby-guest-status");
-              if (gs) {
-                gs.textContent = "⚠️ Chủ phòng đã đóng phòng hoặc mất kết nối. Hãy bấm Rời phòng.";
-                gs.className = "status-box is-err";
-              }
-            }
-            return;
-          }
-          handleMessage(data, null);
-        };
-        ws.onerror = () => {
-          if (room && !room.joined) {
-            if (room.connectTimeout) clearTimeout(room.connectTimeout);
-            js.textContent = `Không thể kết nối tới phòng ${code}. Hãy kiểm tra mạng và thử lại.`;
-            js.className = "status-box is-err";
-          }
-        };
-        ws.onclose = () => {
-          if (room && room.wsPingId) { clearInterval(room.wsPingId); room.wsPingId = null; }
-          if (!room || ws._manualClose) return;
-          if (room.joined && quiz) {
-            // Brief mobile sleep/network blip: auto-reconnect to room relay
-            room.wsReconnectTimer = setTimeout(() => {
-              if (!room || room.isHost) return;
-              try {
-                const rws = new WebSocket(`${ROOM_WS_URL}/${room.code}?role=guest&pid=${encodeURIComponent(MY_ID)}`);
-                room.ws = rws;
-                rws.onopen = ws.onopen;
-                rws.onmessage = ws.onmessage;
-                rws.onclose = ws.onclose;
-              } catch (_) {}
-            }, 2500);
-          }
-        };
-      } catch (_) {}
+      connectGuestWs(code, joinPayload, js, false);
     }, 250);
   });
 
@@ -4508,9 +4687,16 @@
         });
         quiz.index = Math.max(0, Math.min(snap.index || 0, quiz.items.length - 1));
         renderQuizQuestion();
-        syncMyProgress(false);
         saveMatchSnapshot();
       }
+      // Reconnect WebSocket relay after F5 so restored players rejoin the live room (BUG-14)
+      if (room.isHost) {
+        connectHostWs(snap.code, true);
+      } else {
+        const myName = (room.players && room.players[MY_ID] && room.players[MY_ID].name) || safeGetStorage(localStorage, "ontap_room_nick_v1", "Thành viên") || "Thành viên";
+        connectGuestWs(snap.code, { msgId: nextMsgId(), type: "JOIN_REQ", playerId: MY_ID, name: myName }, null, true);
+      }
+      syncMyProgress(false);
     });
   }
   checkMatchRestoreBanner();
@@ -4538,6 +4724,6 @@
   loadManifest();
 })();
 </script>
-<script src="../assets/ui-switcher.js?v=12"></script>
+<script src="../assets/ui-switcher.js?v=13"></script>
 </body>
 </html>

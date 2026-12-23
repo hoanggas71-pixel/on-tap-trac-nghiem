@@ -111,7 +111,8 @@
         ".portal-shell,.shell,.app-shell,.screen,main{position:relative;z-index:1;}" +
         ".portal-nav{z-index:100;}" +
         ".sc-scanlines{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,0.03) 0px,rgba(0,0,0,0.03) 1px,transparent 1px,transparent 3px);opacity:0.36;pointer-events:none;}" +
-        "body.ui-switching,body.ui-switching *{transition:none!important;}";
+        "body.ui-switching,body.ui-switching *{transition:none!important;}" +
+        "@media print{#ontap-theme-scene,#ontap-live-canvas,.ontap-theme-pop,.ontap-modal-overlay{display:none!important;}}";
       document.head.appendChild(s2);
     }
   }
@@ -1374,32 +1375,38 @@
   }
 
   function syncPolarityOnSwitch(prevStyle, nextStyle) {
-    const prevMeta = getThemeMeta(prevStyle);
     const nextMeta = getThemeMeta(nextStyle);
+    const isQuizApp = !!document.getElementById("btn-theme-start");
     const isPortalDark = document.body.classList.contains("theme-dark");
     const isQuizDark = document.body.classList.contains("dark-card");
 
     if (nextMeta.autoDark) {
       try { localStorage.setItem(PORTAL_THEME_KEY, "dark"); } catch (_) {}
-      if (!isPortalDark && document.getElementById("btn-portal-theme")) {
-        document.getElementById("btn-portal-theme").click();
-      } else if (!isPortalDark && document.getElementById("btn-theme")) {
-        document.getElementById("btn-theme").click();
-      } else if (!isQuizDark && document.getElementById("btn-theme-start")) {
-        document.getElementById("btn-theme-start").click();
+      if (isQuizApp) {
+        if (!isQuizDark) document.getElementById("btn-theme-start").click();
+        document.body.classList.add("dark-card");
+        document.body.classList.remove("theme-dark");
+      } else {
+        if (!isPortalDark && document.getElementById("btn-portal-theme")) {
+          document.getElementById("btn-portal-theme").click();
+        } else if (!isPortalDark && document.getElementById("btn-theme")) {
+          document.getElementById("btn-theme").click();
+        }
+        document.body.classList.add("theme-dark");
       }
-      document.body.classList.add("theme-dark");
-      if (document.getElementById("btn-theme-start")) document.body.classList.add("dark-card");
     } else if (!nextMeta.autoDark) {
       try { localStorage.setItem(PORTAL_THEME_KEY, "light"); } catch (_) {}
-      if (isPortalDark && document.getElementById("btn-portal-theme")) {
-        document.getElementById("btn-portal-theme").click();
-      } else if (isPortalDark && document.getElementById("btn-theme")) {
-        document.getElementById("btn-theme").click();
-      } else if (isQuizDark && document.getElementById("btn-theme-start")) {
-        document.getElementById("btn-theme-start").click();
+      if (isQuizApp) {
+        if (isQuizDark) document.getElementById("btn-theme-start").click();
+        document.body.classList.remove("dark-card", "theme-dark");
+      } else {
+        if (isPortalDark && document.getElementById("btn-portal-theme")) {
+          document.getElementById("btn-portal-theme").click();
+        } else if (isPortalDark && document.getElementById("btn-theme")) {
+          document.getElementById("btn-theme").click();
+        }
+        document.body.classList.remove("theme-dark", "dark-card");
       }
-      document.body.classList.remove("theme-dark", "dark-card");
     }
   }
 
@@ -1540,7 +1547,7 @@
       title: "⚖️ Pháp Luật Đại Cương (150 câu)",
       items: [
         ["🎯", "<strong>Ôn nhanh theo trạng thái:</strong> Lọc riêng câu chưa thuộc hoặc câu làm sai để tập trung trước giờ thi."],
-        ["🔁", "<strong>Chế độ học linh hoạt:</strong> Chọn <em>Luyện tập</em> để xem giải thích ngay hoặc <em>Thi thử</em> ẩn đáp án tới khi nộp."],
+        ["🔁", "<strong>Chấm ngay từng câu:</strong> Tự học chọn đáp án sẽ hiện đúng/sai &amp; giải thích tức thì (kể cả đề rút gọn ngẫu nhiên). Muốn <em>Thi thử ẩn đáp án tới khi nộp</em>, hãy vào <strong>Phòng Thi Nhóm</strong>."],
         ["💾", "<strong>Tự lưu bài làm dở:</strong> Có thể quay lại học tiếp bất cứ lúc nào trên cùng trình duyệt."]
       ]
     },
@@ -1548,7 +1555,7 @@
       eyebrow: "Hướng dẫn nhanh • Tin Học 1",
       title: "💻 Tin Học 1 — Windows & Word (108 câu)",
       items: [
-        ["📝", "<strong>2 chế độ làm bài:</strong> <em>Luyện tập</em> (hiện đúng/sai tức thì) và <em>Thi thử</em> (chấm điểm tổng khi nộp)."],
+        ["📝", "<strong>Ôn tập chấm ngay &amp; Phòng Thi:</strong> Tự học sẽ hiện đúng/sai ngay để ghi nhớ nhanh; muốn <em>Thi thử ẩn đáp án tới khi nộp</em>, hãy tạo bài trong <strong>Phòng Thi Nhóm</strong>."],
         ["🔀", "<strong>Xáo câu & đáp án:</strong> Bật trộn thứ tự để ghi nhớ bản chất thay vì nhớ máy móc vị trí đáp án."],
         ["💾", "<strong>Tự lưu cục bộ:</strong> Tiến độ và bài làm dở được tự động giữ lại trên thiết bị."]
       ]
