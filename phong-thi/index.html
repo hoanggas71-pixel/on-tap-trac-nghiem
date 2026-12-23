@@ -2137,6 +2137,7 @@
       </div>
       <div id="lobby-guest-actions" class="hidden">
         <div id="lobby-guest-status" class="status-box is-ok">⏳ Đã vào phòng thành công! Đang chờ chủ phòng bấm Bắt đầu...</div>
+        <button id="btn-lobby-watch-live" class="btn-sub hidden" style="width:100%; margin-top:10px; font-weight:800;" type="button">👁 Xem mọi người đang thi</button>
         <button id="btn-guest-ready" class="btn-main" style="margin-top:10px;" type="button">✋ Sẵn sàng</button>
         <button id="btn-leave-room" class="btn-sub" style="width:100%; margin-top:10px;" type="button">← Rời phòng</button>
       </div>
@@ -2190,6 +2191,7 @@
         <div style="display:flex; gap:7px; flex-wrap:wrap; align-items:center;">
           <button id="btn-pov-chat" class="btn-dm-direct" type="button">💬 Chat trực tiếp</button>
           <button id="btn-pov-back-result" class="btn-sub" type="button">← Kết quả của tôi</button>
+          <button id="btn-pov-spectator-lobby" class="btn-sub hidden" type="button">☕ Chờ ván sau</button>
           <button id="btn-pov-host-lobby" class="btn-sub hidden" type="button">⚙️ Về phòng chờ</button>
           <button id="btn-pov-leave" class="btn-sub" type="button">🚪 Rời phòng</button>
         </div>
@@ -3164,7 +3166,7 @@
     if (!room || !room.players) return {};
     const inExam = !!(quiz && quiz.mode === "exam");
     const rec = room.players[recipientId];
-    if (!inExam || (rec && rec.finished)) return room.players;
+    if (!inExam || (rec && (rec.finished || rec.isSpectator))) return room.players;
     const masked = {};
     Object.values(room.players).forEach((p) => {
       if (p.id === recipientId) {
@@ -3229,7 +3231,7 @@
 
   function getSortedPlayers(hideScores) {
     if (!room) return [];
-    return Object.values(room.players).sort((a, b) => {
+    return Object.values(room.players).filter((p) => !p.isSpectator).sort((a, b) => {
       if (hideScores) {
         if (b.answered !== a.answered) return b.answered - a.answered;
         return a.name.localeCompare(b.name);
@@ -3243,7 +3245,7 @@
 
   function getStillPlayingOthers() {
     if (!room || !room.game || !room.players) return [];
-    return Object.values(room.players).filter((p) => p.id !== MY_ID && p.inMatch && !p.finished && !p.offline);
+    return Object.values(room.players).filter((p) => p.id !== MY_ID && p.inMatch && !p.finished && !p.offline && !p.isSpectator);
   }
 
   function populateLobbyScopeSelect(selectedScope) {
@@ -3367,6 +3369,10 @@
         : (p.ready ? `<span class="ready-pill-ok">● Đã sẵn sàng</span>` : `<span class="ready-pill-wait">○ Chưa sẵn sàng</span>`);
       if (p.offline) {
         st = `<span style="color:var(--text-muted);font-size:12px;">⚠️ Mất kết nối</span>`;
+      } else if (p.isSpectator && room.game) {
+        st = p.ready
+          ? `<span class="ready-pill-ok">👁 Sẵn sàng ván sau</span>`
+          : `<span class="ready-pill-wait">👁 Đang xem • Chờ ván sau</span>`;
       } else if (room.game && p.inMatch && !p.finished) {
         st = `<span style="color:var(--amber-text);font-size:12px;font-weight:800;">🎮 Đang làm (${p.answered}/${totalQ})</span>`;
       } else if (room.game && p.finished && !p.inLobby) {
@@ -3440,20 +3446,28 @@
 
     document.getElementById("lobby-host-actions").classList.toggle("hidden", !room.isHost);
     document.getElementById("lobby-guest-actions").classList.toggle("hidden", room.isHost);
+    const mePlayer = room.players[MY_ID];
+    const amSpectator = !!(mePlayer && mePlayer.isSpectator);
+    const watchBtn = document.getElementById("btn-lobby-watch-live");
+    if (watchBtn) {
+      watchBtn.classList.toggle("hidden", !(amSpectator && quiz && stillPlaying.length > 0 && !room.isHost));
+    }
     const readyBtn = document.getElementById("btn-guest-ready");
     if (readyBtn && !room.isHost) {
-      const myReady = !!(room.players[MY_ID] && room.players[MY_ID].ready);
-      readyBtn.textContent = myReady ? "✓ Đã sẵn sàng (bấm để hủy)" : "✋ Sẵn sàng";
+      const myReady = !!(mePlayer && mePlayer.ready);
+      readyBtn.textContent = myReady ? "✓ Đã sẵn sàng (bấm để hủy)" : (amSpectator ? "✋ Sẵn sàng ván sau" : "✋ Sẵn sàng");
       readyBtn.style.background = myReady ? "var(--green)" : "";
     }
     const gs = document.getElementById("lobby-guest-status");
     if (gs && !room.isHost) {
-      const myReady = !!(room.players[MY_ID] && room.players[MY_ID].ready);
-      gs.textContent = stillPlaying.length > 0
-        ? `⏳ Bạn đã về phòng chờ. Đang chờ ${stillPlaying.map((p) => p.name).join(", ")} làm nốt ván hiện tại...`
-        : (myReady
-          ? "✓ Bạn đã sẵn sàng! Đang chờ chủ phòng bấm Bắt đầu..."
-          : "✋ Bấm nút Sẵn sàng bên dưới khi bạn đã chuẩn bị xong.");
+      const myReady = !!(mePlayer && mePlayer.ready);
+      gs.textContent = amSpectator && stillPlaying.length > 0
+        ? `🔒 Ván hiện tại đã bắt đầu nên bạn chưa thể vào làm bài ván này. Bạn có thể bấm "Xem mọi người đang thi" hoặc sẵn sàng chờ ván sau!`
+        : (stillPlaying.length > 0
+          ? `⏳ Bạn đã về phòng chờ. Đang chờ ${stillPlaying.map((p) => p.name).join(", ")} làm nốt ván hiện tại...`
+          : (myReady
+            ? "✓ Bạn đã sẵn sàng! Đang chờ chủ phòng bấm Bắt đầu..."
+            : "✋ Bấm nút Sẵn sàng bên dưới khi bạn đã chuẩn bị xong."));
       gs.className = "status-box is-ok";
     }
   }
@@ -3556,8 +3570,19 @@
 
   function renderLiveSpectateView() {
     if (!room || !quiz) return;
+    const amSpectator = !!(room.players[MY_ID] && room.players[MY_ID].isSpectator);
     const targetPlayer = room.players[viewingPlayerId];
     if (!targetPlayer || targetPlayer.id === MY_ID) {
+      if (amSpectator) {
+        const firstActive = Object.values(room.players).find((p) => !p.isSpectator && p.inMatch && !p.finished) || Object.values(room.players).find((p) => !p.isSpectator);
+        if (firstActive && firstActive.id !== viewingPlayerId) {
+          viewingPlayerId = firstActive.id;
+          return renderLiveSpectateView();
+        }
+        showScreen("lobby");
+        renderLobby();
+        return;
+      }
       viewingPlayerId = MY_ID;
       showScreen("result");
       renderResultLeaderboard();
@@ -3567,7 +3592,14 @@
     // If watched player has now submitted, transition cleanly to their graded result breakdown!
     if (targetPlayer.finished) {
       showScreen("result");
+      if (amSpectator) {
+        document.getElementById("result-personal").innerHTML = "👁 Ván này đã bắt đầu trước khi bạn vào — đang xem kết quả mọi người. Bấm <strong>Về phòng chờ</strong> để tham gia ván sau!";
+        document.getElementById("btn-rematch").classList.add("hidden");
+        const gbl = document.getElementById("btn-guest-back-lobby");
+        if (gbl) gbl.classList.remove("hidden");
+      }
       renderResultLeaderboard();
+      renderSpectateBar();
       renderReview(currentRevFilter);
       return;
     }
@@ -3667,6 +3699,10 @@
       });
     }
 
+    const povBackRes = document.getElementById("btn-pov-back-result");
+    if (povBackRes) povBackRes.classList.toggle("hidden", amSpectator);
+    const povSpecLobby = document.getElementById("btn-pov-spectator-lobby");
+    if (povSpecLobby) povSpecLobby.classList.toggle("hidden", !(amSpectator && !room.isHost));
     const povHostLobby = document.getElementById("btn-pov-host-lobby");
     if (povHostLobby) povHostLobby.classList.toggle("hidden", !room.isHost);
     updateSpectateTimer();
@@ -3675,7 +3711,13 @@
 
   function selectSpectatePlayer(pid) {
     if (!room || !quiz) return;
-    const target = (pid && room.players[pid]) ? room.players[pid] : room.players[MY_ID];
+    const amSpectator = !!(room.players[MY_ID] && room.players[MY_ID].isSpectator);
+    let target = (pid && room.players[pid] && !room.players[pid].isSpectator) ? room.players[pid] : null;
+    if (!target) {
+      target = amSpectator
+        ? (Object.values(room.players).find((p) => !p.isSpectator && p.inMatch && !p.finished) || Object.values(room.players).find((p) => !p.isSpectator))
+        : room.players[MY_ID];
+    }
     viewingPlayerId = target ? target.id : MY_ID;
 
     if (viewingPlayerId !== MY_ID && target && !target.finished) {
@@ -3685,6 +3727,12 @@
     }
 
     showScreen("result");
+    if (amSpectator) {
+      document.getElementById("result-personal").innerHTML = "👁 Ván này đã bắt đầu trước khi bạn vào — đang xem kết quả mọi người. Bấm <strong>Về phòng chờ</strong> để tham gia ván sau!";
+      document.getElementById("btn-rematch").classList.add("hidden");
+      const gbl = document.getElementById("btn-guest-back-lobby");
+      if (gbl) gbl.classList.remove("hidden");
+    }
     renderResultLeaderboard();
     renderSpectateBar();
     renderReview(currentRevFilter);
@@ -3695,6 +3743,18 @@
   });
   document.getElementById("btn-pov-back-result").addEventListener("click", () => {
     selectSpectatePlayer(MY_ID);
+  });
+  document.getElementById("btn-pov-spectator-lobby").addEventListener("click", () => {
+    if (!room) return;
+    room.players[MY_ID].inLobby = true;
+    sendToHost({ type: "ENTER_LOBBY", playerId: MY_ID });
+    showScreen("lobby");
+    renderLobby();
+  });
+  document.getElementById("btn-lobby-watch-live").addEventListener("click", () => {
+    if (!room || !quiz) return;
+    const active = Object.values(room.players).find((p) => !p.isSpectator && p.inMatch && !p.finished) || Object.values(room.players).find((p) => !p.isSpectator);
+    if (active) selectSpectatePlayer(active.id);
   });
   document.getElementById("btn-pov-host-lobby").addEventListener("click", () => {
     if (!room || !room.isHost) return;
@@ -3801,7 +3861,12 @@
           replyConn._playerId = pid;
           room.conns.set(pid, replyConn);
         }
-        room.players[pid] = room.players[pid] || {
+        const existingPlayer = room.players[pid];
+        const wasInCurrentMatch = !!(existingPlayer && existingPlayer.inMatch && !existingPlayer.isSpectator);
+        const hasActiveRound = !!(room.game && Object.values(room.players).some((p) => p.inMatch && !p.finished && !p.isSpectator));
+        const isLateJoiner = !!(room.game && !wasInCurrentMatch);
+
+        room.players[pid] = existingPlayer || {
           id: pid,
           name: String(msg.name || "Thành viên").slice(0, 24),
           isHost: false,
@@ -3812,10 +3877,28 @@
           answers: [],
           currentIndex: 0,
           finished: false,
-          finishedAt: null
+          finishedAt: null,
+          inMatch: false,
+          inLobby: true,
+          isSpectator: isLateJoiner,
+          ready: false
         };
+        if (isLateJoiner) {
+          room.players[pid].isSpectator = true;
+          room.players[pid].inMatch = false;
+          room.players[pid].inLobby = true;
+        }
         room.players[pid].offline = false;
-        const ack = { msgId: nextMsgId(), type: "JOIN_ACK", targetId: pid, config: room.config, players: buildSyncPlayersFor(pid), game: room.game || null };
+        const ack = {
+          msgId: nextMsgId(),
+          type: "JOIN_ACK",
+          targetId: pid,
+          config: room.config,
+          players: buildSyncPlayersFor(pid),
+          game: isLateJoiner ? (hasActiveRound ? room.game : null) : (room.game || null),
+          lateSpectator: !!(isLateJoiner && hasActiveRound),
+          joinLobbyNextRound: !!(isLateJoiner && !hasActiveRound)
+        };
         if (replyConn) {
           if (replyConn.open) {
             try { replyConn.send(ack); } catch (_) {}
@@ -3937,11 +4020,16 @@
         gs.textContent = "⏳ Đã vào phòng thành công! Đang chờ chủ phòng bấm Bắt đầu...";
         gs.className = "status-box is-ok";
       }
-      if (msg.game) {
+      if (msg.lateSpectator && msg.game) {
+        startSpectatorOnlyGame(msg.game);
+      } else if (msg.game && !msg.joinLobbyNextRound) {
         startSharedGame(msg.game);
       } else {
         showScreen("lobby");
         renderLobby();
+        if (msg.joinLobbyNextRound) {
+          showRoomToast("☕ Ván trước đã bắt đầu/kết thúc — bạn đã vào phòng chờ cho ván sau!");
+        }
       }
       return;
     }
@@ -4719,13 +4807,59 @@
     };
     room.game = game;
     Object.values(room.players).forEach((p) => {
-      p.answered = 0; p.right = 0; p.wrong = 0; p.wrongNums = []; p.answers = []; p.currentIndex = 0; p.finished = false; p.finishedAt = null; p.inMatch = true; p.inLobby = false; p.ready = false;
+      p.answered = 0; p.right = 0; p.wrong = 0; p.wrongNums = []; p.answers = []; p.currentIndex = 0; p.finished = false; p.finishedAt = null; p.inMatch = true; p.inLobby = false; p.isSpectator = false; p.ready = false;
     });
     viewingPlayerId = MY_ID;
     broadcastFromHost({ type: "START_GAME", game });
     broadcastFromHost({ type: "STATE_SYNC", players: room.players });
     startSharedGame(game);
   });
+
+  async function startSpectatorOnlyGame(game) {
+    if (room) room.game = game;
+    const subjectData = await loadSubjectData(game.slug);
+    const byNum = new Map(subjectData.questions.map((q) => [q.num, q]));
+    const items = game.deck.map((entry) => {
+      const q = byNum.get(entry.num);
+      const order = entry.order;
+      return {
+        q,
+        order,
+        displayOptions: order.map((i) => q.options[i]),
+        displayOptionsHtml: q.optionsHtml ? order.map((i) => q.optionsHtml[i] || null) : null,
+        displayAnswer: order.indexOf(q.answer),
+        selectedDisplayIdx: null
+      };
+    });
+    if (quiz && quiz.timerId) clearInterval(quiz.timerId);
+    clearRoomAutoNextTimer();
+    const startedAt = game.startedAt || Date.now();
+    quiz = {
+      subjectData,
+      mode: game.mode,
+      timerMin: game.timerMin,
+      startedAt,
+      elapsedSec: Math.max(0, Math.floor((Date.now() - startedAt) / 1000)),
+      index: 0,
+      viewOrder: items.map((_, i) => i),
+      viewPos: 0,
+      skipped: {},
+      items,
+      timerId: null,
+      autoNextTimerId: null,
+      isSpectatorOnly: true
+    };
+    const firstActive = Object.values(room.players).find((p) => !p.isSpectator && p.inMatch && !p.finished)
+      || Object.values(room.players).find((p) => !p.isSpectator);
+    if (firstActive) {
+      viewingPlayerId = firstActive.id;
+      showRoomToast("🔒 Ván này đã bắt đầu — bạn đang vào chế độ xem trực tiếp và có thể tham gia ván sau!");
+      selectSpectatePlayer(firstActive.id);
+    } else {
+      showScreen("lobby");
+      renderLobby();
+    }
+  }
 
   async function startSharedGame(game) {
     if (room) room.game = game;

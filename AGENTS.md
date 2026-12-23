@@ -12,6 +12,7 @@ Luôn tuân thủ các quy ước sau cho mọi bài học/môn học hiện t�
    - Không tự ý sửa `QUESTIONS`, `TOPICS`, `IMAGES` hoặc `STORAGE_KEY` trong các file HTML môn học.
 3. **Phòng Thi Nhóm (`phong-thi/`)**:
    - Không giới hạn số người chơi trong phòng.
+   - Khi ván thi đã bắt đầu, người bấm link/nhập mã sau **không được vào làm bài ván hiện tại**; họ vào với vai trò khán giả (`isSpectator: true`) để xem trực tiếp mọi người đang thi, thả cảm xúc/chat, về phòng chờ bấm `Sẵn sàng` và tự động tham gia ván tiếp theo. (Người đang thi bị rớt mạng/F5 vẫn khôi phục bài làm cũ bình thường.)
    - Mọi thành viên trong cùng phòng dùng chung một `game.deck` (câu hỏi và thứ tự đáp án A/B/C/D giống hệt nhau).
    - Giữ tính năng: nút `⚡ Tự chuyển` (mặc định BẬT, không tự nộp ở câu cuối), `⏭ Tạm bỏ qua` đẩy câu xuống cuối bài mà không làm lệch thứ tự `game.deck`, mã QR offline, cơ chế `Sẵn sàng`, chủ phòng Kick / đổi chủ phòng (`_HOST_HANDOFF`), thả cảm xúc nhanh khi xem trực tiếp, và phím tắt có chặn khi đang gõ chat.
 4. **Lịch Sử Đảng (`lich-su-dang/`)**:
