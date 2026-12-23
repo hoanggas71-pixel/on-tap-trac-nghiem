@@ -2127,7 +2127,12 @@
   }
 
   function requestFinishQuizSession() {
-    clearQuizTimers();
+    if (quizSession.autoNextTimerId) { clearTimeout(quizSession.autoNextTimerId); quizSession.autoNextTimerId = null; }
+    if (quizSession.overlayTimerId) { clearTimeout(quizSession.overlayTimerId); quizSession.overlayTimerId = null; }
+    const ov = document.getElementById("feedback-overlay");
+    if (ov) ov.classList.remove("visible", "is-correct", "is-wrong");
+    const pb = document.getElementById("btn-pause-auto");
+    if (pb) pb.classList.add("hidden");
     if (!quizSession || !quizSession.items || !quizSession.items.length) return;
     const total = quizSession.items.length;
     const answered = quizSession.items.filter((it) => it.selectedDisplayIdx !== null).length;
@@ -2819,6 +2824,6 @@
 })();
 </script>
 
-<script src='../assets/ui-switcher.js?v=15'></script>
+<script src='../assets/ui-switcher.js?v=16'></script>
 </body>
 </html>

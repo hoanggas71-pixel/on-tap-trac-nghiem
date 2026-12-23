@@ -3236,6 +3236,7 @@
     if (room.connectTimeout) clearTimeout(room.connectTimeout);
     if (room.joinRetryId) clearInterval(room.joinRetryId);
     if (quiz && quiz.timerId) clearInterval(quiz.timerId);
+    clearRoomAutoNextTimer();
   }
 
   let msgSeq = 0;
@@ -3278,14 +3279,18 @@
     if (!room || !room.players) return {};
     const inExam = !!(quiz && quiz.mode === "exam");
     const rec = room.players[recipientId];
-    if (!inExam || (rec && (rec.finished || rec.isSpectator))) return room.players;
+    if (!inExam || (rec && rec.finished && !rec.isSpectator)) return room.players;
     const masked = {};
     Object.values(room.players).forEach((p) => {
       if (p.id === recipientId) {
         masked[p.id] = p;
       } else if (p.finished) {
-        // Still-working exam players see finished teammates' scores & correct counts, not their answer choices
+        // Still-working exam players & late spectators see finished teammates' scores & correct counts, not their answer choices
         masked[p.id] = Object.assign({}, p, { answers: [] });
+      } else if (rec && rec.isSpectator) {
+        // Late spectators in exam mode can see which question numbers are answered (-1) and currentIndex, never A/B/C/D choices
+        const maskAns = Array.isArray(p.answers) ? p.answers.map((a) => (a !== null && a !== undefined ? -1 : null)) : [];
+        masked[p.id] = Object.assign({}, p, { right: 0, wrong: 0, wrongNums: [], answers: maskAns });
       } else {
         masked[p.id] = Object.assign({}, p, { right: 0, wrong: 0, wrongNums: [], answers: [] });
       }
@@ -3297,6 +3302,7 @@
     if (!room || !room.isHost) return;
     const baseMsgId = msg.msgId || nextMsgId();
     const out = Object.assign({}, msg, { msgId: baseMsgId });
+    const hasWs = !!(room.ws && room.ws.readyState === 1);
     if (room.bc) {
       if (msg.type === "STATE_SYNC") {
         // Send tailored, masked STATE_SYNC per BroadcastChannel peer so exam answers never leak across tabs
@@ -3314,9 +3320,22 @@
         try { room.bc.postMessage(out); } catch (_) {}
       }
     }
+    if (hasWs) {
+      if (msg.type === "STATE_SYNC") {
+        // Target every known player ID (even idle guests after HOST_TRANSFER who haven't messaged the new host yet)
+        Object.keys(room.players || {}).forEach((pid) => {
+          if (pid === MY_ID) return;
+          const tailored = Object.assign({}, out, { players: buildSyncPlayersFor(pid) });
+          try { room.ws.send(JSON.stringify({ _to: pid, data: tailored })); } catch (_) {}
+        });
+      } else {
+        // Single O(1) fanout frame on Cloudflare Worker relay
+        try { room.ws.send(JSON.stringify({ _to: "all", data: out })); } catch (_) {}
+      }
+    }
     if (room.conns) {
       room.conns.forEach((conn, pid) => {
-        if (conn && conn.open) {
+        if (conn && conn.open && !(hasWs && conn._isWs)) {
           const tailored = msg.type === "STATE_SYNC"
             ? Object.assign({}, out, { players: buildSyncPlayersFor(pid) })
             : out;
@@ -3741,8 +3760,10 @@
       : `✓ ${targetPlayer.right} • ✕ ${targetPlayer.wrong}`;
     document.getElementById("spectate-progress-fill").style.width = `${total ? Math.round((answered / total) * 100) : 0}%`;
     document.getElementById("spectate-q-text").textContent = q.question;
-    document.getElementById("spectate-readonly-note").textContent =
-      `🔒 Chế độ chỉ xem góc nhìn của ${targetPlayer.name} — bạn không thể thao tác vào bài của bạn ấy. Màn hình tự cập nhật khi bạn ấy chuyển câu hoặc chọn đáp án.`;
+    const isMaskedAns = quiz.mode === "exam" && pickedIdx === -1;
+    document.getElementById("spectate-readonly-note").textContent = isMaskedAns
+      ? `🔒 ${targetPlayer.name} đã chọn đáp án cho câu này (ẩn lựa chọn A/B/C/D trong chế độ Thi thử).`
+      : `🔒 Chế độ chỉ xem góc nhìn của ${targetPlayer.name} — bạn không thể thao tác vào bài của bạn ấy. Màn hình tự cập nhật khi bạn ấy chuyển câu hoặc chọn đáp án.`;
 
     const figWrap = document.getElementById("spectate-fig-wrap");
     const figImg = document.getElementById("spectate-fig-img");
@@ -3762,7 +3783,7 @@
       btn.type = "button";
       btn.className = "opt-btn";
       btn.disabled = true;
-      if (pickedIdx !== null) {
+      if (pickedIdx !== null && pickedIdx >= 0) {
         if (quiz.mode === "exam") {
           if (idx === pickedIdx) btn.classList.add("is-selected");
         } else {
@@ -4047,7 +4068,7 @@
           targetId: pid,
           config: room.config,
           players: buildSyncPlayersFor(pid),
-          game: isLateJoiner ? (hasActiveRound ? room.game : null) : (room.game || null),
+          game: isLateJoiner ? (hasActiveRound ? Object.assign({}, room.game, { hostNow: Date.now() }) : null) : (room.game ? Object.assign({}, room.game, { hostNow: Date.now() }) : null),
           lateSpectator: !!(isLateJoiner && hasActiveRound),
           joinLobbyNextRound: !!(isLateJoiner && !hasActiveRound)
         };
@@ -4773,6 +4794,7 @@
         room.ws = null;
       }
       if (!document.getElementById("screen-lobby").classList.contains("hidden")) renderLobby();
+      if (!document.getElementById("screen-spectate").classList.contains("hidden")) renderLiveSpectateView();
       if (quiz) {
         document.getElementById("btn-rematch").classList.add("hidden");
         const gbl = document.getElementById("btn-guest-back-lobby");
@@ -4784,9 +4806,10 @@
           const myName = (room.players[MY_ID] && room.players[MY_ID].name) || "Thành viên";
           connectGuestWs(room.code, { msgId: nextMsgId(), type: "JOIN_REQ", playerId: MY_ID, name: myName }, null, true);
         }
-      }, 150);
+      }, 260);
     };
-    if (room.ws && room.ws.readyState === 1) {
+      if (room.bc) { try { room.bc.postMessage(transferMsg); } catch (_) {} }
+      if (room.ws && room.ws.readyState === 1) {
       room._pendingDemote = finishDemote;
       try {
         room.ws.send(JSON.stringify({ type: "_HOST_HANDOFF", newHostId, data: transferMsg }));
@@ -4820,6 +4843,7 @@
       }
       syncLobbyConfigFormFromRoom();
       if (!document.getElementById("screen-lobby").classList.contains("hidden")) renderLobby();
+      if (!document.getElementById("screen-spectate").classList.contains("hidden")) renderLiveSpectateView();
       if (quiz) {
         document.getElementById("btn-rematch").classList.remove("hidden");
         const gbl = document.getElementById("btn-guest-back-lobby");
@@ -4904,11 +4928,7 @@
     room = null;
     showScreen("entry");
   });
-  window.addEventListener("beforeunload", () => {
-    if (!room) return;
-    if (room.isHost) broadcastFromHost({ type: "ROOM_CLOSED" });
-    else sendToHost({ type: "LEAVE", playerId: MY_ID });
-  });
+  // Intentionally do NOT send LEAVE/ROOM_CLOSED on beforeunload so accidental F5/refresh preserves in-match state for restore.
 
   // Host Start Match (NEVER forces still-playing teammates out of an active quiz)
   document.getElementById("btn-start-match").addEventListener("click", async () => {
@@ -4955,7 +4975,8 @@
       mode: cfg.mode,
       timerMin: cfg.timerMin,
       deck,
-      startedAt: Date.now()
+      startedAt: Date.now(),
+      hostNow: Date.now()
     };
     room.game = game;
     Object.values(room.players).forEach((p) => {
@@ -5033,25 +5054,29 @@
     if (quiz && quiz.timerId) clearInterval(quiz.timerId);
     clearRoomAutoNextTimer();
     const startedAt = game.startedAt || Date.now();
+    const initialElapsed = Math.max(0, Math.floor(((game.hostNow || Date.now()) - startedAt) / 1000));
+    const localStartTs = Date.now() - initialElapsed * 1000;
     quiz = {
       subjectData,
       mode: game.mode,
       timerMin: game.timerMin,
       startedAt,
-      elapsedSec: Math.max(0, Math.floor((Date.now() - startedAt) / 1000)),
+      localStartTs,
+      elapsedSec: initialElapsed,
       index: 0,
       viewOrder: items.map((_, i) => i),
       viewPos: 0,
       skipped: {},
       items,
       timerId: null,
-      autoNextTimerId: null
+      autoNextTimerId: null,
+      submitted: false
     };
     updateRoomAutoNextBtn();
 
     function updateRoomTimer() {
-      if (!quiz) return;
-      quiz.elapsedSec = Math.max(0, Math.floor((Date.now() - quiz.startedAt) / 1000));
+      if (!quiz || quiz.submitted) return;
+      quiz.elapsedSec = Math.max(0, Math.floor((Date.now() - quiz.localStartTs) / 1000));
       if (quiz.timerMin > 0) {
         const rem = Math.max(0, quiz.timerMin * 60 - quiz.elapsedSec);
         document.getElementById("room-timer").textContent = "⏱ " + formatTime(rem);
@@ -5066,9 +5091,8 @@
     renderQuizQuestion();
     renderLiveBoard();
     saveMatchSnapshot();
-    updateRoomTimer();
-
     quiz.timerId = setInterval(updateRoomTimer, 1000);
+    updateRoomTimer();
   }
 
   function renderQuizQuestion() {
@@ -5351,6 +5375,8 @@
     if (subModal && !subModal.classList.contains("hidden")) return;
     if (lb && !lb.classList.contains("hidden")) return;
     if (document.querySelector(".ontap-modal-overlay")) return;
+    if (document.querySelector(".ontap-theme-pop:not(.hidden)")) return;
+    if (e.target && e.target.closest && e.target.closest("#room-chat-panel")) return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const tag = e.target && e.target.tagName;
     if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
@@ -5394,6 +5420,7 @@
 
   function openSubmitConfirmModal() {
     if (!quiz) return;
+    clearRoomAutoNextTimer();
     const total = quiz.items.length;
     const unanswered = quiz.items.filter((it) => it.selectedDisplayIdx === null).length;
     const answered = total - unanswered;
@@ -5425,11 +5452,12 @@
   });
 
   function submitRoomQuiz(isAutoSubmit) {
-    if (!quiz) return;
+    if (!quiz || quiz.submitted) return;
     if (!isAutoSubmit) {
       openSubmitConfirmModal();
       return;
     }
+    quiz.submitted = true;
     closeSubmitConfirmModal();
     clearRoomAutoNextTimer();
     if (quiz.timerId) clearInterval(quiz.timerId);
@@ -5500,7 +5528,11 @@
         const dmBtn = document.getElementById("btn-spectate-dm");
         if (dmBtn) dmBtn.addEventListener("click", () => openChatWith(targetPlayer.id));
         const mineBtn = document.getElementById("btn-spectate-mine");
-        if (mineBtn) mineBtn.addEventListener("click", () => selectSpectatePlayer(MY_ID));
+        const meSpec = !!(room.players[MY_ID] && room.players[MY_ID].isSpectator);
+        if (mineBtn) {
+          mineBtn.classList.toggle("hidden", meSpec);
+          mineBtn.addEventListener("click", () => selectSpectatePlayer(MY_ID));
+        }
       }
     }
 
@@ -5508,13 +5540,16 @@
       ? quiz.items.map((it) => it.selectedDisplayIdx)
       : (Array.isArray(targetPlayer.answers) ? targetPlayer.answers : []);
 
-    if (!isMe && ansArr.length === 0) {
+    const amSpecInExam = !!(room && room.players[MY_ID] && room.players[MY_ID].isSpectator && quiz.mode === "exam" && getStillPlayingOthers().length > 0);
+    if (amSpecInExam || (!isMe && ansArr.length === 0)) {
       const pct = total ? Math.round((targetPlayer.answered / total) * 100) : 0;
       list.innerHTML =
         `<div class="status-box" style="margin-top:4px;">` +
-        (targetPlayer.finished
-          ? `Bạn này đã nộp bài nhưng chưa gửi chi tiết đáp án.`
-          : `⏳ <strong>${escHtml(targetPlayer.name)}</strong> đang làm bài thi thử (đã làm <strong>${targetPlayer.answered}/${total} câu</strong> — ${pct}%). Chi tiết từng câu sẽ tự hiện ngay khi bạn ấy nộp bài!`) +
+        (amSpecInExam
+          ? `🔒 Đáp án chi tiết được ẩn với khán giả trong chế độ <strong>Thi thử</strong> cho tới khi tất cả thí sinh nộp xong.`
+          : (targetPlayer.finished
+            ? `Bạn này đã nộp bài nhưng chưa gửi chi tiết đáp án.`
+            : `⏳ <strong>${escHtml(targetPlayer.name)}</strong> đang làm bài thi thử (đã làm <strong>${targetPlayer.answered}/${total} câu</strong> — ${pct}%). Chi tiết từng câu sẽ tự hiện ngay khi bạn ấy nộp bài!`)) +
         `</div>`;
       return;
     }
@@ -5681,6 +5716,6 @@
   loadManifest();
 })();
 </script>
-<script src="../assets/ui-switcher.js?v=15"></script>
+<script src="../assets/ui-switcher.js?v=16"></script>
 </body>
 </html>

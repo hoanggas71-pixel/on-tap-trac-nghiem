@@ -1580,7 +1580,14 @@
   }
 
   let activeModalOverlay = null;
+  let activeModalCleanup = null;
   function closeOnboardingModal() {
+    if (typeof activeModalCleanup === "function") {
+      const fn = activeModalCleanup;
+      activeModalCleanup = null;
+      fn();
+      return;
+    }
     if (activeModalOverlay) {
       activeModalOverlay.remove();
       activeModalOverlay = null;
@@ -1806,10 +1813,12 @@
 
   function showConfirmSubmitModal(opts) {
     closeOnboardingModal();
+    const prevFocus = document.activeElement;
     const total = Number(opts && opts.total) || 0;
     const answered = Math.max(0, Math.min(total, Number(opts && opts.answered) || 0));
     const unanswered = Math.max(0, total - answered);
     const onConfirm = opts && typeof opts.onConfirm === "function" ? opts.onConfirm : null;
+    const onCancel = opts && typeof opts.onCancel === "function" ? opts.onCancel : null;
 
     const ov = document.createElement("div");
     ov.className = "ontap-modal-overlay";
@@ -1837,28 +1846,63 @@
       `</div>` +
       `</div>`;
 
-    const onEsc = (e) => {
-      if (e.key === "Escape") cleanup();
-    };
-    const cleanup = () => {
-      document.removeEventListener("keydown", onEsc, true);
+    const focusables = () => Array.from(ov.querySelectorAll("button:not([disabled])"));
+    let closed = false;
+    const cleanup = (wasConfirmed) => {
+      if (closed) return;
+      closed = true;
+      document.removeEventListener("keydown", onKey, true);
       if (ov.parentNode) ov.remove();
       if (activeModalOverlay === ov) activeModalOverlay = null;
+      if (activeModalCleanup === cancelClose) activeModalCleanup = null;
+      if (!wasConfirmed) {
+        if (prevFocus && typeof prevFocus.focus === "function") {
+          try { prevFocus.focus(); } catch (_) {}
+        }
+        if (onCancel) onCancel();
+      }
+    };
+    const cancelClose = () => cleanup(false);
+    const onKey = (e) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
+        cleanup(false);
+        return;
+      }
+      if (e.key === "Enter" && e.repeat) {
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
+      if (e.key === "Tab") {
+        const list = focusables();
+        if (!list.length) return;
+        const first = list[0], last = list[list.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     ov.addEventListener("click", (e) => {
-      if (e.target === ov) cleanup();
+      if (e.target === ov) cleanup(false);
     });
-    ov.querySelector(".ontap-modal-close").addEventListener("click", cleanup);
-    ov.querySelector(".ontap-modal-btn-sec").addEventListener("click", cleanup);
+    ov.querySelector(".ontap-modal-close").addEventListener("click", cancelClose);
+    ov.querySelector(".ontap-modal-btn-sec").addEventListener("click", cancelClose);
     ov.querySelector(".ontap-modal-btn").addEventListener("click", () => {
-      cleanup();
+      cleanup(true);
       if (onConfirm) onConfirm();
     });
-    document.addEventListener("keydown", onEsc, true);
+    document.addEventListener("keydown", onKey, true);
     document.body.appendChild(ov);
     activeModalOverlay = ov;
-    const okBtn = ov.querySelector(".ontap-modal-btn");
-    if (okBtn) setTimeout(() => okBtn.focus(), 30);
+    activeModalCleanup = cancelClose;
+    const cancelBtn = ov.querySelector(".ontap-modal-btn-sec");
+    if (cancelBtn) cancelBtn.focus();
   }
 
   window.ontapUiStyle = {
