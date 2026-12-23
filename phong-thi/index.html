@@ -578,6 +578,142 @@
     color: var(--qz-accent);
     font-weight: 800;
   }
+  .player-slot-main {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .player-slot-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .player-slot-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .slot-act-btn {
+    border: 1px solid var(--card-border);
+    background: var(--card-bg);
+    color: var(--text-main);
+    border-radius: 7px;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 6px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .slot-act-btn:hover { border-color: var(--qz-accent); }
+  .slot-act-btn.is-kick:hover { border-color: var(--red); background: var(--red-soft); color: var(--red); }
+  .ready-pill-wait { color: var(--amber-text); font-size: 12px; font-weight: 700; }
+  .ready-pill-ok { color: var(--green); font-size: 12px; font-weight: 800; }
+  .q-dot.skipped {
+    background: var(--amber-bg);
+    border: 1.5px dashed #f59e0b;
+    color: var(--amber-text);
+  }
+  .qr-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10050;
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .qr-modal-overlay.hidden { display: none !important; }
+  .qr-modal-card {
+    width: 100%;
+    max-width: 360px;
+    background: var(--card-bg);
+    color: var(--text-main);
+    border: 2px solid var(--qz-accent);
+    border-radius: 18px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.42);
+  }
+  body.ui-pixel .qr-modal-card {
+    border: 3px solid var(--px-ink) !important;
+    border-radius: 0 !important;
+    box-shadow: 6px 6px 0 var(--px-shadow) !important;
+  }
+  .qr-img-box {
+    display: inline-flex;
+    padding: 12px;
+    border-radius: 14px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    margin: 12px auto;
+  }
+  .qr-img-box img { display: block; width: 220px; height: 220px; image-rendering: pixelated; }
+  .spectate-react-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    padding-top: 8px;
+    border-top: 1px dashed var(--card-border);
+  }
+  .spectate-react-label {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--text-muted);
+    margin-right: 2px;
+  }
+  .react-btn {
+    border: 1.5px solid var(--card-border);
+    background: var(--card-surface);
+    color: var(--text-main);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 16px;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: transform 0.1s ease, border-color 0.1s ease;
+    min-height: 34px;
+  }
+  .react-btn:hover { transform: scale(1.12); border-color: var(--qz-accent); }
+  .react-btn:active { transform: scale(0.95); }
+  .react-float-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 9500;
+  }
+  .react-float-chip {
+    position: fixed;
+    bottom: 92px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.84);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 800;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.28);
+    animation: reactFloatUp 2.2s ease-out forwards;
+    white-space: nowrap;
+  }
+  @keyframes reactFloatUp {
+    0% { opacity: 0; transform: translateY(16px) scale(0.75); }
+    15% { opacity: 1; transform: translateY(0) scale(1.06); }
+    75% { opacity: 0.96; transform: translateY(-120px) scale(1); }
+    100% { opacity: 0; transform: translateY(-185px) scale(0.92); }
+  }
   .player-slot {
     background: var(--card-surface);
     border: 1.5px solid var(--card-border);
@@ -1718,7 +1854,7 @@
     .room-chat-panel.panel-l { width: calc(100vw - 20px); height: 62vh; height: 62dvh; }
   }
   @media print {
-    #ontap-theme-scene, #ontap-live-canvas, .room-chat-widget, .live-board-widget { display: none !important; }
+    #ontap-theme-scene, #ontap-live-canvas, .room-chat-widget, .live-board-widget, #qr-modal, .react-float-layer { display: none !important; }
   }
 
   /* ===== LIVE READ-ONLY SPECTATOR POV SCREEN ===== */
@@ -1929,6 +2065,7 @@
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button id="btn-copy-code" class="btn-sub" type="button">📋 Sao chép mã</button>
           <button id="btn-copy-invite" class="btn-sub" type="button">🔗 Sao chép link mời</button>
+          <button id="btn-show-qr" class="btn-sub" type="button">📱 Hiện mã QR</button>
         </div>
       </div>
 
@@ -2000,6 +2137,7 @@
       </div>
       <div id="lobby-guest-actions" class="hidden">
         <div id="lobby-guest-status" class="status-box is-ok">⏳ Đã vào phòng thành công! Đang chờ chủ phòng bấm Bắt đầu...</div>
+        <button id="btn-guest-ready" class="btn-main" style="margin-top:10px;" type="button">✋ Sẵn sàng</button>
         <button id="btn-leave-room" class="btn-sub" style="width:100%; margin-top:10px;" type="button">← Rời phòng</button>
       </div>
     </div>
@@ -2037,6 +2175,7 @@
       <div class="nav-row">
         <button id="btn-room-prev" class="btn-sub" type="button">← Câu trước</button>
         <button id="btn-clear-answer" class="btn-sub hidden" type="button">✕ Bỏ chọn đáp án</button>
+        <button id="btn-room-skip" class="btn-sub" type="button" title="Tạm bỏ qua và đẩy câu này xuống cuối bài">⏭ Tạm bỏ qua</button>
         <button id="btn-room-next" class="btn-sub" style="background:var(--qz-accent); color:#fff; border:none;" type="button">Câu tiếp →</button>
       </div>
       <div id="room-q-map" class="q-map"></div>
@@ -2056,6 +2195,15 @@
         </div>
       </div>
       <div id="spectate-pov-switcher" class="spectate-bar" style="margin-bottom:0; padding-bottom:0; border-bottom:none;"></div>
+      <div class="spectate-react-bar" aria-label="Thả cảm xúc nhanh">
+        <span class="spectate-react-label">Cổ vũ nhanh:</span>
+        <button type="button" class="react-btn" data-react-emoji="👏" title="Vỗ tay">👏</button>
+        <button type="button" class="react-btn" data-react-emoji="🔥" title="Cháy quá">🔥</button>
+        <button type="button" class="react-btn" data-react-emoji="👍" title="Tuyệt vời">👍</button>
+        <button type="button" class="react-btn" data-react-emoji="😮" title="Bất ngờ">😮</button>
+        <button type="button" class="react-btn" data-react-emoji="😂" title="Cười xỉu">😂</button>
+        <button type="button" class="react-btn" data-react-emoji="💪" title="Cố lên">💪</button>
+      </div>
     </div>
 
     <div class="panel-card spectate-readonly-card">
@@ -2183,7 +2331,23 @@
 
 <div id="lightbox" class="lightbox hidden"><img id="lightbox-img" src="" alt="Phóng to"></div>
 
+<div id="qr-modal" class="qr-modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+  <div class="qr-modal-card">
+    <h3 id="qr-modal-title" style="margin:0 0 4px; font-size:17px;">📱 Quét mã QR để vào phòng</h3>
+    <div id="qr-room-code" style="font-size:22px; font-weight:900; letter-spacing:4px; color:var(--qz-accent);">------</div>
+    <div class="qr-img-box"><img id="qr-img" src="" alt="Mã QR mời vào phòng thi"></div>
+    <div id="qr-invite-url" style="font-size:11.5px; color:var(--text-muted); word-break:break-all; margin-bottom:12px;"></div>
+    <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+      <a id="btn-qr-download" class="btn-sub" download="ma-qr-phong-thi.png" style="text-decoration:none;">⬇ Tải ảnh QR</a>
+      <button id="btn-qr-close" class="btn-sub" style="background:var(--qz-accent); color:#fff; border:none;" type="button">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<div id="react-float-layer" class="react-float-layer" aria-hidden="true"></div>
+
 <script src="./vendor/peerjs.min.js"></script>
+<script src="./vendor/qrcode-gen.js"></script>
 <script>
 (function () {
   "use strict";
@@ -2966,6 +3130,9 @@
         players: room.players,
         game: room.game,
         index: quiz.index || 0,
+        viewOrder: Array.isArray(quiz.viewOrder) ? quiz.viewOrder : quiz.items.map((_, i) => i),
+        viewPos: Number.isInteger(quiz.viewPos) ? quiz.viewPos : 0,
+        skipped: quiz.skipped || {},
         answers: quiz.items.map((it) => it.selectedDisplayIdx)
       };
       sessionStorage.setItem(MATCH_SNAP_KEY, JSON.stringify(snap));
@@ -3178,10 +3345,14 @@
     document.getElementById("lobby-count").textContent = String(list.length);
     const totalQ = quiz ? quiz.items.length : (room.game && room.game.deck ? room.game.deck.length : cfg.totalCount);
     const slots = [];
+    const guestWaiting = list.filter((p) => !p.isHost && !p.offline && !(room.game && p.inMatch && !p.finished));
+    const readyCount = guestWaiting.filter((p) => !!p.ready).length;
     list.forEach((p) => {
       const me = p.id === MY_ID ? " (Bạn)" : "";
       const crown = p.isHost ? "👑 " : "👤 ";
-      let st = `<span class="c-ok">● Sẵn sàng</span>`;
+      let st = p.isHost
+        ? `<span class="ready-pill-ok">👑 Chủ phòng</span>`
+        : (p.ready ? `<span class="ready-pill-ok">● Đã sẵn sàng</span>` : `<span class="ready-pill-wait">○ Chưa sẵn sàng</span>`);
       if (p.offline) {
         st = `<span style="color:var(--text-muted);font-size:12px;">⚠️ Mất kết nối</span>`;
       } else if (room.game && p.inMatch && !p.finished) {
@@ -3190,14 +3361,41 @@
         const sc = totalQ ? ((p.right / totalQ) * 10).toFixed(2) : "0.00";
         st = `<span class="c-ok" style="font-size:12px;font-weight:800;">🏁 Đã nộp (${sc}đ)</span>`;
       } else if (room.game && p.inLobby) {
-        st = `<span class="c-ok" style="font-size:12px;font-weight:800;">☕ Ở phòng chờ</span>`;
+        st = p.isHost
+          ? `<span class="ready-pill-ok">☕ Chủ phòng</span>`
+          : (p.ready ? `<span class="ready-pill-ok">● Sẵn sàng</span>` : `<span class="ready-pill-wait">☕ Chưa sẵn sàng</span>`);
       }
-      slots.push(`<div class="player-slot"><span>${crown}${escHtml(p.name)}${me}</span>${st}</div>`);
+      const hostBtns = (room.isHost && !p.isHost && p.id !== MY_ID)
+        ? `<div class="player-slot-actions">` +
+          (!p.offline ? `<button type="button" class="slot-act-btn" data-transfer="${escHtml(p.id)}" title="Chuyển quyền chủ phòng cho ${escHtml(p.name)}">👑</button>` : "") +
+          `<button type="button" class="slot-act-btn is-kick" data-kick="${escHtml(p.id)}" title="Mời ${escHtml(p.name)} rời khỏi phòng">✕</button>` +
+          `</div>`
+        : "";
+      slots.push(`<div class="player-slot"><div class="player-slot-main"><span class="player-slot-name">${crown}${escHtml(p.name)}${me}</span>${st}</div>${hostBtns}</div>`);
     });
     if (!room.game) {
       slots.push(`<div class="player-slot is-empty"><span>⏳ Chờ thêm bạn bè...</span><span>Không giới hạn</span></div>`);
     }
-    document.getElementById("lobby-players").innerHTML = slots.join("");
+    const lpEl = document.getElementById("lobby-players");
+    lpEl.innerHTML = slots.join("");
+    lpEl.querySelectorAll("[data-kick]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const pid = btn.getAttribute("data-kick");
+        const target = room && room.players[pid];
+        if (!target || !room.isHost) return;
+        if (!confirm(`Mời "${target.name}" rời khỏi phòng?`)) return;
+        kickPlayer(pid);
+      });
+    });
+    lpEl.querySelectorAll("[data-transfer]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const pid = btn.getAttribute("data-transfer");
+        const target = room && room.players[pid];
+        if (!target || !room.isHost) return;
+        if (!confirm(`Chuyển quyền chủ phòng cho "${target.name}"?`)) return;
+        transferHostTo(pid);
+      });
+    });
 
     const stillPlaying = getStillPlayingOthers();
     const spBanner = document.getElementById("lobby-still-playing-banner");
@@ -3219,9 +3417,10 @@
 
     const startBtn = document.getElementById("btn-start-match");
     if (startBtn) {
+      const rdyTag = guestWaiting.length > 0 ? ` • ${readyCount}/${guestWaiting.length} sẵn sàng` : "";
       startBtn.textContent = room.game
-        ? (stillPlaying.length > 0 ? `⏳ Chờ ${stillPlaying.length} người nộp bài xong...` : "🚀 Bắt đầu ván mới (chung đề xáo trộn)")
-        : "🚀 Bắt đầu làm bài (chung đề xáo trộn)";
+        ? (stillPlaying.length > 0 ? `⏳ Chờ ${stillPlaying.length} người nộp bài xong...` : `🚀 Bắt đầu ván mới${rdyTag}`)
+        : `🚀 Bắt đầu làm bài${rdyTag}`;
     }
 
     const backBtn = document.getElementById("btn-host-back-match");
@@ -3229,11 +3428,20 @@
 
     document.getElementById("lobby-host-actions").classList.toggle("hidden", !room.isHost);
     document.getElementById("lobby-guest-actions").classList.toggle("hidden", room.isHost);
+    const readyBtn = document.getElementById("btn-guest-ready");
+    if (readyBtn && !room.isHost) {
+      const myReady = !!(room.players[MY_ID] && room.players[MY_ID].ready);
+      readyBtn.textContent = myReady ? "✓ Đã sẵn sàng (bấm để hủy)" : "✋ Sẵn sàng";
+      readyBtn.style.background = myReady ? "var(--green)" : "";
+    }
     const gs = document.getElementById("lobby-guest-status");
     if (gs && !room.isHost) {
+      const myReady = !!(room.players[MY_ID] && room.players[MY_ID].ready);
       gs.textContent = stillPlaying.length > 0
         ? `⏳ Bạn đã về phòng chờ. Đang chờ ${stillPlaying.map((p) => p.name).join(", ")} làm nốt ván hiện tại...`
-        : "⏳ Đã sẵn sàng ở phòng chờ! Đang chờ chủ phòng bấm Bắt đầu...";
+        : (myReady
+          ? "✓ Bạn đã sẵn sàng! Đang chờ chủ phòng bấm Bắt đầu..."
+          : "✋ Bấm nút Sẵn sàng bên dưới khi bạn đã chuẩn bị xong.");
       gs.className = "status-box is-ok";
     }
   }
@@ -3659,8 +3867,20 @@
       }
       if (msg.type === "ENTER_LOBBY" && room.players[msg.playerId]) {
         room.players[msg.playerId].inLobby = true;
+        room.players[msg.playerId].ready = false;
         broadcastFromHost({ type: "STATE_SYNC", players: room.players });
         if (!document.getElementById("screen-lobby").classList.contains("hidden")) renderLobby();
+        return;
+      }
+      if (msg.type === "READY_SET" && room.players[msg.playerId] && !room.players[msg.playerId].isHost) {
+        room.players[msg.playerId].ready = !!msg.ready;
+        broadcastFromHost({ type: "STATE_SYNC", players: room.players });
+        if (!document.getElementById("screen-lobby").classList.contains("hidden")) renderLobby();
+        return;
+      }
+      if (msg.type === "REACT" && ALLOWED_REACTS.includes(msg.emoji)) {
+        broadcastFromHost(msg);
+        handleIncomingReaction(msg);
         return;
       }
       if (msg.type === "LEAVE" && room.players[msg.playerId] && !room.players[msg.playerId].isHost) {
@@ -3750,6 +3970,30 @@
     }
     if (msg.type === "CHAT") {
       appendChatMessage(msg);
+      return;
+    }
+    if (msg.type === "REACT" && ALLOWED_REACTS.includes(msg.emoji)) {
+      handleIncomingReaction(msg);
+      return;
+    }
+    if (msg.type === "KICK" && msg.targetId === MY_ID) {
+      cleanupTransport();
+      clearMatchSnapshot();
+      resetChatState();
+      room = null;
+      quiz = null;
+      setEntryTab("join");
+      showScreen("entry");
+      const js = document.getElementById("join-status");
+      if (js) {
+        js.textContent = msg.reason || "Bạn đã được chủ phòng mời rời khỏi phòng.";
+        js.className = "status-box is-err";
+        js.classList.remove("hidden");
+      }
+      return;
+    }
+    if (msg.type === "HOST_TRANSFER" && msg.newHostId) {
+      applyHostTransferAsGuest(msg);
       return;
     }
     if (msg.type === "START_GAME") {
@@ -3928,6 +4172,14 @@
         const fromPid = env._from;
         const data = env.data;
         if (!data) return;
+        if (data.type === "_HOST_HANDOFF_OK") {
+          if (room && room._pendingDemote) {
+            const fn = room._pendingDemote;
+            room._pendingDemote = null;
+            fn();
+          }
+          return;
+        }
         if (data.type === "_WS_ERROR" && data.code === "HOST_EXISTS" && !retried && room && !room.game) {
           const newCode = genCode();
           room.code = newCode;
@@ -4023,10 +4275,10 @@
             try { ws.send(JSON.stringify({ type: "_PING" })); } catch (_) {}
           }
         }, 25000);
-        if (isReconnect && quiz) {
+        if (isReconnect) {
           document.getElementById("net-badge").textContent = "🟢 Đã kết nối lại phòng " + code;
           if (joinPayload) room.hostConn.send(Object.assign({}, joinPayload, { msgId: nextMsgId() }));
-          syncMyProgress(false);
+          if (quiz) syncMyProgress(false);
           return;
         }
         const sendJoin = () => {
@@ -4175,6 +4427,201 @@
     setTimeout(() => { document.getElementById("btn-copy-invite").textContent = "🔗 Sao chép link mời"; }, 1800);
   });
 
+  // QR Invite Modal (offline via vendor/qrcode-gen.js)
+  function openQrModal() {
+    if (!room) return;
+    const base = window.location.href.split("?")[0].split("#")[0];
+    const url = `${base}?room=${room.code}`;
+    document.getElementById("qr-room-code").textContent = room.code;
+    document.getElementById("qr-invite-url").textContent = url;
+    const imgEl = document.getElementById("qr-img");
+    const dlEl = document.getElementById("btn-qr-download");
+    if (typeof window.qrcode === "function") {
+      const qr = window.qrcode(0, "M");
+      qr.addData(url);
+      qr.make();
+      const dataUrl = qr.createDataURL(6, 4);
+      imgEl.src = dataUrl;
+      dlEl.href = dataUrl;
+      dlEl.download = `QR-Phong-${room.code}.gif`;
+      dlEl.classList.remove("hidden");
+    } else {
+      imgEl.removeAttribute("src");
+      dlEl.classList.add("hidden");
+    }
+    document.getElementById("qr-modal").classList.remove("hidden");
+  }
+  function closeQrModal() {
+    document.getElementById("qr-modal").classList.add("hidden");
+  }
+  document.getElementById("btn-show-qr").addEventListener("click", openQrModal);
+  document.getElementById("btn-qr-close").addEventListener("click", closeQrModal);
+  document.getElementById("qr-modal").addEventListener("click", (e) => {
+    if (e.target === document.getElementById("qr-modal")) closeQrModal();
+  });
+
+  // Ready toggle (Guest), Kick & Transfer Host
+  document.getElementById("btn-guest-ready").addEventListener("click", () => {
+    if (!room || room.isHost || !room.players[MY_ID]) return;
+    const nextReady = !room.players[MY_ID].ready;
+    room.players[MY_ID].ready = nextReady;
+    sendToHost({ type: "READY_SET", playerId: MY_ID, ready: nextReady });
+    renderLobby();
+  });
+
+  function kickPlayer(pid) {
+    if (!room || !room.isHost || !room.players[pid] || pid === MY_ID) return;
+    const targetName = room.players[pid].name;
+    const kickMsg = { msgId: nextMsgId(), type: "KICK", targetId: pid, reason: `Bạn đã được chủ phòng mời rời khỏi phòng ${room.code}.` };
+    const conn = room.conns && room.conns.get(pid);
+    if (conn && conn.open) {
+      try { conn.send(kickMsg); } catch (_) {}
+    }
+    if (room.bc) {
+      try { room.bc.postMessage(kickMsg); } catch (_) {}
+    }
+    delete room.players[pid];
+    if (room.conns) room.conns.delete(pid);
+    broadcastFromHost({ type: "STATE_SYNC", players: room.players });
+    renderLobby();
+    renderChatTargets();
+    if (quiz) renderLiveBoard();
+    showRoomToast(`🚫 Đã mời "${targetName}" rời khỏi phòng.`);
+  }
+
+  function transferHostTo(newHostId) {
+    if (!room || !room.isHost || !room.players[newHostId] || newHostId === MY_ID) return;
+    const newHostName = room.players[newHostId].name;
+    const nextPlayers = {};
+    Object.keys(room.players).forEach((k) => {
+      nextPlayers[k] = Object.assign({}, room.players[k], {
+        isHost: k === newHostId,
+        ready: k === newHostId ? true : (k === MY_ID ? false : !!room.players[k].ready)
+      });
+    });
+    const transferMsg = {
+      msgId: nextMsgId(),
+      type: "HOST_TRANSFER",
+      newHostId,
+      newHostName,
+      config: room.config,
+      players: nextPlayers,
+      game: room.game || null
+    };
+    const finishDemote = () => {
+      if (!room) return;
+      room.isHost = false;
+      room.players = nextPlayers;
+      room.conns = new Map();
+      if (room.wsPingId) { clearInterval(room.wsPingId); room.wsPingId = null; }
+      if (room.wsReconnectTimer) { clearTimeout(room.wsReconnectTimer); room.wsReconnectTimer = null; }
+      if (room.ws) {
+        room.ws._manualClose = true;
+        try { room.ws.close(1000, "transferred"); } catch (_) {}
+        room.ws = null;
+      }
+      if (!document.getElementById("screen-lobby").classList.contains("hidden")) renderLobby();
+      if (quiz) {
+        document.getElementById("btn-rematch").classList.add("hidden");
+        const gbl = document.getElementById("btn-guest-back-lobby");
+        if (gbl) gbl.classList.remove("hidden");
+      }
+      showRoomToast(`👑 Đã chuyển quyền chủ phòng cho ${newHostName}.`);
+      setTimeout(() => {
+        if (room && !room.isHost) {
+          const myName = (room.players[MY_ID] && room.players[MY_ID].name) || "Thành viên";
+          connectGuestWs(room.code, { msgId: nextMsgId(), type: "JOIN_REQ", playerId: MY_ID, name: myName }, null, true);
+        }
+      }, 150);
+    };
+    if (room.ws && room.ws.readyState === 1) {
+      room._pendingDemote = finishDemote;
+      try {
+        room.ws.send(JSON.stringify({ type: "_HOST_HANDOFF", newHostId, data: transferMsg }));
+      } catch (_) {}
+      setTimeout(() => {
+        if (room && room._pendingDemote === finishDemote) {
+          room._pendingDemote = null;
+          finishDemote();
+        }
+      }, 450);
+    } else {
+      broadcastFromHost(transferMsg);
+      finishDemote();
+    }
+  }
+
+  function applyHostTransferAsGuest(msg) {
+    if (!room) return;
+    if (msg.config) room.config = msg.config;
+    if (msg.players) room.players = msg.players;
+    if (msg.game) room.game = msg.game;
+    if (msg.newHostId === MY_ID) {
+      room.isHost = true;
+      room.conns = new Map();
+      if (room.wsPingId) { clearInterval(room.wsPingId); room.wsPingId = null; }
+      if (room.wsReconnectTimer) { clearTimeout(room.wsReconnectTimer); room.wsReconnectTimer = null; }
+      if (room.ws) {
+        room.ws._manualClose = true;
+        try { room.ws.close(1000, "transferred"); } catch (_) {}
+        room.ws = null;
+      }
+      syncLobbyConfigFormFromRoom();
+      if (!document.getElementById("screen-lobby").classList.contains("hidden")) renderLobby();
+      if (quiz) {
+        document.getElementById("btn-rematch").classList.remove("hidden");
+        const gbl = document.getElementById("btn-guest-back-lobby");
+        if (gbl) gbl.classList.add("hidden");
+      }
+      showRoomToast("👑 Bạn đã trở thành chủ phòng mới!");
+      setTimeout(() => {
+        if (room && room.isHost) connectHostWs(room.code, true);
+      }, 120);
+    } else {
+      if (!document.getElementById("screen-lobby").classList.contains("hidden")) renderLobby();
+      showRoomToast(`👑 ${msg.newHostName || "Thành viên"} hiện là chủ phòng mới.`);
+    }
+  }
+
+  // Quick live emoji reactions while spectating
+  const ALLOWED_REACTS = ["👏", "🔥", "👍", "😮", "😂", "💪"];
+  let lastReactAt = 0;
+  function spawnFloatingReaction(emoji, senderName) {
+    const layer = document.getElementById("react-float-layer");
+    if (!layer) return;
+    const chip = document.createElement("div");
+    chip.className = "react-float-chip";
+    chip.style.right = `${18 + randInt(120)}px`;
+    chip.textContent = senderName ? `${emoji} ${senderName}` : emoji;
+    layer.appendChild(chip);
+    setTimeout(() => { if (chip.parentNode) chip.remove(); }, 2250);
+  }
+  function handleIncomingReaction(msg) {
+    if (!msg || !ALLOWED_REACTS.includes(msg.emoji)) return;
+    const quizVis = !document.getElementById("screen-quiz").classList.contains("hidden");
+    const specVis = !document.getElementById("screen-spectate").classList.contains("hidden");
+    if (msg.targetId === MY_ID && quizVis) {
+      spawnFloatingReaction(msg.emoji, msg.senderName || "Bạn");
+    } else if (specVis && viewingPlayerId === msg.targetId && msg.senderId !== MY_ID) {
+      spawnFloatingReaction(msg.emoji, msg.senderName || "Bạn");
+    }
+  }
+  document.querySelectorAll("[data-react-emoji]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (!room || !quiz || !viewingPlayerId || viewingPlayerId === MY_ID) return;
+      const now = Date.now();
+      if (now - lastReactAt < 350) return;
+      lastReactAt = now;
+      const emoji = btn.getAttribute("data-react-emoji");
+      if (!ALLOWED_REACTS.includes(emoji)) return;
+      const myName = (room.players[MY_ID] && room.players[MY_ID].name) || "Bạn";
+      const reactMsg = { msgId: nextMsgId(), type: "REACT", targetId: viewingPlayerId, senderId: MY_ID, senderName: myName, emoji };
+      spawnFloatingReaction(emoji, myName);
+      if (room.isHost) broadcastFromHost(reactMsg);
+      else sendToHost(reactMsg);
+    });
+  });
+
   // Close / Leave room
   document.getElementById("btn-close-room").addEventListener("click", () => {
     const stillPlaying = getStillPlayingOthers();
@@ -4223,6 +4670,11 @@
       }
       return;
     }
+    const guestWaiting = Object.values(room.players).filter((p) => !p.isHost && !p.offline);
+    const notReady = guestWaiting.filter((p) => !p.ready);
+    if (notReady.length > 0 && !confirm(`Còn ${notReady.length} thành viên chưa bấm Sẵn sàng (${notReady.map((p) => p.name).join(", ")}). Bạn vẫn muốn bắt đầu ngay?`)) {
+      return;
+    }
     if (warn) warn.classList.add("hidden");
     const cfgBox = document.getElementById("lobby-host-config");
     if (cfgBox && !cfgBox.classList.contains("hidden")) {
@@ -4255,7 +4707,7 @@
     };
     room.game = game;
     Object.values(room.players).forEach((p) => {
-      p.answered = 0; p.right = 0; p.wrong = 0; p.wrongNums = []; p.answers = []; p.currentIndex = 0; p.finished = false; p.finishedAt = null; p.inMatch = true; p.inLobby = false;
+      p.answered = 0; p.right = 0; p.wrong = 0; p.wrongNums = []; p.answers = []; p.currentIndex = 0; p.finished = false; p.finishedAt = null; p.inMatch = true; p.inLobby = false; p.ready = false;
     });
     viewingPlayerId = MY_ID;
     broadcastFromHost({ type: "START_GAME", game });
@@ -4290,6 +4742,9 @@
       startedAt,
       elapsedSec: Math.max(0, Math.floor((Date.now() - startedAt) / 1000)),
       index: 0,
+      viewOrder: items.map((_, i) => i),
+      viewPos: 0,
+      skipped: {},
       items,
       timerId: null,
       autoNextTimerId: null
@@ -4302,7 +4757,7 @@
       if (quiz.timerMin > 0) {
         const rem = Math.max(0, quiz.timerMin * 60 - quiz.elapsedSec);
         document.getElementById("room-timer").textContent = "⏱ " + formatTime(rem);
-        if (rem === 0) submitRoomQuiz();
+        if (rem === 0) submitRoomQuiz(true);
       } else {
         document.getElementById("room-timer").textContent = "⏱ " + formatTime(quiz.elapsedSec);
       }
@@ -4320,6 +4775,12 @@
 
   function renderQuizQuestion() {
     const total = quiz.items.length;
+    if (!Array.isArray(quiz.viewOrder) || quiz.viewOrder.length !== total) {
+      quiz.viewOrder = quiz.items.map((_, i) => i);
+    }
+    quiz.viewPos = Math.max(0, Math.min(quiz.viewPos || 0, total - 1));
+    quiz.index = quiz.viewOrder[quiz.viewPos];
+    if (!quiz.skipped) quiz.skipped = {};
     const item = quiz.items[quiz.index];
     const q = item.q;
     let right = 0, wrong = 0, answered = 0;
@@ -4331,7 +4792,8 @@
       }
     });
 
-    document.getElementById("room-q-counter").textContent = `Câu ${quiz.index + 1}/${total}`;
+    const isSkippedNow = !!quiz.skipped[quiz.index];
+    document.getElementById("room-q-counter").textContent = `Câu ${quiz.viewPos + 1}/${total}` + (isSkippedNow ? " (Đã tạm bỏ qua)" : "");
     document.getElementById("room-q-topic").textContent = quiz.subjectData.topics[q.topic] || "";
     document.getElementById("room-my-tally").textContent = quiz.mode === "exam" ? `Đã làm ${answered}/${total}` : `✓ ${right} • ✕ ${wrong}`;
     document.getElementById("room-progress-fill").style.width = `${Math.round((answered / total) * 100)}%`;
@@ -4395,22 +4857,29 @@
       expEl.classList.add("hidden");
     }
 
-    document.getElementById("btn-room-prev").disabled = quiz.index === 0;
+    document.getElementById("btn-room-prev").disabled = quiz.viewPos === 0;
     document.getElementById("btn-clear-answer").classList.toggle("hidden", !(quiz.mode === "exam" && item.selectedDisplayIdx !== null));
-    document.getElementById("btn-room-next").textContent = quiz.index === total - 1 ? "🏁 Nộp bài" : "Câu tiếp →";
+    const canSkip = quiz.viewPos < total - 1 && item.selectedDisplayIdx === null;
+    const skipBtn = document.getElementById("btn-room-skip");
+    if (skipBtn) skipBtn.classList.toggle("hidden", !canSkip);
+    document.getElementById("btn-room-next").textContent = quiz.viewPos === total - 1 ? "🏁 Nộp bài" : "Câu tiếp →";
 
-    document.getElementById("room-q-map").innerHTML = quiz.items.map((it, i) => {
-      let cls = "q-dot" + (i === quiz.index ? " cur" : "");
+    document.getElementById("room-q-map").innerHTML = quiz.viewOrder.map((cIdx, pos) => {
+      const it = quiz.items[cIdx];
+      let cls = "q-dot" + (pos === quiz.viewPos ? " cur" : "");
       if (it.selectedDisplayIdx !== null) {
         if (quiz.mode === "exam") cls += " ans";
         else cls += (it.selectedDisplayIdx === it.displayAnswer ? " ok" : " err");
+      } else if (quiz.skipped[cIdx]) {
+        cls += " skipped";
       }
-      return `<button type="button" class="${cls}" data-jump="${i}">${i + 1}</button>`;
+      return `<button type="button" class="${cls}" data-jump-pos="${pos}" title="${quiz.skipped[cIdx] ? "Đã tạm bỏ qua — đẩy xuống cuối bài" : ""}">${pos + 1}${quiz.skipped[cIdx] && it.selectedDisplayIdx === null ? "⏭" : ""}</button>`;
     }).join("");
-    document.querySelectorAll("[data-jump]").forEach((b) => {
+    document.querySelectorAll("[data-jump-pos]").forEach((b) => {
       b.addEventListener("click", () => {
         clearRoomAutoNextTimer();
-        quiz.index = Number(b.getAttribute("data-jump"));
+        quiz.viewPos = Number(b.getAttribute("data-jump-pos"));
+        quiz.index = quiz.viewOrder[quiz.viewPos];
         saveMatchSnapshot();
         syncMyProgress(false);
         renderQuizQuestion();
@@ -4456,7 +4925,7 @@
     renderLiveBoard();
   }
 
-  let roomAutoNext = safeGetStorage("ontap_room_autonext_v1") !== "0";
+  let roomAutoNext = safeGetStorage(localStorage, "ontap_room_autonext_v1", "1") !== "0";
   function clearRoomAutoNextTimer() {
     if (quiz && quiz.autoNextTimerId) {
       clearTimeout(quiz.autoNextTimerId);
@@ -4473,7 +4942,7 @@
   updateRoomAutoNextBtn();
   document.getElementById("btn-room-autonext").addEventListener("click", () => {
     roomAutoNext = !roomAutoNext;
-    safeSetStorage("ontap_room_autonext_v1", roomAutoNext ? "1" : "0");
+    safeSetStorage(localStorage, "ontap_room_autonext_v1", roomAutoNext ? "1" : "0");
     if (!roomAutoNext) clearRoomAutoNextTimer();
     updateRoomAutoNextBtn();
   });
@@ -4487,25 +4956,42 @@
       item.selectedDisplayIdx = null;
     } else {
       item.selectedDisplayIdx = idx;
+      if (quiz.skipped) delete quiz.skipped[quiz.index];
     }
     saveMatchSnapshot();
     syncMyProgress(false);
     renderQuizQuestion();
-    if (roomAutoNext && item.selectedDisplayIdx !== null && quiz.index < quiz.items.length - 1) {
-      const fromIdx = quiz.index;
+    if (roomAutoNext && item.selectedDisplayIdx !== null && quiz.viewPos < quiz.viewOrder.length - 1) {
+      const fromPos = quiz.viewPos;
       const delay = quiz.mode === "exam" ? 450 : (item.selectedDisplayIdx === item.displayAnswer ? 1050 : 2150);
       quiz.autoNextTimerId = setTimeout(() => {
-        if (!quiz || quiz.index !== fromIdx) return;
+        if (!quiz || quiz.viewPos !== fromPos) return;
         const scr = document.getElementById("screen-quiz");
         if (!scr || scr.classList.contains("hidden")) return;
         quiz.autoNextTimerId = null;
-        quiz.index += 1;
+        quiz.viewPos += 1;
+        quiz.index = quiz.viewOrder[quiz.viewPos];
         saveMatchSnapshot();
         syncMyProgress(false);
         renderQuizQuestion();
       }, delay);
     }
   }
+
+  document.getElementById("btn-room-skip").addEventListener("click", () => {
+    if (!quiz) return;
+    clearRoomAutoNextTimer();
+    const curCanonical = quiz.viewOrder[quiz.viewPos];
+    if (quiz.viewPos >= quiz.viewOrder.length - 1) return;
+    if (!quiz.skipped) quiz.skipped = {};
+    quiz.skipped[curCanonical] = true;
+    quiz.viewOrder.splice(quiz.viewPos, 1);
+    quiz.viewOrder.push(curCanonical);
+    quiz.index = quiz.viewOrder[quiz.viewPos];
+    saveMatchSnapshot();
+    syncMyProgress(false);
+    renderQuizQuestion();
+  });
 
   document.getElementById("btn-clear-answer").addEventListener("click", () => {
     if (!quiz || quiz.mode !== "exam") return;
@@ -4520,18 +5006,100 @@
 
   document.getElementById("btn-room-prev").addEventListener("click", () => {
     clearRoomAutoNextTimer();
-    if (quiz && quiz.index > 0) { quiz.index -= 1; saveMatchSnapshot(); syncMyProgress(false); renderQuizQuestion(); }
+    if (quiz && quiz.viewPos > 0) {
+      quiz.viewPos -= 1;
+      quiz.index = quiz.viewOrder[quiz.viewPos];
+      saveMatchSnapshot();
+      syncMyProgress(false);
+      renderQuizQuestion();
+    }
   });
   document.getElementById("btn-room-next").addEventListener("click", () => {
     clearRoomAutoNextTimer();
     if (!quiz) return;
-    if (quiz.index < quiz.items.length - 1) { quiz.index += 1; saveMatchSnapshot(); syncMyProgress(false); renderQuizQuestion(); }
-    else submitRoomQuiz();
+    if (quiz.viewPos < quiz.viewOrder.length - 1) {
+      quiz.viewPos += 1;
+      quiz.index = quiz.viewOrder[quiz.viewPos];
+      saveMatchSnapshot();
+      syncMyProgress(false);
+      renderQuizQuestion();
+    } else {
+      submitRoomQuiz(false);
+    }
   });
-  document.getElementById("btn-submit-early").addEventListener("click", submitRoomQuiz);
+  document.getElementById("btn-submit-early").addEventListener("click", () => submitRoomQuiz(false));
 
-  function submitRoomQuiz() {
+  // Keyboard shortcuts during quiz (A-E / 1-5, ArrowLeft / ArrowRight; blocked while typing/chatting/modal open)
+  document.addEventListener("keydown", (e) => {
+    const qrModal = document.getElementById("qr-modal");
+    if (e.key === "Escape" && qrModal && !qrModal.classList.contains("hidden")) {
+      closeQrModal();
+      return;
+    }
+    const lb = document.getElementById("lightbox");
+    if (e.key === "Escape" && lb && !lb.classList.contains("hidden")) {
+      lb.classList.add("hidden");
+      return;
+    }
     if (!quiz) return;
+    const scrQuiz = document.getElementById("screen-quiz");
+    if (!scrQuiz || scrQuiz.classList.contains("hidden")) return;
+    if (qrModal && !qrModal.classList.contains("hidden")) return;
+    if (lb && !lb.classList.contains("hidden")) return;
+    if (document.querySelector(".ontap-modal-overlay")) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const tag = e.target && e.target.tagName;
+    if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+
+    const k = String(e.key || "").toUpperCase();
+    const item = quiz.items[quiz.index];
+    if (["1", "2", "3", "4", "5"].includes(k)) {
+      const idx = Number(k) - 1;
+      if (item && idx < item.displayOptions.length) {
+        e.preventDefault();
+        selectOption(idx);
+      }
+    } else if (["A", "B", "C", "D", "E"].includes(k)) {
+      const idx = LABELS.indexOf(k);
+      if (item && idx >= 0 && idx < item.displayOptions.length) {
+        e.preventDefault();
+        selectOption(idx);
+      }
+    } else if (e.key === "ArrowLeft") {
+      clearRoomAutoNextTimer();
+      if (quiz.viewPos > 0) {
+        e.preventDefault();
+        quiz.viewPos -= 1;
+        quiz.index = quiz.viewOrder[quiz.viewPos];
+        saveMatchSnapshot();
+        syncMyProgress(false);
+        renderQuizQuestion();
+      }
+    } else if (e.key === "ArrowRight") {
+      clearRoomAutoNextTimer();
+      if (quiz.viewPos < quiz.viewOrder.length - 1) {
+        e.preventDefault();
+        quiz.viewPos += 1;
+        quiz.index = quiz.viewOrder[quiz.viewPos];
+        saveMatchSnapshot();
+        syncMyProgress(false);
+        renderQuizQuestion();
+      }
+    }
+  });
+
+  function submitRoomQuiz(isAutoSubmit) {
+    if (!quiz) return;
+    if (!isAutoSubmit) {
+      const unanswered = quiz.items.filter((it) => it.selectedDisplayIdx === null).length;
+      const skippedLeft = quiz.items.filter((it, idx) => it.selectedDisplayIdx === null && quiz.skipped && quiz.skipped[idx]).length;
+      if (unanswered > 0) {
+        const extra = skippedLeft > 0 ? ` (trong đó có ${skippedLeft} câu đang tạm bỏ qua)` : "";
+        if (!confirm(`Bạn còn ${unanswered} câu chưa trả lời${extra}. Vẫn nộp bài ngay bây giờ?`)) {
+          return;
+        }
+      }
+    }
     clearRoomAutoNextTimer();
     if (quiz.timerId) clearInterval(quiz.timerId);
     clearMatchSnapshot();
@@ -4724,7 +5292,15 @@
         quiz.items.forEach((it, idx) => {
           if (snap.answers[idx] !== undefined) it.selectedDisplayIdx = snap.answers[idx];
         });
-        quiz.index = Math.max(0, Math.min(snap.index || 0, quiz.items.length - 1));
+        if (Array.isArray(snap.viewOrder) && snap.viewOrder.length === quiz.items.length) {
+          quiz.viewOrder = snap.viewOrder;
+          quiz.viewPos = Math.max(0, Math.min(snap.viewPos || 0, quiz.items.length - 1));
+          quiz.skipped = snap.skipped || {};
+          quiz.index = quiz.viewOrder[quiz.viewPos];
+        } else {
+          quiz.index = Math.max(0, Math.min(snap.index || 0, quiz.items.length - 1));
+          quiz.viewPos = quiz.index;
+        }
         renderQuizQuestion();
         saveMatchSnapshot();
       }
