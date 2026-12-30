@@ -1528,16 +1528,16 @@
   const SECTION_GUIDES = {
     "on-trr-2026": {
       eyebrow: "Hướng dẫn nhanh • Toán",
-      title: "📘 Môn Toán — On-TRR-2026 (350 câu)",
+      title: "📘 Môn Toán — Ôn Toán Rời Rạc 2026 (350 câu)",
       items: [
-        ["🧩", "<strong>3 phần tách riêng:</strong> Toán Rời Rạc (100), Đồ Thị (100) và Đại Số – Giải Tích – XSTK (150). Chọn nhanh từng phần hoặc tổng ôn."],
+        ["🧩", "<strong>3 phần tách riêng:</strong> Toán Rời Rạc (100), Đồ Thị (100) và Đại Số – Giải Tích – Xác Suất Thống Kê (150). Chọn nhanh từng phần hoặc tổng ôn."],
         ["💾", "<strong>Tự lưu bài làm dở:</strong> Thoát giữa chừng sẽ tự nhớ vị trí; mở lại chọn <em>Học tiếp</em> hoặc <em>Làm mới</em>."],
         ["⌨️", "<strong>Phím tắt nhanh:</strong> Nhấn <code>A/B/C/D</code> để chọn đáp án và <code>←/→</code> để chuyển câu."]
       ]
     },
     "photoshop-cuoi-ky": {
       eyebrow: "Hướng dẫn nhanh • Photoshop",
-      title: "🎨 Photoshop — Ôn ĐHMT (227 câu)",
+      title: "🎨 Photoshop — Đồ Họa Máy Tính (227 câu)",
       items: [
         ["🖼️", "<strong>Phóng to hình minh họa:</strong> Nhấp trực tiếp vào ảnh/sơ đồ giao diện Photoshop CS để xem rõ nút được đánh số."],
         ["📚", "<strong>3 nhóm kiến thức:</strong> Nhóm A (44), Nhóm B (112) và Nhóm C (71) — có thể lọc chỉ làm câu chưa thuộc."],
@@ -1545,7 +1545,7 @@
       ]
     },
     "phap-luat-dai-cuong": {
-      eyebrow: "Hướng dẫn nhanh • PLĐC",
+      eyebrow: "Hướng dẫn nhanh • Pháp Luật Đại Cương",
       title: "⚖️ Pháp Luật Đại Cương (150 câu)",
       items: [
         ["🎯", "<strong>Ôn nhanh theo trạng thái:</strong> Lọc riêng câu chưa thuộc hoặc câu làm sai để tập trung trước giờ thi."],

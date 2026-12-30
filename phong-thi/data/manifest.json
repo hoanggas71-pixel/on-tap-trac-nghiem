@@ -1,8 +1,8 @@
 [
   {
     "slug": "on-trr-2026",
-    "name": "Môn Toán — Ôn Cuối Kỳ 1 (On-TRR-2026)",
-    "shortName": "Toán (On-TRR-2026)",
+    "name": "Môn Toán — Ôn Cuối Kỳ 1 (Toán Rời Rạc 2026)",
+    "shortName": "Môn Toán",
     "icon": "📐",
     "hasParts": true,
     "parts": [
@@ -16,7 +16,7 @@
       },
       {
         "value": "part:3",
-        "label": "Bài 3: Đại Số + Giải Tích + XSTK (150 câu)"
+        "label": "Bài 3: Đại Số + Giải Tích + Xác Suất Thống Kê (150 câu)"
       }
     ],
     "total": 350,
@@ -50,8 +50,8 @@
   },
   {
     "slug": "photoshop-cuoi-ky",
-    "name": "Môn Photoshop — Ôn Cuối Kỳ 1 (ĐHMT)",
-    "shortName": "Photoshop (ĐHMT)",
+    "name": "Môn Photoshop — Ôn Cuối Kỳ 1 (Đồ Họa Máy Tính)",
+    "shortName": "Photoshop (Đồ Họa Máy Tính)",
     "icon": "🎨",
     "hasParts": false,
     "total": 227,
@@ -75,7 +75,7 @@
   },
   {
     "slug": "phap-luat-dai-cuong",
-    "name": "Pháp Luật Đại Cương — Ôn Cuối Kỳ 1 (K31)",
+    "name": "Pháp Luật Đại Cương — Ôn Cuối Kỳ 1 (Khóa 31)",
     "shortName": "Pháp Luật Đại Cương",
     "icon": "⚖️",
     "hasParts": false,
@@ -93,7 +93,7 @@
       },
       {
         "index": 2,
-        "name": "III. Hệ thống PL Việt Nam & Các ngành luật cơ bản",
+        "name": "III. Hệ thống Pháp luật Việt Nam & Các ngành luật cơ bản",
         "count": 37
       },
       {

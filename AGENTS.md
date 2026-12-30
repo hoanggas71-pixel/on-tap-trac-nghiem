@@ -19,3 +19,5 @@ Luôn tuân thủ các quy ước sau cho mọi bài học/môn học hiện t�
    - Là tài liệu **Cuối Kỳ 1** (không gắn cảnh báo "tài liệu bài kiểm tra / chưa có tài liệu cuối kỳ").
 5. **Tách biệt Worker**:
    - Không commit thư mục `on-tap-trac-nghiem-worker` vào repo GitHub Pages tĩnh này.
+6. **Hạn chế từ viết tắt**:
+   - Hạn chế tối đa các từ viết tắt tiếng Việt trên toàn bộ giao diện (tiêu đề, mô tả, nhãn, chủ đề, hướng dẫn nhanh) và phần giải thích đáp án; chỉ giữ các từ viết tắt đã được quốc tế hóa (như `HTML`, `CSS`, `URL`, `QR`, `RGB`, `CMYK`, `GDP`, `ASEAN`, `ICCPR`...) và giữ nguyên văn đề gốc của tài liệu.
