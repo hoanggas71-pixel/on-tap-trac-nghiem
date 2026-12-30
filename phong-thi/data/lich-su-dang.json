@@ -10,9 +10,9 @@
       "topic": 0,
       "question": "Hãy cho biết phong trào Xô Viết Nghệ - Tĩnh diễn ra trong khoảng thời gian nào dưới đây:",
       "options": [
-        "1939-1945",
-        "1936-1939",
-        "1946-1954",
+        "1939 -1945",
+        "1936 -1939",
+        "1946 – 1954",
         "1930-1931"
       ],
       "answer": 3,
@@ -108,10 +108,10 @@
       "topic": 0,
       "question": "Đại hội lần thứ mấy của Đảng cộng sản Việt Nam đã đề ra mục tiêu “sớm đưa nước ta trở thành nước công nghiệp theo hướng hiện đại”:",
       "options": [
-        "Đại hội VIII (6/1996)",
-        "Đại hội IX (4/2001)",
-        "Đại hội X (4/2006)",
-        "Đại hội XII (1/2016)"
+        "Đại hội Đảng toàn quốc lần thứ VIII (6/1996)",
+        "Đại hội Đảng toàn quốc lần thứ IX (4/2001)",
+        "Đại hội Đảng toàn quốc lần thứ X (4/2006)",
+        "Đại hội Đảng toàn quốc lần thứ XII (1/2016)"
       ],
       "answer": 3,
       "figure": null,
@@ -137,7 +137,7 @@
       "question": "Yếu tố nào dưới đây là động lực chính thúc đẩy quá trình toàn cầu hóa kinh tế:",
       "options": [
         "Nhu cầu mở rộng thị trường.",
-        "Sự phát triển không ngừng của lực lượng sản xuất và quan hệ kinh tế quốc tế vượt ra khỏi biên giới quốc gia, phạm vi từng khu vực, lan tỏa ra toàn cầu.",
+        "Sự phát triển không ngừng của lực lượng sản xuất và quan hệ kinh tế quốc tế vượt ra khỏi biên giới quốc gia, phạm vi từng khu vực, lan tỏa ra phạm vi toàn cầu.",
         "Sự phát triển của hợp tác và phân công lao động trên phạm vi quốc tế.",
         "Nhu cầu hợp tác cùng giải quyết các vấn đề toàn cầu."
       ],
@@ -204,7 +204,7 @@
     {
       "num": 15,
       "topic": 0,
-      "question": "Nội dung nào dưới đây không phải là cơ sở và nhu cầu trực tiếp đòi hỏi Việt Nam phải đổi mới quan hệ đối ngoại theo hướng mở cửa, hội nhập:",
+      "question": "Nội dung nào dưới đây không phải là cơ sở và nhu cầu trực tiếp đòi hỏi Việt Nam phải đổi mới quan hệ đối ngoại theo hướng mở cửa, hội nhập với thế giới:",
       "options": [
         "Toàn cầu hóa là một xu thế tất yếu khách quan.",
         "Xu thế các quốc gia chạy đua phát triển kinh tế.",
@@ -221,9 +221,9 @@
       "question": "Đáp án nào dưới đây không đúng với tư duy kinh tế thị trường của Đảng Cộng sản Việt Nam thời kỳ đổi mới?",
       "options": [
         "Coi kinh tế thị trường là sản phẩm do chủ nghĩa tư bản sinh ra.",
-        "Có thể và cần thiết sử dụng kinh tế thị trường để xây dựng CNXH ở nước ta.",
-        "Phát triển kinh tế thị trường định hướng XHCN là mô hình kinh tế tổng quát.",
-        "Gắn nền kinh tế thị trường ở VN với hội nhập quốc tế."
+        "Có thể và cần thiết sử dụng kinh tế thị trường để xây dựng chủ nghĩa xã hội ở nước ta.",
+        "Phát triển kinh tế thị trường định hướng xã hội chủ nghĩa là mô hình kinh tế tổng quát của nước ta trong thời kỳ quá độ lên chủ nghĩa xã hội",
+        "Gắn nền kinh tế thị trường ở Việt Nam với quá trình hội nhập quốc tế, tham gia vào mạng sản xuất và chuỗi giá trị toàn cầu."
       ],
       "answer": 0,
       "figure": null,
@@ -236,8 +236,8 @@
       "options": [
         "Kiên định tư tưởng chiến lược tiến công, tinh thần độc lập tự chủ.",
         "Thể hiện quyết tâm đánh và thắng đế quốc Mỹ xâm lược.",
-        "Nắm vững và giương cao ngọn cờ độc lập dân tộc và chủ nghĩa xã hội, tiến hành đồng thời và kết hợp chặt chẽ hai chiến lược cách mạng trong hoàn cảnh cả nước có chiến tranh ở mức độ khác nhau...",
-        "Chiến lược chiến tranh nhân dân, toàn dân, toàn diện..."
+        "Nắm vững và giương cao ngọn cờ độc lập dân tộc và chủ nghĩa xã hội, tiến hành đồng thời và kết hợp chặt chẽ hai chiến lược cách mạng trong hoàn cảnh cả nước có chiến tranh ở mức độ khác nhau, phù hợp với thực tế đất nước và bối cảnh quốc tế.",
+        "Chiến lược chiến tranh nhân dân, toàn dân, toàn diện, lâu dài, dựa vào sức mình là chính được phát triển trong hoàn cảnh mới."
       ],
       "answer": 2,
       "figure": null,
@@ -248,9 +248,9 @@
       "topic": 0,
       "question": "Đáp án nào dưới đây không đúng với các đặc trưng của toàn cầu hóa kinh tế:",
       "options": [
-        "Quá trình LLSX và quan hệ kinh tế quốc tế vượt khỏi biên giới...",
+        "Quá trình lực lượng sản xuất và quan hệ kinh tế quốc tế vượt khỏi biên giới quốc gia và phạm vi từng khu vực, lan toả ra toàn cầu.",
         "Sự phân công lao động mang tính quốc gia.",
-        "Mối quan hệ kinh tế giữa các quốc gia, khu vực đan xen nhau...",
+        "Mối quan hệ kinh tế giữa các quốc gia, khu vực đan xen nhau hình thành mạng lưới đa tuyến vận hành theo các “luật chơi” chung.",
         "Các nền kinh tế trở nên tuỳ thuộc lẫn nhau hơn."
       ],
       "answer": 1,
@@ -274,12 +274,12 @@
     {
       "num": 20,
       "topic": 0,
-      "question": "Cơ chế quản lý kinh tế kế hoạch hóa, tập trung, quan liêu, bao cấp có nhiều nhược điểm. Nhược điểm nào cơ bản nhất:",
+      "question": "Cơ chế quản lý kinh tế kế hoạch hóa, tập trung, quan liêu, bao cấp có nhiều nhược điểm. Nhược điểm nào dưới đây cơ bản nhất:",
       "options": [
-        "Nhà nước quản lý bằng mệnh lệnh 1 lên 2 xuống.",
-        "Giá cả, lãi suất tính toán hình thức.",
-        "Nhà nước thực hiện chế độ bao cấp đối với mọi đơn vị cấp dưới, kể cả doanh nghiệp NN và HTX.",
-        "Bộ máy quản lý cồng kềnh."
+        "Nhà nước quản lý nền kinh tế chủ yếu bằng kế hoạch, chỉ tiêu, pháp lệnh được thực hiện triệt để theo công thức 1 lên 2 xuống.",
+        "Giá cả, lãi suất, tiền lương được tính toán một cách hình thức.",
+        "Nhà nước thực hiện chế độ bao cấp đối với mọi đơn vị cấp dưới, kể cả các doanh nghiệp nhà nước và hợp tác xã.",
+        "Bộ máy quản lý cồng kềnh, phong cách của quyền, quan liêu."
       ],
       "answer": 0,
       "figure": null,
@@ -290,7 +290,7 @@
       "topic": 0,
       "question": "Đáp án nào dưới đây không đúng với các bước “đột phá” vào tư duy kinh tế trước Đại hội VI (12/1986):",
       "options": [
-        "Hội nghị TW 6 khóa IV (8/1979) với quyết tâm “cởi trói”...",
+        "Hội nghị TW 6 khóa IV (8/1979) với quyết tâm “cởi trói”? làm cho sản xuất bung ra.",
         "Hội nghị TW 8 khóa V (6/1985) với chủ trương xóa bỏ cơ chế tập trung quan liêu bao cấp.",
         "Chỉ thị 100 (1981) công nhận một phần “Khoán hộ”.",
         "Kết luận của Bộ chính trị về 3 quan điểm kinh tế 8/1986."
@@ -304,9 +304,9 @@
       "topic": 0,
       "question": "Luận điểm nào dưới đây không thuộc về đường lối đối ngoại trong thời kỳ đổi mới:",
       "options": [
-        "“Việt Nam muốn là bạn với tất cả các nước...”",
-        "“Việt Nam sẵn sàng là bạn, đối tác tin cậy...”",
-        "“Việt Nam sẵn sàng là bạn, đối tác tin cậy và là thành viên có trách nhiệm...”",
+        "“Việt Nam muốn là bạn với tất cả các nước trong cộng đồng thế giới, phấn đấu vì hòa bình, độc lập và phát triển”.",
+        "“Việt Nam sẵn sàng là bạn, là đối tác tin cậy của các nước trong cộng đồng quốc tế, phấn đấu vì hòa bình, độc lập và phát triển, chủ động và tích cực hội nhập kinh tế quốc tế’’.",
+        "“Việt Nam sẵn sàng là bạn, đối tác tin cậy và là thành viên có trách nhiệm trong cộng đồng quốc tế, chủ động và tích cực hội nhập quốc tế”.",
         "“Việt Nam sẵn sàng là bạn, đối tác tin cậy với các nước trong phe xã hội chủ nghĩa”."
       ],
       "answer": 3,
@@ -316,12 +316,12 @@
     {
       "num": 23,
       "topic": 0,
-      "question": "Lý do nào khiến Khoán hộ ở Vĩnh Phúc năm 1966 bị Trung ương cấm:",
+      "question": "Lý do nào dưới đây khiến Khoán hộ ở Vĩnh Phúc năm 1966 bị Trung ương cấm:",
       "options": [
-        "Khoán hộ xóa bỏ tình trạng “cha chung không ai khóc”.",
+        "Khoán hộ xóa bỏ tình trạng: “cha chung không ai khóc”.",
         "Khoán hộ gắn lợi ích người nông dân với ruộng đồng.",
-        "Khoán hộ làm tăng sản xuất nông nghiệp.",
-        "Khoán hộ là đưa nông dân quay trở về làm ăn “tư hữu”, phá vỡ quan hệ sản xuất XHCN, cản trở tiến bộ KHKT."
+        "Khoán hộ làm tăng sản xuất nông nghiệp của tỉnh Vĩnh phúc.",
+        "Khoán hộ là đưa nông dân quay trở về làm ăn “tư hữu”, phá vỡ quan hệ sản xuất xã hội chủ nghĩa, cản trở áp dụng tiến bộ khoa học kỹ thuật."
       ],
       "answer": 3,
       "figure": null,
@@ -372,11 +372,11 @@
     {
       "num": 27,
       "topic": 0,
-      "question": "Tìm câu viết sai về nguyên nhân dẫn đến thắng lợi của cuộc kháng chiến chống Mỹ cứu nước:",
+      "question": "Tìm câu viết sai về nguyên nhân dẫn đến thắng lợi của cuộc kháng chiến chống Mỹ cứu nước trong các câu dưới đây:",
       "options": [
-        "Sự lãnh đạo đúng đắn của Đảng.",
-        "Cuộc chiến đấu của nhân dân ở miền Nam.",
-        "Miền Bắc hoàn thành xuất sắc chi viện.",
+        "Sự lãnh đạo đúng đắn của Đảng Cộng sản Việt Nam.",
+        "Cuộc chiến đấu đầy gian khổ hi sinh của nhân dân và quân đội cả nước, đặc biệt là cán bộ chiến sỹ và hàng chục triệu đồng bào yêu nước ở miền Nam “thành đồng tổ quốc”.",
+        "Miền Bắc hoàn thành xuất sắc nghĩa vụ của hậu phương lớn chi viện cho miền Nam đánh thắng giặc Mỹ.",
         "Sự ủng hộ hết lòng và giúp đỡ to lớn của các nước ASEAN."
       ],
       "answer": 3,
@@ -388,10 +388,10 @@
       "topic": 0,
       "question": "Quân dân ta đã đánh bại chiến lược chiến tranh cục bộ của Mỹ trong khoảng thời gian nào dưới đây:",
       "options": [
-        "1954-1960.",
-        "1961-1965.",
-        "1965-1968.",
-        "1969-1975."
+        "Giai đoạn 1954-1960.",
+        "Giai đoạn 1961-1965.",
+        "Giai đoạn 1965-1968.",
+        "Giai đoạn 1969-1975."
       ],
       "answer": 2,
       "figure": null,
@@ -403,9 +403,9 @@
       "question": "Trong các yếu tố dẫn đến sự ra đời của Đảng Cộng sản Việt Nam, yếu tố nào dưới đây không đúng:",
       "options": [
         "Chủ nghĩa Mác-Lênin, tư tưởng Hồ Chí Minh",
-        "Phong trào yêu nước của nhân dân Việt Nam...",
-        "Phong trào công nhân Việt Nam...",
-        "Phong trào Xô Viết Nghệ - Tĩnh."
+        "Phong trào yêu nước của nhân dân Việt Nam cuối thế kỷ XIX, đầu thế kỷ XX.",
+        "Phong trào công nhân Việt Nam đầu thế kỷ XX.",
+        "Phong trào Xô Viết Nghệ -Tĩnh."
       ],
       "answer": 3,
       "figure": null,
@@ -444,8 +444,8 @@
       "topic": 0,
       "question": "Trong các giải pháp thực hiện tiến bộ và công bằng xã hội viết dưới đây, giải pháp nào không chính xác:",
       "options": [
-        "Tạo cơ hội để mọi người có việc làm.",
-        "Mở rộng hệ thống an sinh xã hội đến mọi người dân.",
+        "Tạo cơ hội để mọi người có việc làm và cải thiện thu nhập.",
+        "Mở rộng đối tượng và nâng cao hiệu quả của hệ thống an sinh xã hội đến mọi người dân.",
         "Thực hiện tốt các chính sách hỗ trợ nhà ở cho mọi đối tượng người dân Việt Nam.",
         "Phát triển thể dục thể thao toàn dân."
       ],
@@ -456,7 +456,7 @@
     {
       "num": 33,
       "topic": 0,
-      "question": "Nguyễn Ái Quốc đã chuẩn bị những điều kiện nào cho sự ra đời của Đảng. Tìm đáp án đúng và đầy đủ nhất:",
+      "question": "Nguyễn Ái Quốc đã chuẩn bị những điều kiện nào cho sự ra đời của Đảng cộng sản Việt Nam. Tìm đáp án đúng và đầy đủ nhất trong các đáp án sau:",
       "options": [
         "Chuẩn bị về tư tưởng",
         "Chuẩn bị về tổ chức",
@@ -470,12 +470,12 @@
     {
       "num": 34,
       "topic": 0,
-      "question": "Tìm luận điểm đúng về cơ sở kinh tế của Nhà nước chuyên chính vô sản (giai đoạn 1958 - 1986):",
+      "question": "Tìm luận điểm đúng về cơ sở kinh tế của Nhà nước chuyên chính vô sản (giai đoạn 1958 - 1986) trong các đáp án sau:",
       "options": [
-        "Nền kinh tế thị trường định hướng XHCN.",
-        "Nền kinh tế tự cấp tự túc.",
-        "Sở hữu toàn dân, loại trừ sở hữu tư nhân, nền kinh tế kế hoạch hóa tập trung quan liêu bao cấp.",
-        "Nền kinh tế nhiều thành phần."
+        "Cơ sở kinh tế của Nhà nước chuyên chính vô sản là nền kinh tế thị trường định hướng xã hội chủ nghĩa.",
+        "Cơ sở kinh tế của Nhà nước chuyên chính vô sản là nền kinh tế tự cấp tự túc.",
+        "Cơ sở kinh tế của Nhà nước chuyên chính vô sản là sở hữu toàn dân, loại trừ sở hữu tư nhân, là nền kinh tế kế hoạch hóa tập, trung quan, liêu bao cấp.",
+        "Cơ sở kinh tế của Nhà nước chuyên chính vô sản là nền kinh tế nhiều chế độ sở hữu, nhiều thành phần kinh tế."
       ],
       "answer": 2,
       "figure": null,
@@ -484,12 +484,12 @@
     {
       "num": 35,
       "topic": 0,
-      "question": "Dưới đây là những trích dẫn về Nhà nước chuyên chính vô sản (1958-1985). Tìm trích dẫn sai?",
+      "question": "Dưới đây là những trích dẫn về Nhà nước chuyên chính vô sản ở Việt nam (giai đoạn 1958-1985). Tìm trích dẫn sai?",
       "options": [
-        "Muốn đưa sự nghiệp cách mạng tới toàn thắng thì phải thiết lập... chuyên chính vô sản.",
-        "Cơ sở xã hội của NN chuyên chính vô sản là giai cấp công nhân, nông dân và tiểu tư sản.",
-        "Là nhà nước có sứ mệnh lịch sử xóa bỏ giai cấp tư sản, tiêu diệt tư hữu.",
-        "Cơ sở kinh tế là nền kinh tế kế hoạch hóa tập trung."
+        "Đại hội IV của Đảng nhận định rằng, muốn đưa sự nghiệp cách mạng tới toàn thắng thì điều kiện tiên quyết là phải thiết lập và không ngừng tăng cường chuyên chính vô sản.",
+        "Cơ sở xã hội của Nhà nước chuyên chính vô sản là một kết cấu xã hội bao gồm giai cấp công nhân, giai cấp nông dân và giai cấp tiểu tư sản.",
+        "Nhà nước chuyên chính vô sản ở nước ta được hiểu là nhà nước có sử mệnh lịch sử xóa bỏ giai cấp tư sản, tiêu diệt thành phần tư bản chủ nghĩa, tiêu diệt tư hữu.",
+        "Cơ sở kinh tế của Nhà nước chuyên chính vô sản là nền kinh tế kế hoạch hóa tập trung."
       ],
       "answer": 1,
       "figure": null,
@@ -498,7 +498,7 @@
     {
       "num": 36,
       "topic": 0,
-      "question": "Đại hội lần thứ mấy của Đảng đã xác định chủ trương về hội nhập quốc tế?",
+      "question": "Đại hội lần thứ mấy của Đảng Cộng sản Việt Nam đã xác định chủ trương về hội nhập quốc tế?",
       "options": [
         "Đại hội VI (1986).",
         "Đại hội VII (1991).",
@@ -516,7 +516,7 @@
       "options": [
         "Hội nhập Chính trị, quốc phòng, an ninh.",
         "Hội nhập kinh tế.",
-        "Hội nhập văn hóa, xã hội, y tế, giáo dục...",
+        "Hội nhập văn hóa, xã hội, y tế, giáo dục khoa học, công nghệ.",
         "Hội nhập toàn diện trên tất cả các lĩnh vực."
       ],
       "answer": 3,
@@ -543,8 +543,8 @@
       "question": "Nội dung nào dưới đây không thuộc về tác động tích cực của hội nhập kinh tế quốc tế đối với các doanh nghiệp Việt Nam:",
       "options": [
         "Mở rộng thị trường xuất khẩu.",
-        "Tiếp thu khoa học – công nghệ mới...",
-        "Có cơ hội tham gia chuỗi giá trị toàn cầu.",
+        "Tiếp thu khoa học – công nghệ mới và kỹ năng quản lý tiên tiến trên nhiều lĩnh vực",
+        "Có cơ hội tham gia chuỗi giá trị và mạng lưới sản xuất khu vực, toàn cầu.",
         "Nguy cơ thua ngay trên sân nhà"
       ],
       "answer": 3,
@@ -570,9 +570,9 @@
       "topic": 0,
       "question": "Tìm nguyên nhân sâu xa và bao quát dẫn đến khủng hoảng kinh tế xã hội (1976 – 1996)?",
       "options": [
-        "Do áp dụng cơ chế kế hoạch hóa, tập trung bao cấp.",
+        "Do áp dụng cơ chế kế hoạch hóa, tập trung quan liêu bao cấp.",
         "Do sai lầm về chủ trương chính sách, chỉ đạo chiến lược và tổ chức thực hiện.",
-        "Do bố trí cơ cấu kinh tế thiên về công nghiệp nặng.",
+        "Do bố trí cơ cấu kinh tế, đầu tư thiên về phát triển công nghiệp nặng.",
         "Do sai lầm trong cải tạo các thành phần kinh tế."
       ],
       "answer": 1,
@@ -585,9 +585,9 @@
       "question": "Chọn đáp án đúng về sự ra đời của Đảng Cộng sản Việt Nam:",
       "options": [
         "Sự kết hợp giữa chủ nghĩa Mác - Lênin với phong trào công nhân và phong trào yêu nước của Việt Nam.",
-        "Sự kết hợp giữa phong trào công nhân Việt Nam với chủ nghĩa Mác Lênin và phong trào công nhân quốc tế.",
+        "Sự kết hợp giữa phong trào công nhân Việt Nam với chủ nghĩa Mác - Lênin và phong trào công nhân quốc tế.",
         "Sự kết hợp giữa phong trào yêu nước, phong trào nông dân và chủ nghĩa Mác - lênin.",
-        "Sự kết hợp giữa PT công nhân, trí thức yêu nước và học thuyết Tam dân."
+        "Sự kết hợp giữa phong trào công nhân Việt Nam, phong trào trí thức yêu nước và học thuyết “Tam dân” của Tôn Trung Sơn."
       ],
       "answer": 0,
       "figure": null,
@@ -599,9 +599,9 @@
       "question": "Thực tế “xé rào” nào dưới đây đã tạo cơ sở trực tiếp cho sự ra đời chủ trương “khoán 100” và “Khoán 10” trong nông nghiệp:",
       "options": [
         "Khoán hộ ở Vĩnh Phúc (1966).",
-        "Thành phố Hồ Chí Minh chạy gạo phá cơ chế giá thu mua lương thực.",
-        "An Giang đem hàng công nghiệp bán theo giá chợ...",
-        "Dệt Thành công lách kẽ hở của chính sách..."
+        "Thành phố Hồ Chí Minh chạy gạo phá cơ chế giá thu mua lương thực lỗi thời của nhà nước.",
+        "An Giang đem hàng công nghiệp bán theo giá chợ, rồi lấy tiền đó mua lúa của nông dân cũng theo giá chợ.",
+        "Dệt Thành công lách kẽ hở của chính sách để tự cân đối sản xuất theo theo quy luật của kinh tế thị trường."
       ],
       "answer": 0,
       "figure": null,
@@ -610,7 +610,7 @@
     {
       "num": 44,
       "topic": 0,
-      "question": "Nội dung nào không nằm trong 3 chương trình kinh tế lớn được đề ra tại Đại hội Đảng lần thứ VI (1986):",
+      "question": "Nội dung nào dưới đây không nằm trong 3 chương trình kinh tế lớn được đề ra tại Đại hội Đảng lần thứ VI (1986):",
       "options": [
         "Chương trình lương thực thực phẩm.",
         "Chương trình công nghệ thông tin.",
@@ -626,10 +626,10 @@
       "topic": 0,
       "question": "Nội dung nào dưới đây đánh giá đầy đủ nhất về bản chất của toàn cầu hoá kinh tế:",
       "options": [
-        "Là một xu thế khách quan, chứa đựng nhiều mâu thuẫn.",
-        "Là xu thế khách quan, vừa tích cực vừa tiêu cực.",
-        "Là xu thế khách quan, lôi cuốn nhiều nước tham gia, bị một số nước PT và tập đoàn XQG chi phối, chứa đựng mâu thuẫn, có tích cực và tiêu cực.",
-        "Là xu thế khách quan, đang bị một số nước PT chi phối."
+        "Toàn cầu hóa kinh tế là một xu thế khách quan, chứa đựng nhiều mâu thuẫn.",
+        "Toàn cầu hóa kinh tế là một xu thế khách quan, vừa có mặt tích cực vừa có mặt tiêu cực.",
+        "Toàn cầu hóa kinh tế là một xu thế khách quan, lôi cuốn ngày càng nhiều nước tham gia, xu thế này đang bị một số nước phát triển và các tập đoàn kinh tế tư bản xuyên quốc gia chi phối, chứa đựng nhiều mâu thuẫn, vừa có mặt tích cực vừa có mặt tiêu cực.",
+        "Toàn cầu hóa kinh tế là một xu thế khách quan, đang bị một số nước phát triển và các tập đoàn kinh tế tư bản xuyên quốc gia chi phối."
       ],
       "answer": 2,
       "figure": null,
@@ -641,7 +641,7 @@
       "question": "Nội dung nào dưới đây nói về thách thức đối với các quốc gia chậm phát triển khi hội nhập kinh tế quốc tế:",
       "options": [
         "Mở rộng được thị trường xuất khẩu.",
-        "Tiếp nhận được những công nghệ và kỹ thuật.",
+        "Tiếp nhận được những công nghệ và kỹ thuật quản lý tiên tiến, hiện đại.",
         "Được đối xử công bằng hơn trên thị trường quốc tế.",
         "Sự yếu thế trong cạnh tranh trên cả 3 phương diện: quốc gia, doanh nghiệp, sản phẩm."
       ],
@@ -670,8 +670,8 @@
       "options": [
         "Tăng trưởng kinh tế chủ yếu dựa vào năng suất của các yếu tố tổng hợp.",
         "Tăng trưởng dựa đồng thời vốn đầu tư, xuất khẩu và thị trường trong nước.",
-        "Tăng trưởng kinh tế chủ yếu sử dụng lợi thế tài nguyên thiên nhiên và nhân công rẻ.",
-        "Tăng trưởng dựa vào nội lực đồng thời thu hút có hiệu quả các nguồn lực bên ngoài."
+        "Tăng trưởng kinh tế chủ yếu sử dụng lợi thế tài nguyên thiên nhiên và nhân công rẻ",
+        "Tăng trưởng dựa vào nội lực đồng thời thu hút và sử dụng có hiệu quả các nguồn lực bên ngoài."
       ],
       "answer": 2,
       "figure": null,
@@ -680,7 +680,7 @@
     {
       "num": 49,
       "topic": 0,
-      "question": "Các nội dung dưới đây thuộc về đường lối đấu tranh giành chính quyền 1930 – 1945. Nội dung nào quan trọng nhất?",
+      "question": "Các nội dung dưới đây thuộc về đường lối đấu tranh giành chính quyền giai đoạn 1930 – 1945. Nội dung nào quan trọng nhất?",
       "options": [
         "Giương cao ngọn cờ độc lập dân tộc, kết hợp đúng đắn hai nhiệm vụ chống đế quốc và chống phong kiến, đặt lên hàng đầu nhiệm vụ chống đế quốc.",
         "Toàn dân nổi dậy trên nền tảng khối liên minh công nông.",
@@ -696,10 +696,10 @@
       "topic": 0,
       "question": "Tìm luận điểm không đúng với nhận thức và chính sách đối ngoại của Đảng cộng sản Việt Nam thời kỳ trước đổi mới?",
       "options": [
-        "Nhận thức chủ quan, phiến diện: cho rằng chế độ tư bản \"đang trong cơn hấp hối”",
-        "Nhìn thế giới như một vũ đài đấu tranh quyết liệt một mất một còn.",
-        "Đánh giá chủ quan cho rằng chủ nghĩa xã hội là vô địch.",
-        "Việt Nam muốn làm bạn với tất cả các nước trong cộng đồng thế giới..."
+        "Nhận thức chủ quan, phiến diện về chủ nghĩa tư bản: cho rằng chế độ tư bản “đang trong cơn hấp hối”",
+        "Nhìn thế giới như một vũ đài đấu tranh quyết liệt, một mất một còn giữa chủ nghĩa xã hội và chủ nghĩa đế quốc.",
+        "Đánh giá chủ quan về chủ nghĩa xã hội, cho rằng chủ nghĩa xã hội là vô địch.",
+        "Việt Nam muốn làm bạn với tất cả các nước trong cộng đồng thế giới, phấn đấu vì hòa bình, độc lập và phát triển."
       ],
       "answer": 3,
       "figure": null,
@@ -710,7 +710,7 @@
       "topic": 0,
       "question": "Nội dung nào dưới đây không thuộc về đặc trưng của mô hình tăng trưởng kinh tế theo chiều rộng:",
       "options": [
-        "Tăng trưởng chủ yếu dựa vào năng lực sáng tạo và ứng dụng khoa học công nghệ.",
+        "Tăng trưởng chủ yếu dựa vào năng lực sáng tạo và ứng dụng khoa học – công nghệ.",
         "Tăng trưởng kinh tế chủ yếu nhờ vào việc tăng vốn, lao động.",
         "Tăng trưởng chủ yếu nhờ vào xuất khẩu các sản phẩm thô.",
         "Tăng trưởng chủ yếu dựa vào khai thác tài nguyên thiên nhiên."
@@ -736,12 +736,12 @@
     {
       "num": 53,
       "topic": 0,
-      "question": "Tìm nhận thức không đúng so với tư duy đối ngoại của thời kỳ đổi mới (sau 1986):",
+      "question": "Tìm nhận thức không đúng so với tư duy đối ngoại của thời kỳ đổi mới (sau 1986) trong các đáp án sau:",
       "options": [
-        "Nhìn thế giới như một vũ đài đấu tranh quyết liệt, một mất một còn giữa CNXH và Chủ nghĩa đế quốc.",
-        "Việt Nam muốn làm bạn với tất cả các nước...",
-        "Việt Nam sẵn sàng là bạn, là đối tác tin cây...",
-        "Việt Nam sẵn sàng là bạn, là đối tác tin cậy và là thành viên có trách nhiệm..."
+        "Nhìn thế giới như một vũ đài đấu tranh quyết liệt, một mất một còn giữa chủ nghĩa xã hội và chủ nghĩa đế quốc.",
+        "Việt Nam muốn làm bạn với tất cả các nước trong cộng đồng thế giới, phấn đấu vì hòa bình, độc lập và phát triển.",
+        "Việt Nam sẵn sàng là bạn, là đối tác tin cây của các nước trong cộng động quốc tế, phấn đấu vì hòa bình, độc lập và phát triển.",
+        "Việt Nam sẵn sàng là bạn, là đối tác tin cậy và là thành viên có trách nhiệm trong cộng đồng quốc tế, chủ động và tích cực Hội nhập quốc tế."
       ],
       "answer": 0,
       "figure": null,
@@ -754,8 +754,8 @@
       "options": [
         "Trong hoạt động của mình Đảng phải quán triệt tư tưởng lấy dân làm gốc.",
         "Mọi chính sách phải xuất phát từ ý chí chủ quan của các nhà lãnh đạo.",
-        "Phải biết kết hợp sức mạnh dân tộc với sức mạnh của thời đại...",
-        "Phải xây dựng đảng ngang tầm nhiệm vụ..."
+        "Phải biết kết hợp sức mạnh dân tộc với sức mạnh của thời đại trong điều kiện mới.",
+        "Phải xây dựng đảng ngang tầm nhiệm vụ chính trị của một đảng cầm quyền."
       ],
       "answer": 1,
       "figure": null,
@@ -769,7 +769,7 @@
         "Trong bố trí cơ cấu đầu tư không tính đến điều kiện và khả năng thực tế.",
         "Không thừa nhận nền kinh tế nhiều thành phần.",
         "Địch phá hoại bằng hải lục, không quân.",
-        "Nhà nước quản lý nền kinh tế bằng kế hoạch, mệnh lệnh và chỉ tiêu."
+        "Nhà nước quản lý nền kinh tế bằng kế hoạch, mệnh lệnh và chỉ tiêu.."
       ],
       "answer": 2,
       "figure": null,
@@ -781,9 +781,9 @@
       "question": "Chỉ ra nguyên nhân khách quan khiến tăng trưởng nông nghiệp Việt Nam giảm dần trong những năm gần đây:",
       "options": [
         "Thiếu sự liên kết giữa các chủ thể tham gia chuỗi nông sản hàng hóa.",
-        "Nền kinh tế nông nghiệp dựa trên kinh tế hộ manh mún.",
+        "Nền kinh tế nông nghiệp dựa trên kinh tế hộ manh mún, qui mô nhỏ, lạc hậu.",
         "Tác động kép từ biến đổi khí hậu toàn cầu.",
-        "Nông sản Việt nam đứng ở phân khúc thấp..."
+        "Nông sản Việt nam đứng ở phân khúc thấp trong chuỗi giá trị toàn cầu."
       ],
       "answer": 2,
       "figure": null,
@@ -792,12 +792,12 @@
     {
       "num": 57,
       "topic": 0,
-      "question": "Đáp án nào dưới đây không đúng với quan niệm của Đảng về nền kinh tế thị trường định hướng XHCN ở nước ta:",
+      "question": "Đáp án nào dưới đây không đúng với quan niệm của Đảng về nền kinh tế thị trường định hướng xã hội chủ nghĩa ở nước ta:",
       "options": [
-        "Nền kinh tế được đảm bảo tính định hướng xã hội chủ nghĩa...",
+        "Nền kinh tế được đảm bảo tính định hướng xã hội chủ nghĩa, phù hợp với từng giai đoạn của đất nước.",
         "Nền kinh tế thị trường hội nhập với các nước xã hội chủ nghĩa.",
-        "Nền kinh tế vận hành đầy đủ, đồng bộ theo quy luật KTTT.",
-        "Nhằm mục tiêu: dân giàu, nước mạnh..."
+        "Nền kinh tế vận hành đầy đủ, đồng bộ theo các quy luật của nền kinh tế thị trường.",
+        "Nền kinh tế thị trường nhằm mục tiêu: dân giầu, nước mạnh, dân chủ, công bằng, văn minh"
       ],
       "answer": 1,
       "figure": null,
@@ -808,10 +808,10 @@
       "topic": 0,
       "question": "Nội dung nào dưới đây trong Cương lĩnh chính trị đầu tiên của Đảng thể hiện tư tưởng đại đoàn kết dân tộc của Hồ Chí Minh:",
       "options": [
-        "Vạch ra đường lối của cách mạng Việt Nam là làm tư sản dân quyền CM...",
-        "Nhiệm vụ cách mạng nổi lên hàng đầu là chống đế quốc.",
-        "Đảng có chủ trương tập hợp giai cấp công nhân, nông dân và phân hóa, lôi kéo các giai cấp, tầng lớp khác về phía cách mạng.",
-        "Cương lĩnh khẳng định lãnh đạo là giai cấp vô sản."
+        "Vạch ra đường lối của cách mạng Việt Nam là: làm tư sản dân quyền cách mạng và thổ địa cách mạng để đi tới xã hội cộng sản.",
+        "Nhiệm vụ cách mạng bao gồm cả 2 nội dung: Dân tộc và dân chủ, chống đế quốc và chống phong kiến, song nổi lên hàng đầu là nhiệm vụ chống để quốc.",
+        "Đảng có chủ trương tập hợp giai cấp công nhân, nông dân và phân hóa, lôi kéo các giai cấp, tầng lớp khác trong xã hội về phía cách mạng.",
+        "Cương lĩnh khẳng định lãnh đạo cách mạng là giai cấp vô sản, thông qua chính Đảng là Đảng Cộng sản Việt Nam."
       ],
       "answer": 2,
       "figure": null,
@@ -822,10 +822,10 @@
       "topic": 0,
       "question": "Nhận thức nào dưới đây của Luận Cương chính trị 10/1930 là cơ sở dẫn tới các nhận thức hạn chế khác:",
       "options": [
-        "Không vạch rõ mâu thuẫn chủ yếu của xã hội thuộc địa là mâu thuẫn giữa toàn thể dân tộc với đế quốc.",
-        "Không nhấn mạnh nhiệm vụ giải phóng dân tộc mà nặng về ruộng đất.",
-        "Chưa đánh giá đúng vai trò của tiểu tư sản, tư sản dân tộc...",
-        "Không đề ra được chiến lược liên minh rộng rãi."
+        "Không vạch rõ mâu thuẫn chủ yếu của xã hội Việt Nam thuộc địa là mâu thuẫn giữa toàn thể dân tộc Việt Nam với đế quốc Pháp xâm lược và tay sai của chúng.",
+        "Không nhấn mạnh nhiệm vụ giải phóng dân tộc mà còn nặng về cách mạng ruộng đất.",
+        "Chưa đánh giá đúng vai trò cách mạng của giai cấp tiểu tư sản, tư sản dân tộc, một bộ phận địa chủ vừa và nhỏ trong cách mạng giải phóng dân tộc.",
+        "Không đề ra được chiến lược liên minh dân tộc và giai cấp rộng rãi trong cuộc đấu tranh chống đế quốc xâm lược và tay sai."
       ],
       "answer": 0,
       "figure": null,
@@ -834,11 +834,11 @@
     {
       "num": 60,
       "topic": 0,
-      "question": "Hạn chế nào của Luận Cương chính trị 10/1930 trái với tư tưởng đại đoàn kết dân tộc được nêu trong Cương lĩnh chính trị đầu tiên:",
+      "question": "Hạn chế nào dưới đây của Luận Cương chính trị 10/1930 trái với tư tưởng đại đoàn kết dân tộc được nêu trong Cương lĩnh chính trị đầu tiên:",
       "options": [
         "Không vạch rõ mâu thuẫn chủ yếu của xã hội Việt Nam thuộc địa.",
-        "Không nhấn mạnh nhiệm vụ giải phóng dân tộc...",
-        "Chưa đánh giá đúng vai trò cách mạng của giai cấp tiểu tư sản...",
+        "Không nhấn mạnh nhiệm vụ giải phóng dân tộc mà còn nặng về cách mạng ruộng đất.",
+        "Chưa đánh giá đúng vai trò cách mạng của giai cấp tiểu tư sản, tư sản dân tộc, một bộ phận địa chủ vừa và nhỏ trong cách mạng giải phóng dân tộc.",
         "Không đề ra được chiến lược liên minh dân tộc và giai cấp rộng rãi trong cuộc đấu tranh chống đế quốc xâm lược và tay sai."
       ],
       "answer": 3,
@@ -850,10 +850,10 @@
       "topic": 0,
       "question": "Tìm nội dung không đúng về những thành tựu đạt được sau 30 năm đổi mới, xây dựng, phát triển văn hóa, con người Việt Nam:",
       "options": [
-        "Nhiều giá trị văn hóa truyền thống được kế thừa, bảo tồn.",
-        "Không gắn được nhiệm vụ xây dựng văn hóa, con người với nhiệm vụ xây dựng và phát triển đất nước...",
+        "Nhiều giá trị văn hóa truyền thống của dân tộc và của từng vùng, miền được kế thừa, nhiều di sản văn hóa được bảo tồn, tôn tạo.",
+        "Không gắn được nhiệm vụ xây dựng văn hóa, con người với nhiệm vụ xây dựng và phát triển đất nước và không gắn xây dựng môi trường văn hóa với xây dựng con người.",
         "Xã hội hóa hoạt động văn hóa ngày càng được mở rộng.",
-        "Hệ thống thể chế, thiết chế văn hóa, giao lưu quốc tế khởi sắc."
+        "Hệ thống thể chế, thiết chế văn hóa và công tác quản lý Nhà nước về văn hóa. Giao lưu và hợp tác quốc tế về văn hóa có nhiều khởi sắc."
       ],
       "answer": 1,
       "figure": null,
@@ -862,12 +862,12 @@
     {
       "num": 62,
       "topic": 0,
-      "question": "Nội dung nào dưới đây đúng với mục tiêu xây dựng, phát triển văn hóa, con người Việt Nam hiện nay:",
+      "question": "Nội dung nào dưới đây đúng với mục tiêu xây dựng, phát triển văn hóa, con người người Việt Nam hiện nay:",
       "options": [
         "Xây dựng nền văn hoá và con người Việt Nam phát triển toàn diện, hướng đến Chân - Thiện - Mỹ, thấm nhuần tinh thần dân tộc, nhân văn, dân chủ và khoa học.",
         "Xã hội hóa hoạt động văn hóa ngày càng mở rộng.",
-        "Nhiều di sản văn hóa được bảo tồn, tôn tạo.",
-        "Hệ thống thiết chế văn hóa từng bước được tăng cường."
+        "Nhiều giá trị văn hóa truyền thống của dân tộc và của từng vùng, miền được kế thừa; nhiều di sản văn hóa được bảo tồn, tôn tạo.",
+        "Hệ thống thể chế, thiết chế văn hóa và công tác quản lý nhà nước về văn hóa từng bước được tăng cường."
       ],
       "answer": 0,
       "figure": null,
@@ -876,10 +876,10 @@
     {
       "num": 63,
       "topic": 0,
-      "question": "Nội dung nào dưới đây nói về thành tựu đạt được trong 30 năm đổi mới xây dựng, phát triển văn hóa, con người:",
+      "question": "Nội dung nào dưới đây nói về thành tựu đạt được trong 30 năm đổi mới xây dựng, phát triển văn hóa, con người người Việt Nam:",
       "options": [
-        "Môi trường văn hóa tồn tại những biểu hiện thiếu lành mạnh...",
-        "Gắn nhiệm vụ xây dựng văn hóa, con người với nhiệm vụ phát triển đất nước.",
+        "Môi trường văn hóa tồn tại những biểu hiện thiếu lành mạnh, ngoại lai, trái thuần phong mỹ tục; tệ nạn xã hội và một số loại tội phạm có chiều hướng gia tăng.",
+        "Gắn nhiệm vụ xây dựng văn hóa, con người với nhiệm vụ xây dựng và phát triển đất nước. Gắn xây dựng môi trường văn hóa với xây dựng con người.",
         "Đạo đức, lối sống có mặt xuống cấp đáng lo ngại.",
         "Việc bảo tồn, phát huy giá trị di sản văn hóa đạt hiệu quả chưa cao."
       ],
@@ -890,12 +890,12 @@
     {
       "num": 64,
       "topic": 0,
-      "question": "Nội dung nào dưới đây bàn về hạn chế trong xây dựng, phát triển văn hóa, con người Việt Nam hiện nay:",
+      "question": "Nội dung nào dưới đây bàn về hạn chế trong xây dựng, phát triển văn hóa, con người người Việt Nam hiện nay:",
       "options": [
-        "Môi trường văn hóa tồn tại những biểu hiện thiếu lành mạnh, ngoại lai, trái thuần phong mỹ tục; tệ nạn xã hội gia tăng.",
-        "Gắn nhiệm vụ xây dựng văn hóa với xây dựng đất nước.",
-        "Nhiều giá trị văn hóa truyền thống được kế thừa.",
-        "Hệ thống thể chế quản lý nhà nước từng bước được tăng cường."
+        "Môi trường văn hóa tồn tại những biểu hiện thiếu lành mạnh, ngoại lai, trái thuần phong mỹ tục; tệ nạn xã hội và một số loại tội phạm có chiều hướng gia tăng.",
+        "Gắn nhiệm vụ xây dựng văn hóa, con người với nhiệm vụ xây dựng và phát triển đất nước. Gắn xây dựng môi trường văn hóa với xây dựng con người.",
+        "Nhiều giá trị văn hóa truyền thống của dân tộc và của từng vùng, miền được kế thừa; nhiều di sản văn hóa được bảo tồn, tôn tạo.",
+        "Hệ thống thể chế, thiết chế văn hóa và công tác quản lý nhà nước về văn hóa từng bước được tăng cường."
       ],
       "answer": 0,
       "figure": null,
@@ -904,12 +904,12 @@
     {
       "num": 65,
       "topic": 0,
-      "question": "Nội dung nào dưới đây không thuộc về nhiệm vụ xây dựng, phát triển văn hóa, con người Việt Nam hiện nay:",
+      "question": "Nội dung nào dưới đây không thuộc về nhiệm vụ xây dựng, phát triển văn hóa, con người người Việt Nam hiện nay:",
       "options": [
-        "Xây dựng con người VN phát triển toàn diện phải trở thành một mục tiêu của chiến lược.",
+        "Xây dựng con người Việt Nam phát triển toàn diện phải trở thành một mục tiêu của chiến lược phát triển.",
         "Hệ thống thể chế, thiết chế văn hóa và công tác quản lý nhà nước về văn hóa từng bước được tăng cường.",
-        "Xây dựng môi trường văn hoá lành mạnh, phù hợp bối cảnh KTTT định hướng XHCN.",
-        "Xây dựng văn hoá trong chính trị và kinh tế..."
+        "Xây dựng môi trường văn hoá lành mạnh, phù hợp với bối cảnh phát triển kinh tế thị trường định hướng xã hội chủ nghĩa và hội nhập quốc tế.",
+        "Xây dựng văn hoá trong chính trị và kinh tế; nâng cao chất lượng, hiệu quả hoạt động văn hóa; phát triển công nghiệp văn hoá đi đôi với xây dựng, hoàn thiện thị trường dịch vụ và sản phẩm văn hoá."
       ],
       "answer": 1,
       "figure": null,
@@ -920,10 +920,10 @@
       "topic": 0,
       "question": "Tìm điểm mới trong phương hướng đổi mới mô hình tăng trưởng và cơ cấu lại nền kinh tế của Đại hội XIII trong thời đại cách mạng 4.0:",
       "options": [
-        "Kết hợp hợp lý giữa tăng trưởng theo chiều rộng với chiều sâu...",
+        "Kết hợp hợp lý giữa tăng trưởng theo chiều rộng với chiều sâu, lấy tăng trưởng theo chiều sâu là hướng chủ đạo",
         "Kết hợp hài hòa mục tiêu trước mắt và mục tiêu lâu dài.",
-        "Phát huy vai trò quyết định của nội lực...",
-        "Cải thiện môi trường đầu tư, kinh doanh, thúc đẩy khởi nghiệp sáng tạo... ứng dụng mạnh mẽ các thành tựu của khoa học và công nghệ, nhất là cuộc CM công nghiệp lần thứ tư."
+        "Phát huy vai trò quyết định của nội lực, đồng thời thu hút và sử dụng có hiệu quả các nguồn lực bên ngoài.",
+        "Cải thiện môi trường đầu tư, kinh doanh, thúc đẩy khởi nghiệp sáng tạo, phát triển các ngành, lĩnh vực, các doanh nghiệp trên nền tảng ứng dụng mạnh mẽ các thành tựu của khoa học và công nghệ, nhất là cuộc cách mạng công nghiệp lần thứ tư."
       ],
       "answer": 3,
       "figure": null,
@@ -934,9 +934,9 @@
       "topic": 0,
       "question": "Tìm đáp án không đúng trong đổi mới cơ cấu kinh tế của Đại hội XIII nhấn mạnh một số loại dịch vụ cần được ưu tiên phát triển:",
       "options": [
-        "Tập trung ưu tiên phát triển dịch vụ du lịch, thương mại, viễn thông, CNTT.",
-        "Tập trung ưu tiên phát triển dịch vụ du lịch, thương mại, viễn thông, CNTT và nông nghiệp",
-        "Phát triển dịch vụ vận tải, lô-gi-stíc, dịch vụ kỹ thuật...",
+        "Tập trung ưu tiên phát triển dịch vụ du lịch, thương mại, viễn thông, công nghệ - thông tin.",
+        "Tập trung ưu tiên phát triển dịch vụ du lịch, thương mại, viễn thông, công nghệ - thông tin và nông nghiệp",
+        "Phát triển dịch vụ vận tải, lô-gi-stíc, dịch vụ kỹ thuật, dịch vụ tư vấn pháp lý...",
         "Phát triển dịch vụ công nghiệp."
       ],
       "answer": 1,
@@ -963,7 +963,7 @@
       "question": "Tìm đáp án sai so với mục tiêu của Đại hội XII về đổi mới mô hình tăng trưởng kinh tế nước ta:",
       "options": [
         "Phát triển kinh tế gắn liền với đảm bảo quốc phòng, an ninh",
-        "Phát triển kinh tế gắn liền với phát triển văn hóa, tiến bộ công bằng XH",
+        "Phát triển kinh tế gắn liền với phát triển văn hóa, tiến bộ công bằng xã hội",
         "Phát triển kinh tế gắn liền với bảo vệ môi trường",
         "Chú trọng phát triển chiều rộng"
       ],
@@ -991,9 +991,9 @@
       "question": "Nhận thức nào dưới đây của Đảng về kinh tế thị trường định hướng xã hội chủ nghĩa trước đổi mới:",
       "options": [
         "Coi kinh tế thị trường là cái riêng có của chủ nghĩa tư bản, không phải là thành tựu của văn minh chung nhân loại.",
-        "Phát triển nền kinh tế thị trường ĐH XHCN là mô hình phát triển tổng quát...",
-        "Đã thừa nhận có thể và cần thiết sử dụng kinh tế thị trường để xây dựng CNXH.",
-        "Gắn nền kinh tế thị trường của nước ta với quá trình toàn cầu hóa..."
+        "Phát triển nền kinh tế thị trường định hướng xã hội chủ nghĩa là mô hình phát triển tổng quát của nước ta trong thời kỳ quá độ lên chủ nghĩa xã hội.",
+        "Đã thừa nhận có thể và cần thiết sử dụng kinh tế thị trường để xây dựng chủ nghĩa xã hội ở nước ta.",
+        "Gắn nền kinh tế thị trường của nước ta với quá trình toàn cầu hóa, hội nhập quốc tế, tham gia sâu rộng vào mạng sản xuất và chuỗi cung ứng toàn cầu."
       ],
       "answer": 0,
       "figure": null,
@@ -1007,7 +1007,7 @@
         "Do chịu nhiều ảnh hưởng các quan điểm quốc tế của Liên Xô.",
         "Do tư tưởng chủ quan, say sưa với thắng lợi sau giải phóng miền Nam.",
         "Do phân tích đúng và kịp thời tình hình thế giới",
-        "Do không nhận thức được xu thế chuyển từ đối đầu sang hòa hoãn..."
+        "Do không nhận thức được xu thế chuyển từ đối đầu sang hòa hoãn, chạy đua phát triển kinh tế của các nước trên thế giới."
       ],
       "answer": 2,
       "figure": null,
@@ -1016,11 +1016,11 @@
     {
       "num": 73,
       "topic": 1,
-      "question": "Đáp án nào giải thích đúng với quan niệm về độc lập, tự chủ trong đường lối đối ngoại của Đảng ta:",
+      "question": "Đáp án nào dưới đây giải thích đúng với quan niệm về độc lập, tự chủ trong đường lối đối ngoại của Đảng ta:",
       "options": [
-        "Đối ngoại độc lập là không phụ thuộc vào đường lối đối ngoại của các nước khác, tự chủ là không để đường lối đối ngoại của nước khác chi phối...",
+        "Đối ngoại độc lập là không phụ thuộc vào đường lối đối ngoại của các nước khác, tự chủ là không để đường lối đối ngoại của nước khác chi phối đường lối đối ngoại của nước mình.",
         "Đối ngoại độc lập, tự chủ là không đối đầu, không gây chiến tranh",
-        "Đối ngoại độc lập, tự chủ là triển khai hoạt động đối ngoại trên nhiều mặt...",
+        "Đối ngoại độc lập, tự chủ là triển khai hoạt động đối ngoại trên nhiều mặt, nhiều phương diện, thiết lập quan hệ với nhiều nhóm nước, nhiều quốc gia, khu vực.",
         "Đối ngoại độc lập, tự chủ là tăng cường ngoại giao nhân dân."
       ],
       "answer": 0,
@@ -1030,12 +1030,12 @@
     {
       "num": 74,
       "topic": 1,
-      "question": "Đáp án nào giải thích đúng với quan niệm về đa dạng hóa, đa phương hóa trong đường lối đối ngoại của Đảng ta:",
+      "question": "Đáp án nào dưới đây giải thích đúng với quan niệm về đa dạng hóa, đa phương hóa trong đường lối đối ngoại của Đảng ta:",
       "options": [
-        "Đa phương hoá... là đưa ra những quyết định không rơi vào thế bị động.",
-        "Đa phương hoá, đa dạng hoá... là triển khai hoạt động đối ngoại trên nhiều mặt, nhiều phương diện, thiết lập quan hệ với nhiều nhóm nước, nhiều quốc gia, khu vực.",
-        "Đa phương hoá... là không đối đầu, không gây chiến tranh.",
-        "Đa phương hoá... là không phụ thuộc vào đường lối đối ngoại của các nước khác."
+        "Đa phương hoá, đa dạng hoá các quan hệ đối ngoại là đưa ra những quyết định về đường lối, chính sách không rơi vào thế bị động.",
+        "Đa phương hoá, đa dạng hoá các quan hệ đối ngoại là triển khai hoạt động đối ngoại trên nhiều mặt, nhiều phương diện, thiết lập quan hệ với nhiều nhóm nước, nhiều quốc gia, khu vực.",
+        "Đa phương hoá, đa dạng hoá các quan hệ đối ngoại là không đối đầu, không gây chiến tranh.",
+        "Đa phương hoá, đa dạng hoá các quan hệ đối ngoại là không phụ thuộc vào đường lối đối ngoại của các nước khác, không để đường lối đối ngoại của nước khác chi phối đường lối đối ngoại của nước mình."
       ],
       "answer": 1,
       "figure": null,
@@ -1044,12 +1044,12 @@
     {
       "num": 75,
       "topic": 1,
-      "question": "Đáp án nào giải thích đúng với quan niệm về đường lối đối ngoại vì hoà bình, hợp tác và phát triển mà Đại hội XII nêu ra:",
+      "question": "Đáp án nào dưới đây giải thích đúng với quan niệm về đường lối đối ngoại vì hoà bình, hợp tác và phát triển mà Đại hội XII nêu ra:",
       "options": [
-        "Là không đối đầu, không gây chiến tranh mà là tăng cường hợp tác, cùng nhau xây dựng, cùng nhau phát triển.",
-        "Là không phụ thuộc vào đường lối đối ngoại của các nước khác...",
-        "Là đưa ra những quyết định về đường lối không rơi vào thế bị động.",
-        "Là triển khai hoạt động đối ngoại trên nhiều mặt, nhiều quốc gia."
+        "Đối ngoại vì hoà bình, hợp tác và phát triển là không đối đầu, không gây chiến tranh mà là tăng cường hợp tác, cùng nhau xây dựng, cùng nhau phát triển.",
+        "Đối ngoại vì hoà bình, hợp tác là không phụ thuộc vào đường lối đối ngoại của các nước khác, không để đường lối đối ngoại của nước khác chi phối đường lối đối ngoại của nước mình.",
+        "Đối ngoại vì hoà bình, hợp tác là đưa ra những quyết định về đường lối, chính sách không rơi vào thế bị động.",
+        "Đối ngoại vì hoà bình, hợp tác là triển khai hoạt động đối ngoại trên nhiều mặt, nhiều phương diện, thiết lập quan hệ với nhiều nhóm nước, nhiều quốc gia, khu vực."
       ],
       "answer": 0,
       "figure": null,
@@ -1061,9 +1061,9 @@
       "question": "Đáp án nào dưới đây viết đầy đủ nhất về chủ trương hội nhập toàn diện của Đảng ta:",
       "options": [
         "“Việt Nam sẵn sàng là bạn, đối tác tin cậy và là thành viên có trách nhiệm trong cộng đồng quốc tế, chủ động và tích cực hội nhập quốc tế”.",
-        "“Việt Nam muốn là bạn với tất cả các nước...”",
-        "“Việt Nam sẵn sàng là bạn, là đối tác tin cậy... chủ động hội nhập kinh tế quốc tế”.",
-        "“Đối với các nước dân chủ, Việt Nam sẵn sàng thực thi chính sách mở cửa...”"
+        "“Việt Nam muốn là bạn với tất cả các nước trong cộng đồng thế giới, phấn đấu vì hòa bình, độc lập và phát triển”.",
+        "“Việt Nam sẵn sàng là bạn, là đối tác tin cậy của các nước trong cộng đồng quốc tế, phấn đấu vì hòa bình, độc lập và phát triển, chủ động và tích cực hội nhập kinh tế quốc tế’’.",
+        "“Đối với các nước dân chủ, Việt Nam sẵn sàng thực thi chính sách mở cửa và hợp tác mọi lĩnh vực”."
       ],
       "answer": 0,
       "figure": null,
@@ -1100,12 +1100,12 @@
     {
       "num": 79,
       "topic": 1,
-      "question": "Nội dung nào là đổi mới quan trọng nhất trong các chủ trương chính sách của Đại hội Đảng lần thứ VI (1986):",
+      "question": "Nội dung nào dưới đây là đổi mới quan trọng nhất trong các chủ trương chính sách của Đại hội Đảng lần thứ VI (1986):",
       "options": [
         "Kiên quyết xóa bỏ cơ chế kế hoạch hóa tập trung quan liêu bao cấp.",
         "Ba chương trình kinh tế lớn: Lương thực - thực phẩm; hàng tiêu dùng; hàng xuất khẩu.",
-        "Chính sách đối ngoại dựa chủ yếu vào Liên Xô...",
-        "Lần đầu tiên, chính sách xã hội được đặt đúng tầm."
+        "Chính sách đối ngoại dựa chủ yếu vào Liên Xô và các nước xã hội chủ nghĩa.",
+        "Lần đầu tiên, chính sách xã hội và mối tương quan của nó với chính sách kinh tế được đặt đúng tầm."
       ],
       "answer": 0,
       "figure": null,
@@ -1119,7 +1119,7 @@
         "Là nền kinh tế hiện vật.",
         "Là nền kinh tế quản lý theo kiểu tập trung, quan liêu bao cấp.",
         "Là nền kinh tế thị trường tư bản chủ nghĩa.",
-        "Kinh tế thị trường là nền kinh tế vận hành đầy đủ, đồng bộ theo các quy luật của KTTT, đồng thời bảo đảm định hướng XHCN phù hợp với từng giai đoạn..."
+        "Kinh tế thị trường là nền kinh tế vận hành đầy đủ, đồng bộ theo các quy luật của kinh tế thị trường, đồng thời bảo đảm định hướng xã hội chủ nghĩa phù hợp với từng giai đoạn phát triển của đất nước."
       ],
       "answer": 3,
       "figure": null,
@@ -1144,10 +1144,10 @@
       "topic": 1,
       "question": "Hạn chế, yếu kém nào sau đây chứng tỏ cơ chế kinh tế cũ vẫn chưa bị xóa bỏ hoàn toàn ở Việt Nam hiện nay:",
       "options": [
-        "Doanh nghiệp Nhà nước hoạt động kém hiệu quả...",
-        "Hiệu lực, hiệu quả quản lý nhà nước chưa cao...",
+        "Doanh nghiệp Nhà nước hoạt động kém hiệu quả, chưa thể hiện là vai trò nòng cốt của nền kinh tế.",
+        "Hiệu lực, hiệu quả quản lý nhà nước chưa cao, kỷ luật, kỷ cương không nghiêm.",
         "Vẫn còn tình trạng bao cấp, xin - cho trong nhiều kĩnh vực quản lý.",
-        "Trình độ phát triển của các loại thị trường còn thấp..."
+        "Trình độ phát triển của các loại thị trường còn thấp, vận hành chưa đồng bộ."
       ],
       "answer": 2,
       "figure": null,
@@ -1158,10 +1158,10 @@
       "topic": 1,
       "question": "Tìm đáp án có nội dung sai?",
       "options": [
-        "Giai đoạn 1955-1957 thực hiện kinh tế thị trường với nền kinh tế nhiều thành phần...",
+        "Giai đoạn 1955-1957 thực hiện kinh tế thị trường với nền kinh tế nhiều thành phần, duy trì kinh tế tư nhân và cơ chế thị trường.",
         "Giai đoạn 1958 – 1975, thực hiện mô hình kinh tế kế hoạch hóa tập trung quan liêu bao cấp ở miền Nam.",
-        "Giai đoạn 1975 – 1985, thực hiện kế hoạch hóa tập trung trên quy mô cả nước.",
-        "Giai đoạn 1986 – nay, thực hiện KTTT định hướng XHCN."
+        "Giai đoạn 1975 – 1985, thực hiện mô hình kinh tế kế hoạch hóa tập trung trên quy mô cả nước.",
+        "Giai đoạn 1986 – nay, thực hiện mô hình kinh tế thị trường định hướng xã hội chủ nghĩa."
       ],
       "answer": 1,
       "figure": null,
@@ -1172,10 +1172,10 @@
       "topic": 1,
       "question": "Nội dung nào dưới đây trong Cương lĩnh chính trị đầu tiên của Đảng xác định đường lối tổng quát của cách mạng Việt Nam:",
       "options": [
-        "Đường lối của cách mạng Việt Nam là làm tư sản dân quyền CM và thổ địa CM để đi tới xã hội cộng sản.",
-        "Nhiệm vụ cách mạng bao gồm cả 2 nội dung... nổi lên hàng đầu là nhiệm vụ chống đế quốc.",
-        "Đảng có nhiệm vụ tập hợp giai cấp công nhân...",
-        "Cương lĩnh khẳng định lãnh đạo cách mạng là giai cấp vô sản..."
+        "Đường lối của cách mạng Việt Nam là làm tư sản dân quyền cách mạng và thổ địa cách mạng để đi tới xã hội cộng sản.",
+        "Nhiệm vụ cách mạng bao gồm cả 2 nội dung: Dân tộc và dân chủ, chống đế quốc và chống phong kiến, song nổi lên hàng đầu là nhiệm vụ chống để quốc.",
+        "Đảng có nhiệm vụ tập hợp giai cấp công nhân, nông dân và phân hóa, lôi kéo các giai cấp, tầng lớp khác trong xã hội về phía cách mạng.",
+        "Cương lĩnh khẳng định lãnh đạo cách mạng là giai cấp vô sản, thông qua chính Đảng là Đảng Cộng sản Việt Nam."
       ],
       "answer": 0,
       "figure": null,
@@ -1186,8 +1186,8 @@
       "topic": 1,
       "question": "Luận điểm nào sau đây bị viết sai về đặc trưng nhà nước của Nhà nước pháp quyền xã hội chủ nghĩa ở Việt Nam:",
       "options": [
-        "Là nhà nước của dân, do dân và vì dân...",
-        "Quyền lực nhà nước là thống nhất, không có sự phân công rành mạch và phối hợp chặt chẽ giữa các cơ quan nhà nước...",
+        "Là nhà nước của dân, do dân và vì dân, tất cả quyền lực nhà nước thuộc về nhân dân.",
+        "Quyền lực nhà nước là thống nhất, không có sự phân công rành mạch và phối hợp chặt chẽ giữa các cơ quan nhà nước trong thực hiện các quyền lập pháp, hành pháp và tư pháp.",
         "Nhà nước được tổ chức và hoạt động trong khuôn khổ Hiến pháp và pháp luật.",
         "Nhà nước tôn trọng và bảo vệ quyền con người, quyền công dân."
       ],
@@ -1198,7 +1198,7 @@
     {
       "num": 86,
       "topic": 1,
-      "question": "Đại hội lần thứ mấy của Đảng đã đề ra các định hướng lớn để từng bước ra khỏi khủng hoảng kinh tế - xã hội nghiêm trọng?",
+      "question": "Đại hội lần thứ mấy của Đảng cộng sản Việt Nam đã đề ra các định hướng lớn để từng bước ra khỏi khủng hoảng kinh tế - xã hội nghiêm trọng kéo dài nhiều năm?",
       "options": [
         "Đại hội Đảng toàn quốc lần thứ V (1981)",
         "Đại hội Đảng toàn quốc lần thứ VI (1986)",
@@ -1214,9 +1214,9 @@
       "topic": 1,
       "question": "Nội dung nào dưới đây không đúng với thực trạng thể chế kinh tế thị trường ở nước ta hiện nay:",
       "options": [
-        "Hệ thống pháp luật chưa hoàn chỉnh và đồng bộ...",
-        "Thể chế kinh tế thị trường ĐH XHCN còn hạn chế...",
-        "Quyền tự do kinh doanh chưa được tôn trọng đầy đủ, môi trường không thật sự thông thoáng.",
+        "Hệ thống pháp luật, cơ chế, chính sách chưa hoàn chỉnh và đồng bộ, chất lượng không cao, chưa đáp ứng được yêu cầu đổi mới mô hình tăng trưởng.",
+        "Thể chế kinh tế thị trường định hướng xã hội chủ nghĩa còn hạn chế, chưa tạo được đột phá lớn trong huy động, phân bổ và sử dụng hiệu quả các nguồn lực phát triển.",
+        "Quyền tự do kinh doanh chưa được tôn trọng đầy đủ, môi trường đầu tư, kinh doanh không thật sự thông thoáng.",
         "Môi trường đầu tư kinh doanh đã bảo đảm tốt cạnh tranh lành mạnh, bình đẳng giữa các thành phần kinh tế."
       ],
       "answer": 3,
@@ -1254,7 +1254,7 @@
     {
       "num": 90,
       "topic": 1,
-      "question": "Nội dung nào dưới đây không có trong các định hướng lớn để từng bước ra khỏi khủng hoảng được nêu tại Đại hội VI (1986):",
+      "question": "Nội dung nào dưới đây không có trong các định hướng lớn để từng bước ra khỏi khủng hoảng kinh tế - xã hội được nêu trong văn kiện Đại hội VI (1986):",
       "options": [
         "Định hướng quyết tâm chính trị.",
         "Định hướng đổi mới tư duy chính trị.",
@@ -1282,7 +1282,7 @@
     {
       "num": 92,
       "topic": 1,
-      "question": "Đáp án nào dưới đây viết sai về định hướng đổi mới tư duy chính trị được Đại hội VI (1986 ) tổng kết:",
+      "question": "Đáp án nào dưới đây viết sai về định đướng đổi mới tư duy chính trị được Đại hội VI (1986 ) tổng kết:",
       "options": [
         "Nhìn thẳng vào sự thật, đánh giá đúng sự thật, nói rõ sự thật",
         "Xuất phát từ thực tế, tôn trọng và hành động theo quy luật khách quan",
@@ -1296,7 +1296,7 @@
     {
       "num": 93,
       "topic": 1,
-      "question": "Nền kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam hiện nay có nhiều hình thức sở hữu. Tìm đáp án đúng và đầy đủ nhất:",
+      "question": "Nền kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam hiện nay có nhiều hình thức sở hữu. Tìm đáp án đúng và đầy đủ nhất trong các đáp án sau đây:",
       "options": [
         "Sở hữu toàn dân, sở hữu tập thể.",
         "Sở hữu tư nhân, sở hữu tập thể.",
@@ -1310,12 +1310,12 @@
     {
       "num": 94,
       "topic": 1,
-      "question": "Nền kinh tế thị trường ĐH XHCN ở Việt Nam hiện nay có nhiều thành phần kinh tế. Tìm đáp án đúng và đầy đủ nhất?",
+      "question": "Nền kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam hiện nay có nhiều thành phần kinh tế. Tìm đáp án đúng và đầy đủ nhất?",
       "options": [
         "Kinh tế nhà nước, kinh tế tập thể, kinh tế tư nhân, kinh tế cá thể.",
-        "Kinh tế nhà nước, kinh tế tư nhân, kinh tế có vốn đầu tư nước ngoài.",
-        "Kinh tế tư nhân, kinh tế tập thể, kinh tế có vốn đầu tư NN.",
-        "Kinh tế nhà nước, kinh tế tập thể, kinh tế tư nhân, kinh tế có vốn ĐT nước ngoài."
+        "Kinh tế nhà nước, kinh tế tư nhân, kinh tế có vồn đầu tư nước ngoài.",
+        "Kinh tế tư nhân, kinh tế tập thể, kinh tế có vốn đầu tư nước ngoài.",
+        "Kinh tế nhà nước, kinh tế tập thể, kinh tế tư nhân, kinh tế có vốn đầu tư nước ngoài."
       ],
       "answer": 3,
       "figure": null,
@@ -1352,7 +1352,7 @@
     {
       "num": 97,
       "topic": 1,
-      "question": "Tính chất nào dưới đây của kinh tế thị trường khẳng định doanh nghiệp có quyền tự chủ trong hoạt động sản xuất kinh doanh:",
+      "question": "Tính chất nào dưới đây của kinh tế thị trưởng khẳng định doanh nghiệp có quyền tự chủ trong hoạt động sản xuất kinh doanh:",
       "options": [
         "Chủ thể thị trường phải độc lập.",
         "Giá cả cơ bản do cung cầu điều tiết.",
@@ -1410,8 +1410,8 @@
       "topic": 1,
       "question": "Nội dung nào dưới đây không đúng với nhận thức về nền kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam:",
       "options": [
-        "Là nền kinh tế vận hành đầy đủ, đồng bộ theo quy luật của KTTT.",
-        "Đồng thời bảo đảm định hướng XHCN phù hợp với từng giai đoạn...",
+        "Là nền kinh tề vận hành đầy đủ, đồng bộ theo các quy luật của kinh tế thị trường.",
+        "Đồng thời bảo đảm định hướng xã hôi chủ nghĩa phù hợp với từng giai đoạn phát triển của đất nước.",
         "Là nền kinh tế do nhà nước quản lý bằng mệnh lệnh hành chính.",
         "Đó là nền kinh tế thị trường hiện đại và hội nhập quốc tế."
       ],
@@ -1422,12 +1422,12 @@
     {
       "num": 102,
       "topic": 1,
-      "question": "Các đáp án sau đây viết về các thành tố trong hệ thống chính trị ở VN. Đáp án nào có điểm viết sai?",
+      "question": "Các đáp án sau đây viết về các thành tố trong hệ thống chính trị ở Việt Nam hiện nay. Đáp án nào có điểm viết sai?",
       "options": [
         "Đảng Cộng sản Việt Nam",
         "Nhà nước pháp quyền xã hội chủ nghĩa",
         "Mặt trận Tổ quốc Việt Nam",
-        "Các tổ chức CT-XH: Đoàn Thanh niên, Hội Phụ nữ, Hội Nông dân, Tổng LĐLĐ, Hội người mù VN."
+        "Các tổ chức chính trị - xã hội: Đoàn Thanh niên, Hội Phụ nữ, Hội Nông dân, Tổng Liên đoàn Lao động Việt Nam, Hội người mù Việt Nam."
       ],
       "answer": 3,
       "figure": null,
@@ -1440,8 +1440,8 @@
       "options": [
         "Các nước nghèo ngày càng có vai trò lớn trong toàn cầu hóa kinh tế.",
         "Quá trình quốc tế hóa sản xuất và sự phân công lao động diễn ra ngày càng sâu rộng.",
-        "Việc tham gia vào mạng sản xuất... đã trở thành yêu cầu đối với các nền kinh tế.",
-        "Các nền kinh tế ngày càng tùy thuộc lẫn nhau..."
+        "Việc tham gia vào mạng sản xuất, chuỗi cung ứng toàn cầu đã trở thành yêu cầu đối với các nền kinh tế.",
+        "Các nền kinh tế ngày càng tùy thuộc lẫn nhau, cạnh tranh và hợp tác giữa các nước ngày càng trở thành phổ biến."
       ],
       "answer": 0,
       "figure": null,
@@ -1452,10 +1452,10 @@
       "topic": 1,
       "question": "Tìm đáp án lạc đề so với mục tiêu phát triển văn hóa, con người Việt Nam được Đại hội XII nêu ra?",
       "options": [
-        "Xây dựng nền văn hóa và con người Việt Nam phát triển toàn diện...",
+        "Xây dựng nền văn hóa và con người Việt Nam phát triển toàn diện, hướng đến Chân – Thiện – Mỹ.",
         "Gắn kết chặt chẽ chính sách kinh tế với chính sách xã hội",
-        "Xây dựng nền văn hóa và con người Việt Nam thấm nhuần tinh thần dân tộc...",
-        "Xây dựng nền văn hóa thực sự trở thành nền tảng tinh thần vững chắc..."
+        "Xây dựng nền văn hóa và con người Việt Nam thấm nhuần tinh thần dân tộc, nhân văn, dân chủ và khoa học.",
+        "Xây dựng nền văn hóa thực sự trở thành nền tảng tinh thần vững chắc của xã hội, là sức mạnh nội sinh quan trọng đảm bảo sự phát triển bền vững."
       ],
       "answer": 1,
       "figure": null,
@@ -1464,10 +1464,10 @@
     {
       "num": 105,
       "topic": 1,
-      "question": "Tìm đáp án khái quát nhất làm căn cứ để xác định nước ta không đạt mục tiêu CNH, HĐH vào năm 2020?",
+      "question": "Tìm đáp án khái quát nhất làm căn cứ để xác định nước ta không đạt mục tiêu công nghiệp hóa, hiện đại hóa vào năm 2020 như mong muốn?",
       "options": [
         "Nhiều chỉ tiêu, tiêu chí đến năm 2020 đưa nước ta trở thành nước công nghiệp theo hướng hiện đại không đạt được.",
-        "GDP bình quân đầu người mới chỉ đạt 3200 – 3500 USD (tiêu chí là 5000)",
+        "GDP bình quân đầu người mới chỉ đạt 3200 – 3500 USD/người/ năm (tiêu chí nước công nghiệp là 5000 USD/ người/ năm",
         "Tỷ trọng công nghiệp chế tạo đạt 15% (tiêu chí trên 20%)",
         "Tỷ trọng nông nghiệp trong GDP dự kiến đạt 15% (tiêu chí dưới 10%)"
       ],
@@ -1483,7 +1483,7 @@
         "Công nghiệp hóa gắn liền hiện đại hóa, phát triển kinh tế tri thức.",
         "Công nghiệp hóa, hiện đại hóa gắn liền kinh tế thị trường và hội nhập quốc tế.",
         "Công nghiệp hóa, hiện đại hóa không gắn với phát triển công nghiệp phụ trợ.",
-        "Công nghiệp hóa, hiện đại hóa ưu tiên các sản phẩm có khả năng tham gia mạng SX toàn cầu."
+        "Công nghiệp hóa, hiện đại hóa ưu tiên các sản phẩm có khả năng tham gia vào mạng sản xuất và chuỗi giá trị toàn cầu."
       ],
       "answer": 2,
       "figure": null,
@@ -1494,10 +1494,10 @@
       "topic": 1,
       "question": "Luận điểm nào sau đây sai với quan điểm của Đại hội XII về nội dung đổi mới mô hình tăng trưởng:",
       "options": [
-        "Đổi mới mô hình tăng trưởng chuyển từ dựa vào xuất khẩu và vốn đầu tư sang dựa cả vốn ĐT, xuất khẩu và thị trường trong nước.",
-        "Phát huy vai trò quyết định của nội lực, đồng thời thu hút... nguồn lực bên ngoài.",
-        "Phát huy đầy đủ, đúng đắn, vai trò chủ đạo của DNNN và kinh tế tập thể, song coi nhẹ vai trò cuả kinh tế tư nhân.",
-        "Thực hiện phương thức quản lý nhà nước kiến tạo phát triển..."
+        "Đổi mới mô hình tăng trưởng chuyển từ chủ yếu dựa vào xuất khẩu và vốn đầu tư sang phát triển đồng thời dựa cả vốn đầu tư, xuất khẩu và thị trường trong nước.",
+        "Phát huy vai trò quyết định của nội lực, đồng thời thu hút, sử dụng có hiệu quả các nguồn lực bên ngoài.",
+        "Phát huy đầy đủ, đúng đắn, vai trò chủ đạo của doanh nghiệp nhà nước và kinh tế tập thể, song coi nhẹ vai trò cuả kinh tế tư nhân.",
+        "Thực hiện phương thức quản lý, quản trị nhà nước kiến tạo phát triển, đẩy mạnh ứng dụng tiến bộ khoa hoc – công nghệ để nâng cao năng suất lao động."
       ],
       "answer": 2,
       "figure": null,
@@ -1508,10 +1508,10 @@
       "topic": 1,
       "question": "Nội dung nào sau đây sai với quan điểm của Đảng về quản lý phát triển xã hội:",
       "options": [
-        "Nhận thức sâu sắc vị trí, tầm quan trọng của phát triển xã hội bền vững...",
+        "Nhận thức sâu sắc vị trí, tầm quan trọng của phát triển xã hội bền vững và quản lý phát triển xã hội đối với sự nghiệp xây dựng, bảo vệ Tổ quốc.",
         "Thực hiện chính sách kinh tế không gắn chặt chẽ với chính sách xã hội.",
-        "Giải quyết tốt lao động, việc làm, tiếp tục hoàn thiện chính sách an sinh xã hội...",
-        "Thực hiện tốt chiến lược dân số, gia đình..."
+        "Giải quyết tốt lao động, việc làm, tiếp tục hoàn thiện chính sách an sinh xã hội phù hợp với quá trình phát triển kinh tế - xã hội.",
+        "Thực hiện tốt chiến lược dân số, gia đình, chương trình hành động vì trẻ em, đầu tư nâng cao chất lượng dân số, chỉ số phát triển con người."
       ],
       "answer": 1,
       "figure": null,
@@ -1520,7 +1520,7 @@
     {
       "num": 109,
       "topic": 1,
-      "question": "Luận điểm nào sau đây viết đúng về cơ sở kinh tế của Nhà nước pháp quyền XHCN Việt Nam:",
+      "question": "Luận điểm nào sau đây viết đúng về cơ sở kinh tế của Nhà nước pháp quyền xã hội chủ nghĩa Việt Nam:",
       "options": [
         "Là nền kinh tế thị trường tự do",
         "Là nền kinh tế thị trường Xã hội chủ nghĩa",
@@ -1534,7 +1534,7 @@
     {
       "num": 110,
       "topic": 1,
-      "question": "Nhiệm vụ tổng quát của quản lý, phát triển xã hội được Đại hội XII (2016) nêu ra là gì?",
+      "question": "Nhiệm vụ tổng quát của quản lý xã, phát triển xã hội được Đại hội XII (2016) nếu ra là gì?",
       "options": [
         "Phát triển kinh tế, đưa Việt Nam thoát khỏi tình trạng tụt hậu.",
         "Vì con người, phục vụ con người cá nhân và cộng đồng, đem lại hạnh phúc thực sự cho con người.",
@@ -1551,9 +1551,9 @@
       "question": "Tìm điểm mới trong thành tố của chủ đề Đại hội XIII (1/2021) về xây dựng hệ thống chính trị?",
       "options": [
         "Tăng cường xây dựng, chỉnh đốn Đảng và hệ thống chính trị trong sạch, vững mạnh.",
-        "Phát huy ý chí, khát vọng, sức mạnh đại đoàn kết toàn dân tộc...",
+        "Phát huy ý chí, khát vọng, sức mạnh đại đoàn kết toàn dân tộc kết hợp với sức mạnh thời đại.",
         "Đẩy mạnh đổi mới sáng tạo, phát triển nhanh và bền vững đất nước.",
-        "Bảo vệ vững chắc Tổ quốc, giữ vững môi trường hòa bình..."
+        "Bảo vệ vững chắc Tổ quốc, giữ vững môi trường hòa bình, ổn định, phấn đấu đến giữa thế kỷ XXI nước ta trở thành nước phát triển, theo định hướng xã hội chủ nghĩa"
       ],
       "answer": 0,
       "figure": null,
@@ -1565,8 +1565,8 @@
       "question": "Tìm điểm mới trong thành tố của chủ đề Đại hội XIII (1/2021) về các động lực xây dựng đất nước?",
       "options": [
         "Đẩy mạnh đổi mới sáng tạo, phát triển nhanh và bền vững đất nước.",
-        "Bảo vệ vững chắc Tổ quốc...",
-        "Tăng cường xây dựng, chỉnh đốn Đảng...",
+        "Bảo vệ vững chắc Tổ quốc, giữ vững môi trường hòa bình, ổn định, phấn đấu đến giữa thế kỷ XXI nước ta trở thành nước phát triển, theo định hướng xã hội chủ nghĩa",
+        "Tăng cường xây dựng, chỉnh đốn Đảng và hệ thống chính trị trong sạch, vững mạnh.",
         "Phát huy ý chí, khát vọng, sức mạnh đại đoàn kết toàn dân tộc kết hợp với sức mạnh thời đại."
       ],
       "answer": 3,
@@ -1578,10 +1578,10 @@
       "topic": 1,
       "question": "Tìm điểm mới trong thành tố của chủ đề Đại hội XIII (1/2021) phản ánh phương thức phát triển đất nước?",
       "options": [
-        "Bảo vệ vững chắc Tổ quốc...",
+        "Bảo vệ vững chắc Tổ quốc, giữ vững môi trường hòa bình, ổn định, phấn đấu đến giữa thế kỷ XXI nước ta trở thành nước phát triển, theo định hướng xã hội chủ nghĩa",
         "Đẩy mạnh đổi mới sáng tạo, phát triển nhanh và bền vững đất nước.",
-        "Tăng cường xây dựng, chỉnh đốn Đảng...",
-        "Phát huy ý chí, khát vọng..."
+        "Tăng cường xây dựng, chỉnh đốn Đảng và hệ thống chính trị trong sạch, vững mạnh.",
+        "Phát huy ý chí, khát vọng, sức mạnh đại đoàn kết toàn dân tộc kết hợp với sức mạnh thời đại."
       ],
       "answer": 1,
       "figure": null,
@@ -1592,10 +1592,10 @@
       "topic": 1,
       "question": "Tìm điểm mới trong thành tố của chủ đề Đại hội XIII (1/2021) khẳng định mục tiêu phát triển đất nước?",
       "options": [
-        "Bảo vệ vững chắc Tổ quốc, giữ vững môi trường hòa bình, ổn định, phấn đấu đến giữa thế kỷ XXI nước ta trở thành nước phát triển, theo định hướng XHCN",
-        "Đẩy mạnh đổi mới sáng tạo...",
-        "Tăng cường xây dựng, chỉnh đốn Đảng...",
-        "Phát huy ý chí, khát vọng..."
+        "Bảo vệ vững chắc Tổ quốc, giữ vững môi trường hòa bình, ổn định, phấn đấu đến giữa thế kỷ XXI nước ta trở thành nước phát triển, theo định hướng xã hội chủ nghĩa",
+        "Đẩy mạnh đổi mới sáng tạo, phát triển nhanh và bền vững đất nước.",
+        "Tăng cường xây dựng, chỉnh đốn Đảng và hệ thống chính trị trong sạch, vững mạnh.",
+        "Phát huy ý chí, khát vọng, sức mạnh đại đoàn kết toàn dân tộc kết hợp với sức mạnh thời đại."
       ],
       "answer": 0,
       "figure": null,
@@ -1607,7 +1607,7 @@
       "question": "Tìm đáp án nào dưới đây không đúng với phương hướng sớm đưa nước ta trở thành nước công nghiệp theo hướng hiện đại của Đại hội XII:",
       "options": [
         "Tham gia sâu rộng vào mạng sản xuất và chuỗi giá trị toàn cầu",
-        "Chú trọng công nghiệp hóa, hiện đại hóa nông nghiệp, nông thôn...",
+        "Chú trọng công nghiệp hóa, hiện đại hóa nông nghiệp, nông thôn phát triển nhanh, bền vững",
         "Ứng dụng có hiệu quả những thành tựu của cuộc cách mạng 4.0",
         "Ưu tiên phát triển nông nghiệp truyền thống."
       ],
@@ -1618,7 +1618,7 @@
     {
       "num": 116,
       "topic": 1,
-      "question": "Tìm đáp án sai khi đánh giá về nguyên nhân nước ta không đạt mục tiêu công nghiệp hóa, hiện đại hóa (2020):",
+      "question": "Tìm đáp án sai khi đánh giá về nguyên nhân nước ta không đạt mục tiêu công nghiệp hóa, hiện đại hóa:",
       "options": [
         "Các ngành nền tảng và công nghiệp hỗ trợ quy hoạch thiếu chiến lược",
         "Chưa xác định rõ những ngành, lĩnh vực trọng tâm",
@@ -1648,10 +1648,10 @@
       "topic": 1,
       "question": "Tìm đáp án không đúng với phương hướng, nhiệm vụ của Đảng về quản lý phát triển xã hội, thực hiện tiến bộ và công bằng xã hội?",
       "options": [
-        "Chú trọng xây dựng, thực hiện các chính sách phù hợp với các giai tầng trong xã hội.",
-        "Gắn kết chặt chẽ chính sách kinh tế với chính sách xã hội...",
-        "Bảo đảm để nhân dân được hưởng thụ ngày một tốt hơn...",
-        "Thực hiện có hiệu quả nhiều chính sách đối với người cao tuổi, khuyết tật..."
+        "Chú trong xây dựng, thực hiện các chính sách phù hợp với các giai tầng trong xã hội.",
+        "Gắn kết chặt chẽ chính sách kinh tế với chính sách xã hội, phát triển kinh tế với nâng cao chất lượng cuộc sống của nhân dân.",
+        "Bảo đảm để nhân dân được hưởng thụ ngày một tốt hơn thành quả của công cuộc đổi mới, xây dựng và phát triển đất nước.",
+        "Thực hiện có hiệu quả nhiều chính sách đối với người cao tuổi, người khuyết tật, trẻ em, phụ nữ, đồng bào dân tộc thiểu số ở vùng cao, vùng sâu, vùng xa."
       ],
       "answer": 3,
       "figure": null,
@@ -1663,9 +1663,9 @@
       "question": "Nội dung nào dưới đây thuộc về phương hướng, nhiệm vụ của Đảng về quản lý phát triển xã hội, thực hiện tiến bộ và công bằng xã hội?",
       "options": [
         "Gắn kết chặt chẽ chính sách kinh tế với chính sách xã hội, phát triển kinh tế với nâng cao chất lượng cuộc sống của nhân dân.",
-        "Phát triển các lĩnh vực thiếu đồng bộ, thiếu bền vững...",
-        "Giảm nghèo chưa bền vững, chênh lệch giàu - nghèo...",
-        "Một bộ phận nhân dân chưa được thụ hưởng đầy đủ..."
+        "Phát triển các lĩnh vực thiếu đồng bộ, thiếu bền vững cả về kinh tế, văn hóa, xã hội và môi trường.",
+        "Giảm nghèo chưa bền vững, chênh lệch giàu - nghèo và bất bình đẳng có xu hướng gia tăng.",
+        "Một bộ phận nhân dân chưa được thụ hưởng đầy đủ, công bằng thành quả của công cuộc đổi mới."
       ],
       "answer": 0,
       "figure": null,
@@ -1674,12 +1674,12 @@
     {
       "num": 120,
       "topic": 1,
-      "question": "Tìm nội dung không đúng với những thành tựu đạt được trong quản lý phát triển xã hội ở VN sau hơn 30 năm đổi mới?",
+      "question": "Tìm nội dung không đúng với những thành tựu đạt được trong quản lý phát triển xã hội ở Việt Nam sau hơn 30 năm đổi mới?",
       "options": [
-        "Đảng và Nhà nước luôn quan tâm xây dựng, tổ chức thực hiện các chính sách an sinh xã hội...",
-        "Nhận thức của toàn xã hội về tăng trưởng KT đi đôi với tiến bộ CBXH được nâng lên.",
-        "Chú trọng xây dựng, thực hiện các chính sách phù hợp với các giai tầng trong xã hội.",
-        "Hệ thống luật pháp và chính sách được bổ sung nhằm điều tiết các quan hệ XH."
+        "Đảng và Nhà nước luôn quan tâm xây dựng, tổ chức thực hiện các chính sách an sinh xã hội, phúc lợi xã hội, dân tộc, tôn giáo để giải quyết các vấn đề xã hội.",
+        "Nhận thức của toàn xã hội về tăng trưởng kinh tế đi đôi với phát triển văn hóa, thực hiện tiến bộ và công bằng xã hội được nâng lên.",
+        "Chú trong xây dựng, thực hiện các chính sách phù hợp với các giai tầng trong xã hội.",
+        "Hệ thống luật pháp và chính sách được bổ sung nhằm điều tiết các quan hệ xã hội."
       ],
       "answer": 2,
       "figure": null,
