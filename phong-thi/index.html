@@ -2169,6 +2169,7 @@
             </label>
           </div>
         </div>
+        <div id="create-empty-notice" class="status-box hidden" style="margin-bottom:10px;"></div>
         <button id="btn-create-room" class="btn-main" type="button">🚀 Tạo phòng thi ngay</button>
       </div>
 
@@ -2614,6 +2615,25 @@
     const res = await fetch("./data/manifest.json");
     manifest = await res.json();
     const subSel = document.getElementById("cfg-subject");
+    const scopeSel = document.getElementById("cfg-scope");
+    const btnCreate = document.getElementById("btn-create-room");
+    const emptyNotice = document.getElementById("create-empty-notice");
+    if (!Array.isArray(manifest) || manifest.length === 0) {
+      subSel.innerHTML = '<option value="">Chưa có bộ đề nào</option>';
+      subSel.disabled = true;
+      scopeSel.innerHTML = '<option value="">—</option>';
+      scopeSel.disabled = true;
+      if (btnCreate) btnCreate.disabled = true;
+      if (emptyNotice) {
+        emptyNotice.textContent = "📭 Hiện chưa có bộ đề bài tập nào trong hệ thống. Vui lòng thêm bài tập mới trước khi tạo phòng thi.";
+        emptyNotice.classList.remove("hidden");
+      }
+      return;
+    }
+    subSel.disabled = false;
+    scopeSel.disabled = false;
+    if (btnCreate) btnCreate.disabled = false;
+    if (emptyNotice) emptyNotice.classList.add("hidden");
     subSel.innerHTML = manifest.map((s) => `<option value="${escHtml(s.slug)}">${escHtml(s.icon + " " + s.shortName + " (" + s.total + " câu)")}</option>`).join("");
     populateScopeSelect();
   }
@@ -4443,6 +4463,7 @@
     }
 
     const meta = manifest.find((m) => m.slug === slug);
+    if (!meta) return;
     const scopeLabel = document.getElementById("cfg-scope").selectedOptions[0].textContent;
 
     cleanupTransport();

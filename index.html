@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
 <title>Ôn Tập Cuối Kỳ 1 — Kho Đề &amp; Phòng Thi Nhóm</title>
-<meta name="description" content="Kho ôn tập trắc nghiệm Cuối Kỳ 1 gồm 5 môn (955 câu) kèm 12 giao diện & nền động, tự động lưu bài làm dở và Phòng Thi Nhóm không giới hạn người.">
+<meta name="description" content="Kho ôn tập trắc nghiệm trực tuyến với 12 giao diện tùy biến và Phòng Thi Nhóm không giới hạn người.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ôn Tập Cuối Kỳ 1 — Kho Đề &amp; Phòng Thi Nhóm">
-<meta property="og:description" content="5 môn học (Toán, Photoshop, Pháp Luật Đại Cương, Tin Học 1, Lịch Sử Đảng — 955 câu), tự động lưu bài làm dở &amp; ghép Phòng Thi Nhóm không giới hạn người.">
+<meta property="og:description" content="Kho ôn tập trắc nghiệm trực tuyến với 12 giao diện tùy biến và Phòng Thi Nhóm không giới hạn người.">
 <meta property="og:image" content="./assets/og-preview.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%231b1f2a'/%3E%3Crect x='2' y='2' width='12' height='12' fill='%232f9e44'/%3E%3Crect x='7' y='4' width='2' height='2' fill='%23fcc419'/%3E%3Crect x='5' y='6' width='6' height='2' fill='%23fcc419'/%3E%3Crect x='7' y='8' width='2' height='2' fill='%23fcc419'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="./assets/pixel-fonts.css?v=2">
@@ -1288,7 +1288,7 @@
       <span>Ôn Thi Cuối Kỳ 1</span>
     </a>
     <div class="nav-actions">
-      <a class="nav-btn" href="#subjects">5 Môn học</a>
+      <a class="nav-btn" href="#subjects">Danh sách bài tập</a>
       <a class="nav-btn" href="./phong-thi/">Phòng Thi Nhóm</a>
       <button id="btn-ui-style" class="nav-btn" type="button" data-ui-style-toggle="1">🎨 Studio Sáng ▾</button>
       <button id="btn-portal-theme" class="nav-btn" type="button" aria-label="Đổi giao diện Sáng/Tối" aria-pressed="false">🌙 Tối</button>
@@ -1300,7 +1300,7 @@
   <!-- Showcase Hero -->
   <section class="hero-box">
     <div class="hero-copy">
-      <div class="hero-eyebrow">🎯 Cuối Kỳ 1 • 5 Môn Học • 955 Câu Chuẩn</div>
+      <div class="hero-eyebrow">🎯 Kho Ôn Tập Trắc Nghiệm • Đang cập nhật bài tập mới</div>
       <h1 class="portal-title">Kho Ôn Tập Trắc Nghiệm Cuối Kỳ 1</h1>
       <p class="portal-subtitle">
         Tự học kèm lưu bài làm dở tự động, 12 giao diện & nền động tùy biến theo mắt đọc và Phòng Thi Nhóm không giới hạn người dùng chung đề xáo trộn.
@@ -1317,11 +1317,11 @@
     <div class="prog-top-grid">
       <div class="prog-main-col">
         <div class="overview-head">
-          <span class="overview-label">Tiến độ toàn kỳ (5 môn)</span>
+          <span class="overview-label">Tiến độ toàn kỳ (0 môn)</span>
           <span id="overall-pct" class="overview-pct">0%</span>
         </div>
         <div class="xp-track"><div id="overall-fill" class="xp-fill"></div></div>
-        <div id="overall-text" style="margin-top:6px; font-size:12.5px; font-weight:700; color:var(--text-muted);">Đã thuộc 0/955 câu (0%)</div>
+        <div id="overall-text" style="margin-top:6px; font-size:12.5px; font-weight:700; color:var(--text-muted);">Đã thuộc 0/0 câu (0%)</div>
       </div>
       <div class="kpi-row">
         <div class="kpi-box"><span id="kpi-mastered" class="kpi-val" style="color:var(--green)">0</span><span class="kpi-cap">Đã thuộc</span></div>
@@ -1332,7 +1332,7 @@
 
     <div class="prog-tools-row">
       <div class="xp-backup-btns">
-        <button id="btn-toggle-breakdown" class="nav-btn" type="button" aria-expanded="false">📊 Chi tiết 5 môn ▾</button>
+        <button id="btn-toggle-breakdown" class="nav-btn" type="button" aria-expanded="false">📊 Chi tiết môn ▾</button>
         <button id="btn-export-xp" class="nav-btn" type="button">💾 Sao lưu XP</button>
         <button id="btn-import-xp" class="nav-btn" type="button">📂 Khôi phục XP</button>
         <input id="input-import-xp" class="hidden" type="file" accept="application/json,.json">
@@ -1350,197 +1350,20 @@
   <!-- Subjects Showcase + Category Filter -->
   <section id="subjects">
     <div class="sec-toolbar">
-      <h2 class="sec-title">📚 Chọn môn ôn tập (955 câu)</h2>
+      <h2 class="sec-title">📚 Danh sách bài tập (0 môn)</h2>
       <div class="filter-pills" role="group" aria-label="Lọc môn học">
-        <button type="button" class="filter-chip active" data-cat="all">Tất cả (5)</button>
-        <button type="button" class="filter-chip" data-cat="draft">Đang làm dở</button>
-        <button type="button" class="filter-chip" data-cat="tech">Toán &amp; Đồ họa</button>
-        <button type="button" class="filter-chip" data-cat="theory">Lý luận &amp; Tin học</button>
+        <button type="button" class="filter-chip active" data-cat="all">Tất cả (0)</button>
       </div>
     </div>
 
     <div class="cards-grid">
-      <article class="quiz-card" data-cat="tech" data-store-card="on_trr_2026_3bai_qz_progress_v1" style="--card-accent:#2563eb;">
-        <div>
-          <div class="card-head">
-            <div class="subject-icon-wrap">
-              <span class="px-icon-frame">
-                <svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 16 16" shape-rendering="crispEdges">
-                  <rect x="2" y="1" width="12" height="14" fill="#3b5bdb"/>
-                  <rect x="3" y="2" width="10" height="4" fill="#d0ebff"/>
-                  <rect x="4" y="7" width="2" height="2" fill="#fffdf5"/>
-                  <rect x="7" y="7" width="2" height="2" fill="#fffdf5"/>
-                  <rect x="10" y="7" width="2" height="2" fill="#fcc419"/>
-                  <rect x="4" y="10" width="2" height="2" fill="#fffdf5"/>
-                  <rect x="7" y="10" width="2" height="2" fill="#fffdf5"/>
-                  <rect x="10" y="10" width="2" height="4" fill="#40c057"/>
-                  <rect x="4" y="13" width="5" height="1" fill="#fffdf5"/>
-                </svg>
-              </span>
-              <span class="subject-tag">Cuối Kỳ 1 • Toán</span>
-            </div>
-            <span class="count-pill">350 câu</span>
-          </div>
-          <h3 class="card-title">Môn Toán — Ôn Toán Rời Rạc 2026</h3>
-          <p class="card-desc">
-            Gộp trọn 3 bài: Bài 1 Toán Rời Rạc (100) • Bài 2 Đồ Thị (100) • Bài 3 Đại Số (50) – Giải Tích (50) – Xác Suất Thống Kê (50).
-          </p>
-          <div class="card-prog-row">
-            <span class="progress-chip" data-store="on_trr_2026_3bai_qz_progress_v1" data-total="350">✓ Thuộc: 0/350</span>
-            <span class="resume-pill-badge hidden" data-resume-store="on_trr_2026_3bai_qz_progress_v1">Đang dở</span>
-          </div>
-          <div class="card-prog-track"><div class="card-prog-fill" data-fill-store="on_trr_2026_3bai_qz_progress_v1" data-total="350"></div></div>
-          <div class="card-last-run" data-lastrun-store="on_trr_2026_3bai_qz_progress_v1">Lần cuối: Chưa bắt đầu làm bài</div>
-        </div>
-        <div class="card-actions">
-          <a class="btn-play" href="./on-trr-2026/">Vào chọn bài →</a>
-          <button class="btn-copy" type="button" data-path="./on-trr-2026/" aria-label="Sao chép link Môn Toán — Ôn Toán Rời Rạc 2026">Sao chép link</button>
-        </div>
-      </article>
-
-      <article class="quiz-card" data-cat="tech" data-store-card="photoshop_cuoi_ky_1_qz_progress_v1" style="--card-accent:#db2777;">
-        <div>
-          <div class="card-head">
-            <div class="subject-icon-wrap">
-              <span class="px-icon-frame">
-                <svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 16 16" shape-rendering="crispEdges">
-                  <rect x="3" y="3" width="10" height="10" fill="#e6b89c"/>
-                  <rect x="2" y="5" width="12" height="6" fill="#e6b89c"/>
-                  <rect x="4" y="5" width="2" height="2" fill="#e03131"/>
-                  <rect x="7" y="4" width="2" height="2" fill="#fcc419"/>
-                  <rect x="10" y="5" width="2" height="2" fill="#2f9e44"/>
-                  <rect x="10" y="8" width="2" height="2" fill="#2b6cb0"/>
-                  <rect x="5" y="9" width="2" height="2" fill="#1b1f2a"/>
-                </svg>
-              </span>
-              <span class="subject-tag">Cuối Kỳ 1 • Photoshop</span>
-            </div>
-            <span class="count-pill">227 câu</span>
-          </div>
-          <h3 class="card-title">Photoshop — Đồ Họa Máy Tính</h3>
-          <p class="card-desc">
-            Trọn bộ 227 câu Ôn tập Đồ họa máy tính (Nhóm A – B – C) kèm 3 ảnh gốc &amp; 56 sơ đồ giao diện – hiệu ứng Photoshop CS.
-          </p>
-          <div class="card-prog-row">
-            <span class="progress-chip" data-store="photoshop_cuoi_ky_1_qz_progress_v1" data-total="227">✓ Thuộc: 0/227</span>
-            <span class="resume-pill-badge hidden" data-resume-store="photoshop_cuoi_ky_1_qz_progress_v1">Đang dở</span>
-          </div>
-          <div class="card-prog-track"><div class="card-prog-fill" data-fill-store="photoshop_cuoi_ky_1_qz_progress_v1" data-total="227"></div></div>
-          <div class="card-last-run" data-lastrun-store="photoshop_cuoi_ky_1_qz_progress_v1">Lần cuối: Chưa bắt đầu làm bài</div>
-        </div>
-        <div class="card-actions">
-          <a class="btn-play" href="./photoshop-cuoi-ky/">Vào chọn phần →</a>
-          <button class="btn-copy" type="button" data-path="./photoshop-cuoi-ky/" aria-label="Sao chép link Môn Photoshop — Đồ Họa Máy Tính">Sao chép link</button>
-        </div>
-      </article>
-
-      <article class="quiz-card" data-cat="theory" data-store-card="phap_luat_dai_cuong_k31_qz_progress_v1" style="--card-accent:#d97706;">
-        <div>
-          <div class="card-head">
-            <div class="subject-icon-wrap">
-              <span class="px-icon-frame">
-                <svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 16 16" shape-rendering="crispEdges">
-                  <rect x="7" y="2" width="2" height="11" fill="#e67700"/>
-                  <rect x="4" y="13" width="8" height="2" fill="#e67700"/>
-                  <rect x="2" y="4" width="12" height="1" fill="#fcc419"/>
-                  <rect x="2" y="5" width="1" height="4" fill="#a6adc8"/>
-                  <rect x="4" y="5" width="1" height="4" fill="#a6adc8"/>
-                  <rect x="1" y="9" width="5" height="2" fill="#fcc419"/>
-                  <rect x="11" y="5" width="1" height="4" fill="#a6adc8"/>
-                  <rect x="13" y="5" width="1" height="4" fill="#a6adc8"/>
-                  <rect x="10" y="9" width="5" height="2" fill="#fcc419"/>
-                </svg>
-              </span>
-              <span class="subject-tag">Cuối Kỳ 1 • Pháp Luật</span>
-            </div>
-            <span class="count-pill">150 câu</span>
-          </div>
-          <h3 class="card-title">Pháp Luật Đại Cương (Khóa 31)</h3>
-          <p class="card-desc">
-            5 phần trọng tâm: Lý luận Nhà nước, Pháp luật, Các ngành luật cơ bản, Phòng chống tham nhũng &amp; Quyền con người.
-          </p>
-          <div class="card-prog-row">
-            <span class="progress-chip" data-store="phap_luat_dai_cuong_k31_qz_progress_v1" data-total="150">✓ Thuộc: 0/150</span>
-            <span class="resume-pill-badge hidden" data-resume-store="phap_luat_dai_cuong_k31_qz_progress_v1">Đang dở</span>
-          </div>
-          <div class="card-prog-track"><div class="card-prog-fill" data-fill-store="phap_luat_dai_cuong_k31_qz_progress_v1" data-total="150"></div></div>
-          <div class="card-last-run" data-lastrun-store="phap_luat_dai_cuong_k31_qz_progress_v1">Lần cuối: Chưa bắt đầu làm bài</div>
-        </div>
-        <div class="card-actions">
-          <a class="btn-play" href="./phap-luat-dai-cuong/">Vào chọn phần →</a>
-          <button class="btn-copy" type="button" data-path="./phap-luat-dai-cuong/" aria-label="Sao chép link Pháp Luật Đại Cương Khóa 31">Sao chép link</button>
-        </div>
-      </article>
-
-      <article class="quiz-card" data-cat="theory" data-store-card="tin_hoc_1_qz_progress_v1" style="--card-accent:#059669;">
-        <div>
-          <div class="card-head">
-            <div class="subject-icon-wrap">
-              <span class="px-icon-frame">
-                <svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 16 16" shape-rendering="crispEdges">
-                  <rect x="2" y="2" width="12" height="9" fill="#adb5bd"/>
-                  <rect x="3" y="3" width="10" height="7" fill="#1b1f2a"/>
-                  <rect x="4" y="4" width="4" height="1" fill="#40c057"/>
-                  <rect x="4" y="6" width="6" height="1" fill="#40c057"/>
-                  <rect x="6" y="11" width="4" height="2" fill="#868e96"/>
-                  <rect x="2" y="13" width="12" height="2" fill="#ced4da"/>
-                </svg>
-              </span>
-              <span class="subject-tag">Cuối Kỳ 1 • Tin Học 1</span>
-            </div>
-            <span class="count-pill">108 câu</span>
-          </div>
-          <h3 class="card-title">Tin Học 1 (Windows &amp; Word)</h3>
-          <p class="card-desc">
-            108 câu chuẩn đề thi kèm 15 hình minh họa (8 chủ đề): Hệ đếm, Phần cứng – Windows, Bảng mã Font &amp; Microsoft Word.
-          </p>
-          <div class="card-prog-row">
-            <span class="progress-chip" data-store="tin_hoc_1_qz_progress_v1" data-total="108">✓ Thuộc: 0/108</span>
-            <span class="resume-pill-badge hidden" data-resume-store="tin_hoc_1_qz_progress_v1">Đang dở</span>
-          </div>
-          <div class="card-prog-track"><div class="card-prog-fill" data-fill-store="tin_hoc_1_qz_progress_v1" data-total="108"></div></div>
-          <div class="card-last-run" data-lastrun-store="tin_hoc_1_qz_progress_v1">Lần cuối: Chưa bắt đầu làm bài</div>
-        </div>
-        <div class="card-actions">
-          <a class="btn-play" href="./tin-hoc-1/">Vào chọn phần →</a>
-          <button class="btn-copy" type="button" data-path="./tin-hoc-1/" aria-label="Sao chép link Tin Học 1">Sao chép link</button>
-        </div>
-      </article>
-
-      <article class="quiz-card" data-cat="theory" data-store-card="lich_su_dang_qz_progress_v2" style="--card-accent:#dc2626;">
-        <div>
-          <div class="card-head">
-            <div class="subject-icon-wrap">
-              <span class="px-icon-frame">
-                <svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 16 16" shape-rendering="crispEdges">
-                  <rect x="2" y="2" width="12" height="12" fill="#dc2626"/>
-                  <rect x="7" y="4" width="2" height="2" fill="#fcc419"/>
-                  <rect x="5" y="6" width="6" height="2" fill="#fcc419"/>
-                  <rect x="7" y="8" width="2" height="2" fill="#fcc419"/>
-                  <rect x="6" y="10" width="1" height="2" fill="#fcc419"/>
-                  <rect x="9" y="10" width="1" height="2" fill="#fcc419"/>
-                </svg>
-              </span>
-              <span class="subject-tag">Cuối Kỳ 1 • Lịch Sử Đảng</span>
-            </div>
-            <span class="count-pill">120 câu</span>
-          </div>
-          <h3 class="card-title">Lịch Sử Đảng</h3>
-          <p class="card-desc">
-            120 câu ôn cuối kỳ (2 phần): Nhóm Trung Bình (70 câu) &amp; Nhóm Khó (50 câu).
-          </p>
-          <div class="card-prog-row">
-            <span class="progress-chip" data-store="lich_su_dang_qz_progress_v2" data-total="120">✓ Thuộc: 0/120</span>
-            <span class="resume-pill-badge hidden" data-resume-store="lich_su_dang_qz_progress_v2">Đang dở</span>
-          </div>
-          <div class="card-prog-track"><div class="card-prog-fill" data-fill-store="lich_su_dang_qz_progress_v2" data-total="120"></div></div>
-          <div class="card-last-run" data-lastrun-store="lich_su_dang_qz_progress_v2">Lần cuối: Chưa bắt đầu làm bài</div>
-        </div>
-        <div class="card-actions">
-          <a class="btn-play" href="./lich-su-dang/">Vào chọn phần →</a>
-          <button class="btn-copy" type="button" data-path="./lich-su-dang/" aria-label="Sao chép link Lịch Sử Đảng">Sao chép link</button>
-        </div>
-      </article>
+      <div class="quiz-card" style="grid-column: 1 / -1; text-align: center; padding: 36px 24px; --card-accent: #64748b;">
+        <div style="font-size: 38px; margin-bottom: 10px;">📭</div>
+        <h3 class="card-title" style="margin-bottom: 8px;">Hiện chưa có bài tập nào</h3>
+        <p class="card-desc" style="max-width: 520px; margin: 0 auto;">
+          Toàn bộ các bộ đề cũ đã được tạm gỡ và lưu trữ riêng. Khi thêm bộ đề mới, các môn học sẽ xuất hiện tại đây.
+        </p>
+      </div>
     </div>
   </section>
 
@@ -1603,7 +1426,7 @@
   btnBreakdown.addEventListener("click", () => {
     const isHidden = ovListEl.classList.contains("hidden");
     ovListEl.classList.toggle("hidden", !isHidden);
-    btnBreakdown.textContent = isHidden ? "📊 Thu gọn 5 môn ▴" : "📊 Chi tiết 5 môn ▾";
+    btnBreakdown.textContent = isHidden ? "📊 Thu gọn ▴" : "📊 Chi tiết môn ▾";
     btnBreakdown.setAttribute("aria-expanded", isHidden ? "true" : "false");
   });
 
@@ -1622,13 +1445,7 @@
     return `${hh}:${mm} ${dd}/${mo}`;
   }
 
-  const SUBJECT_META = [
-    { key: "on_trr_2026_3bai_qz_progress_v1", total: 350, name: "Môn Toán (Toán Rời Rạc 2026)", href: "./on-trr-2026/", color: "#2563eb" },
-    { key: "photoshop_cuoi_ky_1_qz_progress_v1", total: 227, name: "Photoshop (Đồ Họa Máy Tính)", href: "./photoshop-cuoi-ky/", color: "#db2777" },
-    { key: "phap_luat_dai_cuong_k31_qz_progress_v1", total: 150, name: "Pháp Luật Đại Cương (Khóa 31)", href: "./phap-luat-dai-cuong/", color: "#d97706" },
-    { key: "tin_hoc_1_qz_progress_v1", total: 108, name: "Tin Học 1", href: "./tin-hoc-1/", color: "#059669" },
-    { key: "lich_su_dang_qz_progress_v2", total: 120, name: "Lịch Sử Đảng", href: "./lich-su-dang/", color: "#dc2626" }
-  ];
+  const SUBJECT_META = [];
 
   const activeDraftKeys = new Set();
   function renderDashboard() {
@@ -1710,7 +1527,9 @@
       );
     });
 
-    ovListEl.innerHTML = ovRowsHtml.join("");
+    ovListEl.innerHTML = ovRowsHtml.length
+      ? ovRowsHtml.join("")
+      : '<div style="padding:12px; text-align:center; font-size:13px; color:var(--text-muted);">Hiện chưa có môn học nào trong danh sách.</div>';
 
     const overallPct = totalQuestions > 0 ? Math.min(100, Math.round((totalMastered / totalQuestions) * 100)) : 0;
     document.getElementById("overall-pct").textContent = `${overallPct}%`;
